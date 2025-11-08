@@ -1,0 +1,451 @@
+<!-- templates/after_12th_fragment.html -->
+ <link rel="stylesheet" href="/static/after_12th.css">
+ <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<div id="fragment-root">
+
+  <section class="hero-section full-width-section" style="background-color: var(--bg-lighter-gray);">
+    <div class="hero-content">
+      <h1>Choose Your Path <br>After <span>12th Grade</span></h1>
+      <p>Explore college courses, entrance exams, and career roadmaps designed for your journey after completing 12th grade.</p>
+      <div class="hero-actions">
+        <a href="{{ url_for('career_quiz') }}" class="btn btn-primary">Start Assessment</a>
+        <a href="#streams" class="btn btn-secondary">Explore Courses</a>
+      </div>
+    </div>
+
+    <div class="hero-image-wrapper">
+      <img src="/static/after_12th.jpg" alt="Students celebrating graduation" class="hero-image">
+    </div>
+  </section>
+
+  <section class="options-after-12th container" id="streams">
+    <h2>Explore Your <span>Options After 12th</span></h2>
+    <p class="section-subtitle">Discover the main academic and professional fields you can pursue after completing your 12th grade.</p>
+
+    <div class="options-grid">
+      <div class="option-card">
+        <div class="icon"><i class="fas fa-cogs"></i></div>
+        <h3>Engineering & Technology</h3>
+        <p>Pursue B.Tech/B.E. degrees through exams like JEE, BITSAT. Leads to careers in software, core engineering, AI/ML etc.</p>
+        <a href="{{ url_for('courses') }}#engineering" class="link">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="option-card">
+        <div class="icon"><i class="fas fa-stethoscope"></i></div>
+        <h3>Medical & Healthcare</h3>
+        <p>Prepare for NEET for MBBS, BDS, AYUSH courses. Options include Pharmacy, Nursing, Allied Health Sciences.</p>
+        <a href="{{ url_for('courses') }}#medical" class="link">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="option-card">
+        <div class="icon"><i class="fas fa-briefcase"></i></div>
+        <h3>Commerce & Management</h3>
+        <p>Options like B.Com, BBA, Economics (Hons.). Path towards CA, CS, MBA, finance, marketing careers.</p>
+        <a href="{{ url_for('courses') }}#commerce" class="link">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="option-card">
+        <div class="icon"><i class="fas fa-university"></i></div>
+        <h3>Arts, Humanities & Law</h3>
+        <p>Degrees like BA, B.Des, LLB through exams like CLAT, NIFT. Careers in design, law, journalism, civil services.</p>
+        <a href="{{ url_for('courses') }}#arts" class="link">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="journey-section full-width-section" style="background-color: var(--bg-light-gray);">
+    <div class="container" style="padding-top: 0; padding-bottom: 0;">
+      <h2>Visualize Your <span>Journey</span></h2>
+      <p class="section-subtitle">Interactive career roadmaps showing timelines, entrance exams, courses, and potential careers.</p>
+
+      <div class="journey-grid">
+
+        <!-- Engineering -->
+        <div class="career-path-card engineering" data-stream="engineering">
+          <div class="career-path-header">
+            <div class="header-main-info">
+              <div class="header-title"><h3>Engineering (CS/IT)</h3></div>
+              <div class="header-detail-tags">
+                <span class="header-tag tag-salary">Salary Range: ₹6-25 LPA+</span>
+                <span class="header-tag tag-duration">Total Duration: 4-6 Years</span>
+              </div>
+            </div>
+            <span class="tag-growth-status very-high">Very High</span>
+          </div>
+
+          <div class="career-path-body">
+            <div class="timeline-step">
+              <div class="step-number">1</div>
+              <div class="step-content"><h4>Entrance Exam</h4><p>JEE Main / State CET / BITSAT</p></div>
+              <div class="step-tags"><span class="step-tag">1-2 Years Prep</span><span class="step-tag high">High</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">2</div>
+              <div class="step-content"><h4>Undergraduate</h4><p>B.Tech in Computer Science / IT</p></div>
+              <div class="step-tags"><span class="step-tag">4 Years</span><span class="step-tag medium">Medium</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">3</div>
+              <div class="step-content"><h4>Postgraduate (Optional)</h4><p>M.Tech / MS / MBA</p></div>
+              <div class="step-tags"><span class="step-tag">2 Years</span><span class="step-tag medium">Medium</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">4</div>
+              <div class="step-content"><h4>Career</h4><p>Software Dev, Data Scientist, AI Engg</p></div>
+              <div class="step-tags"><span class="step-tag">Career</span></div>
+            </div>
+
+            <a class="view-skills-link" href="javascript:void(0);" aria-expanded="false">
+              <span>View Skills & Alternative Paths</span>
+              <i class="fas fa-chevron-right"></i>
+            </a>
+
+            <div class="expanded-content" style="max-height:0; overflow:hidden; transition: max-height 0.28s ease, padding-top 0.2s ease;">
+              <h4>Key Skills Required</h4>
+              <ul>
+                <li><strong>Programming:</strong> Python, Java, C++</li>
+                <li><strong>Data Structures:</strong> Algorithms</li>
+                <li><strong>Specialization:</strong> AI/ML, Cybersecurity, Cloud</li>
+              </ul>
+              <h4>Alternative Career Paths</h4>
+              <ul>
+                <li><strong>BCA + MCA:</strong> (Software Focus)</li>
+                <li><strong>B.Sc. CS + M.Sc. CS:</strong> (Theory Focus)</li>
+                <li><strong>Product Manager:</strong> (With MBA)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Medical -->
+        <div class="career-path-card medical" data-stream="medical">
+          <div class="career-path-header">
+            <div class="header-main-info">
+              <div class="header-title"><h3>Medical (MBBS)</h3></div>
+              <div class="header-detail-tags">
+                <span class="header-tag tag-salary">Salary Range: ₹8-30 LPA+</span>
+                <span class="header-tag tag-duration">Total Duration: 8-10 Years</span>
+              </div>
+            </div>
+            <span class="tag-growth-status high">High</span>
+          </div>
+
+          <div class="career-path-body">
+            <div class="timeline-step">
+              <div class="step-number">1</div>
+              <div class="step-content"><h4>Entrance Exam</h4><p>NEET UG</p></div>
+              <div class="step-tags"><span class="step-tag">1-2 Years Prep</span><span class="step-tag high">Very High</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">2</div>
+              <div class="step-content"><h4>Undergraduate</h4><p>MBBS Degree</p></div>
+              <div class="step-tags"><span class="step-tag">5.5 Years</span><span class="step-tag high">High</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">3</div>
+              <div class="step-content"><h4>Postgraduate</h4><p>MD / MS (via NEET PG)</p></div>
+              <div class="step-tags"><span class="step-tag">3 Years</span><span class="step-tag high">Very High</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">4</div>
+              <div class="step-content"><h4>Career</h4><p>Doctor (Specialist)</p></div>
+              <div class="step-tags"><span class="step-tag">Career</span></div>
+            </div>
+
+            <a class="view-skills-link" href="javascript:void(0);" aria-expanded="false">
+              <span>View Skills & Alternative Paths</span>
+              <i class="fas fa-chevron-right"></i>
+            </a>
+
+            <div class="expanded-content" style="max-height:0; overflow:hidden; transition: max-height 0.28s ease, padding-top 0.2s ease;">
+              <h4>Key Skills Required</h4>
+              <ul>
+                <li><strong>Resilience:</strong> Long hours, high stress</li>
+                <li><strong>Memory:</strong> Vast medical knowledge</li>
+                <li><strong>Empathy:</strong> Patient communication</li>
+              </ul>
+              <h4>Alternative Career Paths</h4>
+              <ul>
+                <li><strong>BDS:</strong> (Dentistry)</li>
+                <li><strong>B.Pharm:</strong> (Pharmacy)</li>
+                <li><strong>B.Sc. Nursing:</strong> (Healthcare)</li>
+                <li><strong>BPT:</strong> (Physiotherapy)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filmmaking (Arts) -->
+        <div class="career-path-card arts" data-stream="arts">
+          <div class="career-path-header">
+            <div class="header-main-info">
+              <div class="header-title"><h3>Filmmaking</h3></div>
+              <div class="header-detail-tags">
+                <span class="header-tag tag-salary">Salary Range: ₹3-15 LPA+</span>
+                <span class="header-tag tag-duration">Total Duration: 3-5 Years</span>
+              </div>
+            </div>
+            <span class="tag-growth-status growing">Growing</span>
+          </div>
+
+          <div class="career-path-body">
+            <div class="timeline-step">
+              <div class="step-number">1</div>
+              <div class="step-content"><h4>Entrance Exam (Optional)</h4><p>FTII JET / SRFTI / Institute Tests</p></div>
+              <div class="step-tags"><span class="step-tag">~6 Months Prep</span><span class="step-tag medium">Medium</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">2</div>
+              <div class="step-content"><h4>Undergraduate</h4><p>B.A./B.Sc. in Filmmaking / Mass Media</p></div>
+              <div class="step-tags"><span class="step-tag">3-4 Years</span><span class="step-tag medium">Medium</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">3</div>
+              <div class="step-content"><h4>Specialization/Portfolio</h4><p>Direction, Cinematography, Editing</p></div>
+              <div class="step-tags"><span class="step-tag">1-2 Years</span><span class="step-tag medium">Medium</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">4</div>
+              <div class="step-content"><h4>Career</h4><p>Director, Cinematographer, Editor, Screenwriter</p></div>
+              <div class="step-tags"><span class="step-tag">Career</span></div>
+            </div>
+
+            <a class="view-skills-link" href="javascript:void(0);" aria-expanded="false">
+              <span>View Skills & Alternative Paths</span>
+              <i class="fas fa-chevron-right"></i>
+            </a>
+
+            <div class="expanded-content" style="max-height:0; overflow:hidden; transition: max-height 0.28s ease, padding-top 0.2s ease;">
+              <h4>Key Skills Required</h4>
+              <ul>
+                <li><strong>Creativity:</strong> Visual storytelling</li>
+                <li><strong>Teamwork:</strong> Film is a collaborative art</li>
+                <li><strong>Technical:</strong> Camera, lighting, editing software</li>
+              </ul>
+              <h4>Alternative Career Paths</h4>
+              <ul>
+                <li><strong>BJMC:</strong> (Journalism & Mass Comm)</li>
+                <li><strong>B.A. English Lit:</strong> (Screenwriting)</li>
+                <li><strong>Photography / VFX Artist</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Design -->
+        <div class="career-path-card design" data-stream="design">
+          <div class="career-path-header">
+            <div class="header-main-info">
+              <div class="header-title"><h3>Design (Fashion/Product)</h3></div>
+              <div class="header-detail-tags">
+                <span class="header-tag tag-salary">Salary Range: ₹4-18 LPA+</span>
+                <span class="header-tag tag-duration">Total Duration: 4 Years</span>
+              </div>
+            </div>
+            <span class="tag-growth-status moderate">Moderate</span>
+          </div>
+
+          <div class="career-path-body">
+            <div class="timeline-step">
+              <div class="step-number">1</div>
+              <div class="step-content"><h4>Entrance Exam</h4><p>NID DAT / NIFT / UCEED</p></div>
+              <div class="step-tags"><span class="step-tag">6M-1 Year Prep</span><span class="step-tag high">High</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">2</div>
+              <div class="step-content"><h4>Undergraduate</h4><p>B.Des (Fashion/Product/UI-UX)</p></div>
+              <div class="step-tags"><span class="step-tag">4 Years</span><span class="step-tag medium">Medium</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">3</div>
+              <div class="step-content"><h4>Postgraduate (Optional)</h4><p>M.Des / Specialization</p></div>
+              <div class="step-tags"><span class="step-tag">2 Years</span><span class="step-tag medium">Medium</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">4</div>
+              <div class="step-content"><h4>Career</h4><p>Designer, UI/UX Lead, Creative Head</p></div>
+              <div class="step-tags"><span class="step-tag">Career</span></div>
+            </div>
+
+            <a class="view-skills-link" href="javascript:void(0);" aria-expanded="false">
+              <span>View Skills & Alternative Paths</span>
+              <i class="fas fa-chevron-right"></i>
+            </a>
+
+            <div class="expanded-content" style="max-height:0; overflow:hidden; transition: max-height 0.28s ease, padding-top 0.2s ease;">
+              <h4>Key Skills Required</h4>
+              <ul>
+                <li><strong>Creativity:</strong> Strong visual sense</li>
+                <li><strong>Empathy:</strong> Understanding user needs (for UI/UX)</li>
+                <li><strong>Software:</strong> Adobe Suite, Figma, 3D Modeling</li>
+              </ul>
+              <h4>Alternative Career Paths</h4>
+              <ul>
+                <li><strong>BFA:</strong> (Bachelor of Fine Arts)</li>
+                <li><strong>B.Arch:</strong> (Architecture)</li>
+                <li><strong>Graphic Designer</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Commerce (CA) -->
+        <div class="career-path-card commerce" data-stream="commerce">
+          <div class="career-path-header">
+            <div class="header-main-info">
+              <div class="header-title"><h3>Commerce (CA Path)</h3></div>
+              <div class="header-detail-tags">
+                <span class="header-tag tag-salary">Salary Range: ₹7-25 LPA+</span>
+                <span class="header-tag tag-duration">Total Duration: ~5 Years</span>
+              </div>
+            </div>
+            <span class="tag-growth-status high">High</span>
+          </div>
+
+          <div class="career-path-body">
+            <div class="timeline-step">
+              <div class="step-number">1</div>
+              <div class="step-content"><h4>Foundation</h4><p>CA Foundation Exam</p></div>
+              <div class="step-tags"><span class="step-tag">~6 Months Prep</span><span class="step-tag high">High</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">2</div>
+              <div class="step-content"><h4>Intermediate</h4><p>CA Intermediate Exam (2 Groups)</p></div>
+              <div class="step-tags"><span class="step-tag">~1.5 Years</span><span class="step-tag high">Very High</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">3</div>
+              <div class="step-content"><h4>Articleship + Final</h4><p>Practical Training + CA Final Exam</p></div>
+              <div class="step-tags"><span class="step-tag">3 Years</span><span class="step-tag high">Very High</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">4</div>
+              <div class="step-content"><h4>Career</h4><p>Chartered Accountant (Audit/Tax/Finance)</p></div>
+              <div class="step-tags"><span class="step-tag">Career</span></div>
+            </div>
+
+            <a class="view-skills-link" href="javascript:void(0);" aria-expanded="false">
+              <span>View Skills & Alternative Paths</span>
+              <i class="fas fa-chevron-right"></i>
+            </a>
+
+            <div class="expanded-content" style="max-height:0; overflow:hidden; transition: max-height 0.28s ease, padding-top 0.2s ease;">
+              <h4>Key Skills Required</h4>
+              <ul>
+                <li><strong>Discipline:</strong> Grueling study schedule</li>
+                <li><strong>Analytical:</strong> Understanding complex laws</li>
+                <li><strong>Ethics:</strong> High standard of integrity</li>
+              </ul>
+              <h4>Alternative Career Paths</h4>
+              <ul>
+                <li><strong>BBA + MBA (Finance):</strong> (Management)</li>
+                <li><strong>B.Com + CS:</strong> (Company Secretary)</li>
+                <li><strong>B.A. Economics + M.A.</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div> <!-- end journey-grid -->
+    </div> <!-- end container -->
+  </section>
+
+  <section class="resources-section container">
+    <h2>Career Guidance <span>Resources</span></h2>
+    <p class="section-subtitle">Access valuable resources to help you plan your future effectively after 12th grade.</p>
+
+    <div class="resources-grid">
+      <div class="resource-card">
+        <div class="icon-wrapper"><i class="fas fa-university"></i></div>
+        <div class="resource-card-content">
+          <h4>Choosing the Right College</h4>
+          <p>Factors to consider when selecting colleges after your 12th results.</p>
+        </div>
+        <a href="{{ url_for('resources') }}#college" class="read-article-link">Read Article <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="resource-card">
+        <div class="icon-wrapper"><i class="fas fa-file-alt"></i></div>
+        <div class="resource-card-content">
+          <h4>Entrance Exam Strategies</h4>
+          <p>Tips and tricks for cracking major entrance exams like JEE, NEET, CLAT.</p>
+        </div>
+        <a href="{{ url_for('resources') }}#exams" class="read-article-link">Read Article <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="resource-card">
+        <div class="icon-wrapper"><i class="fas fa-chart-line"></i></div>
+        <div class="resource-card-content">
+          <h4>Emerging Career Trends</h4>
+          <p>Discover future-proof career options gaining traction.</p>
+        </div>
+        <a href="{{ url_for('resources') }}#trends" class="read-article-link">Read Article <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="unsure-section full-width-section" style="background-color: var(--bg-light-gray);">
+    <div class="container" style="padding-top: 0; padding-bottom: 0;">
+      <div class="unsure-card">
+        <div class="icon"><i class="fas fa-question-circle"></i></div>
+        <h3>Still Unsure About Your Career Path?</h3>
+        <p>Our comprehensive assessment analyzes your interests, aptitudes, and personality to recommend the perfect course and career options after 12th.</p>
+        <a href="{{ url_for('career_quiz') }}" class="btn btn-primary">Take the Career Aptitude Test</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fragment-scoped script: binds expand/collapse behavior for view-skills links -->
+  <script>
+    (function bindExpanders() {
+      const root = document.getElementById('fragment-root');
+      if (!root) return;
+      const links = root.querySelectorAll('.view-skills-link');
+
+      links.forEach(link => {
+        if (link.__bound) return;
+        link.__bound = true;
+
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          const parentBody = this.closest('.career-path-body');
+          if (!parentBody) return;
+          const content = parentBody.querySelector('.expanded-content');
+          const textSpan = this.querySelector('span');
+          this.classList.toggle('expanded');
+          const expanded = this.classList.contains('expanded');
+          this.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+
+          if (!content) return;
+          if (expanded) {
+            content.style.maxHeight = content.scrollHeight + 'px';
+            content.style.paddingTop = '20px';
+            if (textSpan) textSpan.textContent = 'Hide Details';
+          } else {
+            content.style.maxHeight = null;
+            content.style.paddingTop = null;
+            if (textSpan) textSpan.textContent = 'View Skills & Alternative Paths';
+          }
+        });
+      });
+    })();
+  </script>
+
+</div>

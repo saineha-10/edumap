@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarship Opportunities - EduLadder Compass</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        :root {
+            /* Core Colors (Blue Theme) */
+            --primary-blue: #0A66C2;
+            --primary-blue-light: #EBF2FA; /* Light blue for backgrounds */
+            --secondary-blue: #1DA1F2;
+            --text-dark: #212529;
+            --text-medium: #495057;
+            --text-light: #868E96;
+            --bg-white: #FFFFFF;
+            --bg-light-gray: #F8F9FA;
+            --bg-lighter-gray: #FAFBFC; /* Card Backgrounds */
+            --border-color: #DEE2E6;
+
+            /* Shadows */
+            --shadow-light: 0px 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0px 8px 20px rgba(0, 0, 0, 0.07);
+
+            /* Tag Colors */
+            --tag-blue-bg: #E7F5FF;
+            --tag-blue-text: #339AF0;
+            --tag-orange-bg: #FFF9DB;
+            --tag-orange-text: #FAB005;
+            --tag-green-bg: #E6FCF0; /* Kept for checkmarks, can be changed */
+            --tag-green-text: #20C997; /* Kept for checkmarks, can be changed */
+            --tag-red-bg: #FFF5F5;
+            --tag-red-text: #FA5252;
+            --tag-gray-bg: #F1F3F5;
+            --tag-gray-text: #868E96;
+        }
+
+        /* --- General Setup --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Poppins', sans-serif; color: var(--text-dark); background-color: var(--bg-white); line-height: 1.6; font-size: 14px; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+        section { padding: 50px 0; }
+        h1, h2, h3, h4 { font-weight: 600; color: var(--text-dark); }
+        h2 { font-size: 28px; text-align: center; margin-bottom: 15px; }
+        .section-subtitle { font-size: 15px; color: var(--text-medium); text-align: center; max-width: 600px; margin: 0 auto 40px auto; }
+        a { text-decoration: none; color: var(--primary-blue); font-weight: 500;} /* Changed default link color */
+        a:hover { text-decoration: underline; }
+
+        .btn { display: inline-block; padding: 8px 18px; border-radius: 6px; text-decoration: none; font-weight: 500; transition: all 0.3s ease; font-size: 14px; text-align: center; border: 1px solid transparent; cursor: pointer; }
+        .btn-outline-dark { background-color: transparent; color: var(--text-medium); border: 1px solid var(--border-color); }
+        .btn-outline-dark:hover { background-color: var(--bg-lighter-gray); border-color: #adb5bd; }
+        .btn-outline-dark.active { background-color: var(--primary-blue-light); border-color: var(--primary-blue); color: var(--primary-blue); font-weight: 600; } /* Changed active button color */
+        .btn-primary-solid { background-color: var(--text-dark); color: white; border-color: var(--text-dark); }
+        .btn-primary-solid:hover { background-color: #343a40; border-color: #343a40;}
+
+        /* --- Hero Section --- */
+        .hero-section { background-color: var(--bg-lighter-gray); display: flex; justify-content: space-between; align-items: center; gap: 40px; padding: 60px 20px; max-width: 1100px; margin: 40px auto 0 auto; border-radius: 12px; }
+        .hero-content { flex: 1; max-width: 550px; }
+        .hero-content h1 { font-size: 36px; margin-bottom: 10px; line-height: 1.2; }
+        .hero-content p { font-size: 15px; color: var(--text-medium); margin-bottom: 25px; }
+        .filter-options { display: flex; gap: 10px; align-items: center; margin-bottom: 25px; flex-wrap: wrap; }
+        .filter-options span { font-size: 14px; font-weight: 600; color: var(--text-medium); margin-right: 5px;}
+        .hero-image-wrapper { flex: 0 0 40%; max-width: 9000px; }
+        .hero-image { max-width: 100%; height: auto; border-radius: 12px; box-shadow: var(--shadow-medium); }
+
+        /* --- Alert Box --- */
+        .alert-box { background-color: rgb(116, 233, 116); border: 1px solid #b6e054; border-radius: 8px; padding: 15px 20px; margin: 40px 0; display: flex; align-items: center; gap: 15px; } /* Changed color */
+        .alert-box i { font-size: 18px; color: var(--primary-blue); } /* Changed color */
+        .alert-box p { font-size: 14px; color: #0753a3; font-weight: 500; } /* Changed color */
+
+        /* --- Scholarship Sections --- */
+        .scholarship-section { margin-bottom: 50px; }
+        .scholarship-section h2 { margin-bottom: 30px; font-size: 24px; text-align: left; position: relative; padding-bottom: 10px; }
+        .scholarship-section h2::after { content: ''; position: absolute; left: 0; bottom: 0; width: 50px; height: 3px; background-color: var(--primary-blue); } /* Changed underline color */
+
+        .scholarship-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; }
+
+        .scholarship-card { background-color: var(--bg-lighter-gray); border-radius: 10px; border: 1px solid var(--border-color); padding: 20px; box-shadow: var(--shadow-light); transition: transform 0.2s ease, box-shadow 0.2s ease; display: flex; flex-direction: column; position: relative; }
+        .scholarship-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-medium); }
+
+        .card-tag { position: absolute; top: 15px; right: 15px; font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; z-index: 2;}
+        .card-tag.state { background-color: var(--tag-blue-bg); color: var(--tag-blue-text); }
+        .card-tag.merit { background-color: var(--tag-orange-bg); color: var(--tag-orange-text); }
+        .card-tag.need { background-color: var(--tag-green-bg); color: var(--tag-green-text); }
+        .card-tag.minority { background-color: var(--tag-red-bg); color: var(--tag-red-text); }
+        .card-tag.general { background-color: var(--tag-gray-bg); color: var(--tag-gray-text); }
+
+        .scholarship-card h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            background-color: var(--tag-blue-bg); /* --- ADDED LIGHT BLUE BACKGROUND --- */
+            padding: 4px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            max-width: calc(100% - 95px);
+            color: var(--primary-blue); /* Optional: Make text blue too */
+        }
+        .scholarship-card .provider { font-size: 12px; color: var(--text-light); font-weight: 500; margin-bottom: 15px; }
+
+        .card-details { flex-grow: 1; }
+        .card-details h4 { font-size: 13px; font-weight: 600; color: var(--text-medium); margin-bottom: 8px; margin-top: 15px; }
+        .card-details ul { list-style: none; font-size: 13px; color: var(--text-medium); margin-bottom: 10px; padding-left: 0; }
+        .card-details ul li { margin-bottom: 6px; position: relative; padding-left: 18px; }
+        .card-details ul li::before { content: "\f058"; font-family: 'Font Awesome 6 Free'; font-weight: 900; color: var(--primary-blue); font-size: 12px; position: absolute; left: 0; top: 4px; } /* Changed checkmark color */
+        .card-details p { font-size: 13px; color: var(--text-medium); margin-bottom: 10px; position: relative; padding-left: 18px;}
+        .card-details p::before { content: "\f058"; font-family: 'Font Awesome 6 Free'; font-weight: 900; color: var(--primary-blue); font-size: 12px; position: absolute; left: 0; top: 4px; } /* Changed checkmark color */
+
+        .scholarship-card .apply-link { font-size: 14px; font-weight: 600; color: var(--primary-blue); text-decoration: none; margin-top: 15px; } /* Changed link color */
+        .scholarship-card .apply-link i { margin-left: 5px; transition: margin-left 0.2s ease; }
+        .scholarship-card .apply-link:hover i { margin-left: 8px; }
+
+        /* --- Footer --- */
+        .footer { background-color: var(--bg-lighter-gray); border-top: 1px solid var(--border-color); padding: 50px 20px 20px 20px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 30px; max-width: 1100px; margin: 0 auto 40px auto; }
+        .footer-logo { font-size: 20px; font-weight: 700; color: var(--primary-blue); margin-bottom: 15px; display: flex; align-items: center; gap: 5px;} /* Changed logo color */
+        .footer-logo i { color: var(--primary-blue); } /* Changed logo icon color */
+        .footer-column p { font-size: 14px; color: var(--text-medium); line-height: 1.6; margin-bottom: 15px; }
+        .footer-column h3 { font-size: 16px; margin-bottom: 15px; font-weight: 600; }
+        .footer-column ul { list-style: none; }
+        .footer-column ul li { margin-bottom: 10px; }
+        .footer-column ul a { text-decoration: none; color: var(--text-medium); font-weight: 500; font-size: 14px; }
+        .footer-column ul a:hover { color: var(--primary-blue); }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid var(--border-color); max-width: 1100px; margin: 0 auto; color: var(--text-light); font-size: 13px; }
+
+        /* --- Responsive Adjustments --- */
+         @media (max-width: 992px) {
+             .hero-section { flex-direction: column; text-align: center; }
+             .hero-content { max-width: 100%; }
+             .filter-options { justify-content: center; }
+             .hero-image-wrapper { max-width: 350px; margin-top: 20px; }
+             .scholarship-grid { grid-template-columns: 1fr; }
+             .footer-grid { grid-template-columns: repeat(2, 1fr); }
+         }
+        @media (max-width: 768px) {
+             h1 { font-size: 30px !important; }
+             h2 { font-size: 24px; }
+             .footer-grid { grid-template-columns: 1fr; text-align: center; }
+             .scholarship-card h3 { max-width: calc(100% - 85px); } /* Adjust max-width for smaller screens */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Scholarship Opportunities 2025</h1>
+                <p>Explore a wide range of scholarships for students after Class 10, Class 12, and Diploma programs. Find financial aid to support your educational journey.</p>
+                <div class="filter-options">
+                    <span>Filter by:</span>
+                    <button class="btn btn-outline-dark active" data-filter="all">All Levels</button>
+                    <button class="btn btn-outline-dark" data-filter="10">Class 10</button>
+                    <button class="btn btn-outline-dark" data-filter="12">Class 12</button>
+                    <button class="btn btn-outline-dark" data-filter="diploma">Diploma</button>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                 <img src="scholar.jpeg" alt="Students studying with laptops" class="hero-image">
+            </div>
+        </section>
+
+        <div class="alert-box">
+            <i class="fas fa-info-circle"></i>
+    
+            <p style="color:black"><b>Important Note</b><br>Application deadlines and eligibility may vary.It's advisible to visit th respective scholarship website for the most 
+            current information. If you need assistance with application process or have questions about specific scholarship feel free to reach out!</p>
+        </div>
+
+        <section class="scholarship-section" data-level="10">
+            <h2>Scholarships After Class 10</h2>
+            <div class="scholarship-grid">
+                <div class="scholarship-card">
+                    <span class="card-tag state">State Level</span>
+                    <h3>Merit Scholarship (State)</h3>
+                    <p class="provider">State Education Department</p>
+                    <div class="card-details">
+                        <h4>Eligibility</h4>
+                        <ul>
+                            <li>Passed Class 10 Exam</li>
+                            <li>Minimum 85% Marks</li>
+                            <li>Resident of the State</li>
+                        </ul>
+                        <h4>Support</h4>
+                        <p>₹ 10,000 per annum (Example)</p>
+                    </div>
+                    <a href="#" class="apply-link">Application Link <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="scholarship-card">
+                    <span class="card-tag merit">Merit-Based</span>
+                    <h3>National Talent Search Exam (NTSE) Stage II</h3>
+                    <p class="provider">NCERT, Government of India</p>
+                    <div class="card-details">
+                        <h4>Eligibility</h4>
+                        <ul>
+                            <li>Cleared NTSE Stage I</li>
+                            <li>Studying in Class 11</li>
+                            <li>Indian National</li>
+                        </ul>
+                        <h4>Support</h4>
+                        <p>₹ 1,250 per month (UG/PG)</p>
+                    </div>
+                    <a href="#" class="apply-link">Application Link <i class="fas fa-arrow-right"></i></a>
+                </div>
+                 <div class="scholarship-card">
+                    <span class="card-tag need">Need-Based</span>
+                    <h3>Pre-Matric Scholarship for Minorities</h3>
+                    <p class="provider">Ministry of Minority Affairs</p>
+                    <div class="card-details">
+                        <h4>Eligibility</h4>
+                        <ul>
+                            <li>Belongs to Minority Community</li>
+                            <li>Studying in Class 9 or 10</li>
+                            <li>Family Income < ₹ 1 Lakh p.a.</li>
+                        </ul>
+                         <h4>Support</h4>
+                        <p>Admission & Tuition Fee (Varies)</p>
+                    </div>
+                    <a href="#" class="apply-link">Application Link <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="scholarship-card">
+                    <span class="card-tag general">General</span>
+                    <h3>Inspire Scholarship SHE (For Class 11/12)</h3>
+                    <p class="provider">Dept. of Science & Technology</p>
+                    <div class="card-details">
+                        <h4>Eligibility</h4>
+                        <ul>
+                            <li>Top 1% in Class 10 Board</li>
+                            <li>Pursuing Science in 11/12</li>
+                            <li>Enrolled in Basic/Natural Sciences UG</li>
+                        </ul>
+                        <h4>Support</h4>
+                        <p>₹ 80,000 per annum (During UG)</p>
+                    </div>
+                    <a href="#" class="apply-link">Application Link <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="scholarship-section" data-level="12">
+            <h2>Scholarships After Class 12</h2>
+            <div class="scholarship-grid">
+                <div class="scholarship-card">
+                    <span class="card-tag merit">Merit-Based</span>
+                    <h3>Central Sector Scheme of Scholarship (CSSS)</h3>
+                    <p class="provider">Dept. of Higher Education</p>
+                    <div class="card-details">
+                        <h4>Eligibility</h4>
+                        <ul>
+                            <li>Top 20 percentile in Class 12</li>
+                            <li>Pursuing Regular UG Course</li>
+                            <li>Family Income < ₹ 8 Lakh p.a.</li>
+                        </ul>
+                        <h4>Support</h4>
+                        <p>₹ 10,000 - ₹ 20,000 per annum</p>
+                    </div>
+                    <a href="#" class="apply-link">Application Link <i class="fas fa-arrow-right"></i></a>
+                </div>
+                 <div class="scholarship-card">
+                     <span class="card-tag need">Need-Based</span>
+                    <h3>PM Yashasvi Scheme</h3>
+                    <p class="provider">Ministry of Social Justice</p>
+                     <div class="card-details">
+                        <h4>Eligibility</h4>
+                        <ul>
+                            <li>OBC, EBC, DNT Students</li>
+                            <li>Passed Class 10 or 12</li>
+                            <li>Family Income < ₹ 2.5 Lakh p.a.</li>
+                        </ul>
+                         <h4>Support</h4>
+                        <p>Up to ₹ 1,25,000 (Varies)</p>
+                    </div>
+                    <a href="#" class="apply-link">Application Link <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="scholarship-card">
+                    <span class="card-tag general">General</span>
+                    <h3>Digital India Internship Scheme</h3>
+                    <p class="provider">Ministry of Electronics & IT</p>
+                    <div class="card-details">
+                        <h4>Eligibility</h4>
+                        <ul>
+                            <li>Indian Students (Various Degrees)</li>
+                            <li>Minimum 60% Marks in last exam</li>
+                            <li>Pursuing UG/PG</li>
+                        </ul>
+                        <h4>Support</h4>
+                        <p>Stipend ₹ 10,000 per month</p>
+                    </div>
+                    <a href="#" class="apply-link">Application Link <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="scholarship-card">
+                    <span class="card-tag state">State Specific</span>
+                    <h3>State Merit Scholarship for UG</h3>
+                    <p class="provider">State Higher Education Council</p>
+                    <div class="card-details">
+                        <h4>Eligibility</h4>
+                        <ul>
+                            <li>Passed Class 12 from State Board</li>
+                            <li>Minimum 80% Marks (Example)</li>
+                            <li>Enrolled in UG Course in State</li>
+                        </ul>
+                         <h4>Support</h4>
+                        <p>Tuition Fee Waiver / Stipend (Varies)</p>
+                    </div>
+                    <a href="#" class="apply-link">Application Link <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="scholarship-section" data-level="diploma">
+            <h2>Scholarships for Diploma Students</h2>
+            <div class="scholarship-grid">
+                 <div class="scholarship-card">
+                    <span class="card-tag merit">Merit-Based</span>
+                    <h3>AICTE Pragati Scholarship (Girls)</h3>
+                    <p class="provider">AICTE, Government of India</p>
+                    <div class="card-details">
+                        <h4>Eligibility</h4>
+                        <ul>
+                            <li>Girl Student (Max 2 per family)</li>
+                            <li>Admitted to 1st Year Diploma</li>
+                            <li>Family Income < ₹ 8 Lakh p.a.</li>
+                        </ul>
+                        <h4>Support</h4>
+                        <p>₹ 50,000 per annum</p>
+                    </div>
+                    <a href="#" class="apply-link">Application Link <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="scholarship-card">
+                    <span class="card-tag merit">Merit-Based</span>
+                    <h3>AICTE Saksham Scholarship (Differently Abled)</h3>
+                    <p class="provider">AICTE, Government of India</p>
+                    <div class="card-details">
+                        <h4>Eligibility</h4>
+                        <ul>
+                            <li>Person with Disability (>=40%)</li>
+                            <li>Admitted to 1st Year Diploma</li>
+                            <li>Family Income < ₹ 8 Lakh p.a.</li>
+                        </ul>
+                        <h4>Support</h4>
+                         <p>₹ 50,000 per annum</p>
+                    </div>
+                    <a href="#" class="apply-link">Application Link <i class="fas fa-arrow-right"></i></a>
+                </div>
+                 <div class="scholarship-card">
+                     <span class="card-tag state">State Specific</span>
+                    <h3>State Post-Matric Scholarship (Polytechnic)</h3>
+                    <p class="provider">State Technical Education Dept.</p>
+                     <div class="card-details">
+                        <h4>Eligibility</h4>
+                        <ul>
+                            <li>Resident of the State</li>
+                            <li>Studying in Polytechnic College</li>
+                            <li>Belongs to SC/ST/BC/EBC (Varies)</li>
+                            <li>Income Criteria Applies</li>
+                        </ul>
+                         <h4>Support</h4>
+                        <p>Reimbursement of Tuition Fees (RTF) / Maintenance Fees (MTF)</p>
+                    </div>
+                    <a href="#" class="apply-link">Application Link <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="scholarship-card">
+                    <span class="card-tag general">General</span>
+                    <h3>Foundation Scholarships (Private)</h3>
+                    <p class="provider">Various Private Foundations (e.g., Tata, Reliance)</p>
+                     <div class="card-details">
+                        <h4>Eligibility</h4>
+                        <ul>
+                            <li>Check Specific Foundation Criteria</li>
+                            <li>Often Merit cum Need Based</li>
+                            <li>Course Specific (e.g., Engineering Diploma)</li>
+                        </ul>
+                        <h4>Support</h4>
+                        <p>Varies Significantly (e.g., ₹ 20,000 to ₹ 1 Lakh+)</p>
+                    </div>
+                    <a href="#" class="apply-link">Application Link <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+    </div> 
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <div class="footer-logo"><i class="fas fa-compass"></i> EduMap</div>
+                <p>Guiding students towards the right scholarship opportunities.</p>
+                 </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Others</h3>
+                <ul>
+                    <li><a href="#">National Scholarship Portal</a></li>
+                    <li><a href="#">State Scholarship Portals</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Eligibility Check</a></li>
+                    <li><a href="#">Application Guide</a></li>
+                    <li><a href="#">Success Stories</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 EduMap. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+/* Scholarships page initializer — callable after AJAX injection.
+   Replace your existing <script> block with this.
+*/
+(function(){
+  // avoid re-binding if already initialized
+  if (window.__scholarships_init_done) {
+    // still ensure correct visibility when re-initialized
+    try {
+      const active = document.querySelector('.filter-options .btn.active') || document.querySelector('.filter-options .btn[data-filter="all"]');
+      if (active) {
+        const fv = active.dataset.filter || 'all';
+        document.querySelectorAll('.scholarship-section').forEach(s => {
+          s.style.display = (fv === 'all' || s.dataset.level === fv) ? 'block' : 'none';
+        });
+      }
+    } catch (e) {}
+    return;
+  }
+  window.__scholarships_init_done = true;
+
+  // single overlay id so multiple overlays don't stack
+  const OVERLAY_ID = 'scholar-filter-overlay';
+
+  function showOverlay(container, text = 'Filtering scholarships...') {
+    // remove old overlay if any
+    const existing = document.getElementById(OVERLAY_ID);
+    if (existing) existing.remove();
+
+    const loadingOverlay = document.createElement('div');
+    loadingOverlay.id = OVERLAY_ID;
+    loadingOverlay.style.cssText = `
+      position: absolute;
+      inset: 0;
+      background: rgba(255,255,255,0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      font-family: 'Poppins', sans-serif;
+    `;
+    loadingOverlay.innerHTML = `
+      <div style="width:40px; height:40px; border:4px solid #e9ecef; border-top:4px solid #0A66C2; border-radius:50%; animation:spin 1s linear infinite; margin-bottom:12px;"></div>
+      <div style="color:#495057; font-weight:500;">${text}</div>
+      <style>@keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}</style>
+    `;
+    // make container relative if not already
+    const prevPos = container.style.position;
+    if (!prevPos || prevPos === '') container.style.position = 'relative';
+    container.appendChild(loadingOverlay);
+  }
+
+  function hideOverlay() {
+    const existing = document.getElementById(OVERLAY_ID);
+    if (existing) existing.remove();
+  }
+
+  function applyFilterValue(filterValue) {
+    const sections = document.querySelectorAll('.scholarship-section');
+    sections.forEach(section => {
+      const lvl = section.dataset.level;
+      if (!filterValue || filterValue === 'all' || filterValue === lvl) {
+        section.style.display = 'block';
+      } else {
+        section.style.display = 'none';
+      }
+    });
+  }
+
+  function setActiveButton(btn) {
+    if (!btn) return;
+    const all = document.querySelectorAll('.filter-options .btn');
+    all.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function onFilterClick(event) {
+    const btn = event.target.closest('.filter-options .btn');
+    if (!btn) return;
+    const filterValue = btn.dataset.filter || 'all';
+    setActiveButton(btn);
+
+    // Get page container for overlay; fallback to document.body
+    const container = document.querySelector('.container') || document.body;
+    showOverlay(container, 'Filtering scholarships...');
+
+    // simulate small UX delay (you can shorten)
+    setTimeout(() => {
+      applyFilterValue(filterValue);
+      hideOverlay();
+      // ensure focus for accessibility
+      try { btn.focus(); } catch(e) {}
+    }, 220);
+  }
+
+  // Attach delegated listener once
+  function attachHandlers() {
+    const filtersRoot = document.querySelector('.filter-options');
+    if (!filtersRoot) return;
+    // Remove previous listener if exists (safety)
+    if (filtersRoot.__scholarFilterAttached) return;
+    filtersRoot.addEventListener('click', onFilterClick);
+    filtersRoot.__scholarFilterAttached = true;
+  }
+
+  // Public initializer (called by dashboard loader after injection)
+  function initializeScholarshipPage() {
+    attachHandlers();
+    // Set initial view based on which button is active or default to 'all'
+    const active = document.querySelector('.filter-options .btn.active') || document.querySelector('.filter-options .btn[data-filter="all"]');
+    const fv = (active && active.dataset && active.dataset.filter) ? active.dataset.filter : 'all';
+    setActiveButton(active || document.querySelector('.filter-options .btn[data-filter="all"]'));
+    applyFilterValue(fv);
+  }
+
+  // expose for loader compatibility
+  window.initializeScholarshipPage = initializeScholarshipPage;
+  // also export the generic name your loader might call
+  if (!window.initializePage) window.initializePage = initializeScholarshipPage;
+
+  // If the page was loaded directly, call initializer on DOM ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initializeScholarshipPage);
+  } else {
+    // already ready
+    setTimeout(initializeScholarshipPage, 0);
+  }
+
+})();
+</script>
+
+
+</body>
+</html>

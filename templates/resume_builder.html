@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resume Builder — EduMap</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (for icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        integrity="sha512-jQdfcX1Y1k6sXUep+qf9q0Hk1u5g3Dsnx0Zx6r2I9WQh2q1mYwQ6QH1Y6q0+3C9v2Vg3a3KZ1y6Q1Q0Q=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="/static/dashboard.css">
+  <meta name="description" content="Create ATS-friendly resumes with AI assistance — Resume Builder (EduMap)" />
+
+  <style>
+    :root {
+      --primary-blue: #0A66C2;
+      --primary-purple: #7048E8;
+      --text-dark: #212529;
+      --text-medium: #495057;
+      --text-light: #868E96;
+      --bg-white: #FFFFFF;
+      --bg-light-gray: #F8F9FA;
+      --bg-lighter-gray: #F1F3F5;
+      --border-color: #DEE2E6;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+      --tag-green-bg: #E6FCF0;
+      --tag-green-text: #20C997;
+      --tag-red-bg: #FFF5F5;
+      --tag-red-text: #FA5252;
+      --tag-blue-bg: #E7F5FF;
+      --tag-blue-text: #339AF0;
+      --tag-orange-bg: #FFF9DB;
+      --tag-orange-text: #FAB005;
+      --muted: #6c757d;
+    }
+
+    /* --- Global reset & base --- */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body { font-family: 'Poppins', sans-serif; color: var(--text-dark); background-color: var(--bg-light-gray); line-height: 1.6; font-size: 14px; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+
+    a { text-decoration: none; color: inherit; }
+    .icon { font-size: 1.1em; width: 1.2em; text-align: center; }
+
+    /* --- Page container --- */
+    .page-frame { max-width: 1200px; margin: 28px auto; padding: 18px; }
+
+    /* --- Resume builder card layout --- */
+    .resume-builder-page { padding: 0; }
+    .page-header { margin-bottom: 30px; }
+    .page-header h1 { font-size: 28px; margin-bottom: 5px; text-align: left; }
+    .page-header p { font-size: 15px; color: var(--text-medium); text-align: left; }
+
+    .resume-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; align-items: start; }
+    .main-form-section .card { padding: 25px; }
+    .card { background-color: var(--bg-white); border: 1px solid var(--border-color); border-radius: 12px; box-shadow: var(--shadow-sm); padding: 20px; margin-bottom: 20px; }
+    .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+    .card-header i { font-size: 20px; color: var(--primary-blue); }
+    .card-header h2 { font-size: 18px; margin: 0; color: var(--text-dark); }
+    .card-subtitle { font-size: 14px; color: var(--text-medium); margin-bottom: 20px; }
+
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 500; color: var(--text-medium); margin-bottom: 5px; }
+    input[type="text"], input[type="email"], input[type="tel"], textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; background-color: var(--bg-lighter-gray); outline: none; transition: all 0.18s ease;
+    }
+    input:focus, textarea:focus { border-color: var(--primary-blue); background-color: var(--bg-white); box-shadow: 0 0 0 3px rgba(10,102,194,0.06); }
+    textarea { resize: vertical; min-height: 80px; }
+
+    .form-row { display: flex; gap: 15px; margin-bottom: 15px; }
+    .form-row .form-group { flex: 1; margin-bottom: 0; }
+
+    .form-actions { display: flex; gap: 15px; margin-top: 20px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 8px; font-weight: 600; border: none; cursor: pointer; font-size: 14px; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn-primary { background-color: var(--primary-blue); color: white; }
+    .btn-primary:hover:not(:disabled) { background-color: #085dae; }
+    .btn-secondary { background-color: var(--bg-light-gray); color: var(--text-dark); border: 1px solid var(--border-color); }
+    .btn-secondary:hover:not(:disabled) { background-color: var(--border-color); }
+
+    .muted { color: var(--muted); margin-top: 12px; font-size: 13px; min-height: 18px; }
+
+    /* Preview area */
+    #preview { background: linear-gradient(180deg, #ffffff, #fcfcff); border: 1px solid var(--border-color); padding: 14px; border-radius: 8px; margin-top: 12px; }
+    #preview h3 { margin-bottom: 6px; font-size: 18px; }
+    #preview p { color: var(--text-medium); margin-bottom: 8px; }
+    #preview h4 { margin-top: 10px; margin-bottom: 8px; font-size: 14px; color: var(--text-dark); }
+
+    /* Sidebar cards */
+    .sidebar-info-section .card { padding: 20px; }
+    .sidebar-info-section .card ul { list-style: none; padding-left: 0; }
+    .sidebar-info-section .card ul li { position: relative; padding-left: 25px; margin-bottom: 10px; font-size: 14px; color: var(--text-medium); }
+    .sidebar-info-section .card ul li::before { content: "\f00c"; font-family: 'Font Awesome 6 Free'; font-weight: 900; color: var(--primary-blue); position: absolute; left: 0; top: 0; }
+    .sidebar-info-section .card:last-of-type { margin-bottom: 0; }
+    .sidebar-info-section .card p { font-size: 14px; color: var(--text-medium); }
+
+    /* Small helper spinner inside button */
+    .spinner {
+      border: 2px solid rgba(255,255,255,0.2);
+      border-top: 2px solid rgba(255,255,255,0.85);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+      vertical-align: middle;
+      animation: spin 0.9s linear infinite;
+      margin-right: 6px;
+    }
+    .spinner-dark {
+      border: 2px solid rgba(16,24,32,0.08);
+      border-top: 2px solid rgba(16,24,32,0.6);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      display: inline-block;
+      vertical-align: middle;
+      animation: spin 0.9s linear infinite;
+      margin-right: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Responsive tweaks */
+    @media (max-width: 1200px) {
+      .resume-grid { grid-template-columns: 1fr 380px; }
+    }
+    @media (max-width: 992px) {
+      .resume-grid { grid-template-columns: 1fr; gap: 18px; }
+      .form-row { flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .page-frame { padding: 12px; }
+      .btn { padding: 10px 12px; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-frame">
+    <div class="resume-builder-page">
+      <div class="page-header">
+        <h1>Resume Builder</h1>
+        <p>Create ATS-friendly resumes with AI assistance</p>
+      </div>
+
+      <div class="resume-grid">
+        <!-- main form -->
+        <div class="main-form-section">
+          <div class="card">
+            <div class="card-header">
+              <i class="fas fa-briefcase"></i>
+              <h2>Build Your Resume</h2>
+            </div>
+
+            <p class="card-subtitle">Fill in your details to create a professional resume</p>
+
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" placeholder="Full Name">
+            </div>
+
+            <div class="form-row" style="margin-bottom:8px;">
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="you@example.com">
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" placeholder="+91 99xxxx">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="education">Education</label>
+              <input type="text" id="education" placeholder="B.Tech Computer Science, College, Year">
+            </div>
+
+            <div class="form-group">
+              <label for="experience">Experience</label>
+              <textarea id="experience" rows="5" placeholder="E.g., 1-year internship at X, built Y project..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="skills">Skills (comma separated)</label>
+              <input type="text" id="skills" placeholder="Python, Flask, React">
+            </div>
+
+            <div class="form-group">
+              <label for="job-description">Job Description (optional)</label>
+              <textarea id="job-description" rows="5" placeholder="Paste JD here"></textarea>
+            </div>
+
+            <div class="form-actions controls">
+              <button type="button" class="btn btn-primary" id="generateBtn">
+                <i class="fas fa-magic"></i>
+                <span id="genLabel">Generate Resume</span>
+              </button>
+
+              <button type="button" class="btn btn-secondary" id="downloadBtn" disabled>
+                <i class="fas fa-download"></i>
+                <span id="dlLabel">Download PDF</span>
+              </button>
+
+              <!-- small hint tag -->
+              <div style="margin-left:auto; font-size:13px; color:var(--text-light);">
+                AI status:
+                <strong id="aiStatus" style="color:var(--text-medium); margin-left:6px;">Checking...</strong>
+              </div>
+            </div>
+
+            <div id="status" class="muted" aria-live="polite"></div>
+
+            <h2 style="margin-top:18px;">Preview</h2>
+            <div id="preview">No resume generated yet.</div>
+          </div>
+        </div>
+
+        <!-- sidebar -->
+        <div class="sidebar-info-section">
+          <div class="card">
+            <div class="card-header"><h2>Pro Tips</h2></div>
+            <ul>
+              <li>Use action verbs to start bullet points</li>
+              <li>Quantify achievements with numbers</li>
+              <li>Tailor resume to job description</li>
+              <li>Keep it concise and relevant</li>
+              <li>Proofread for errors</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><h2>ATS-Friendly</h2></div>
+            <p>Our AI ensures your resume passes Applicant Tracking Systems used by 90% of employers.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // page wiring (matches /resume/generate and /resume/download_pdf endpoints)
+    const generateBtn = document.getElementById("generateBtn");
+    const downloadBtn = document.getElementById("downloadBtn");
+    const preview = document.getElementById("preview");
+    const status = document.getElementById("status");
+    const aiStatus = document.getElementById("aiStatus");
+    const genLabel = document.getElementById("genLabel");
+    const dlLabel = document.getElementById("dlLabel");
+    let lastResume = null;
+
+    // Update AI status by asking backend (simple fetch to resume endpoint to see if AI is enabled)
+    async function probeAiStatus() {
+      try {
+        // backend exposes /update_news earlier; but we only need ai flag from server bootstrap; try a small endpoint:
+        // We'll try GET /resume (page) and infer from a global var if available; fallback to default message.
+        const res = await fetch("/resume", { method: "GET" });
+        if (res.ok) {
+          // backend prints status to console — but no easy way to query AI; show generic hint
+          aiStatus.textContent = "Available (or fallback if disabled)";
+        } else {
+          aiStatus.textContent = "Unavailable";
+        }
+      } catch (e) {
+        aiStatus.textContent = "Unavailable";
+      }
+    }
+    probeAiStatus();
+
+    function setGenerating(isGenerating){
+      generateBtn.disabled = isGenerating;
+      downloadBtn.disabled = isGenerating || !lastResume;
+      if(isGenerating){
+        genLabel.innerHTML = '<span class="spinner"></span>Generating...';
+      } else {
+        genLabel.textContent = 'Generate Resume';
+      }
+    }
+
+    function setDownloading(isDownloading){
+      downloadBtn.disabled = isDownloading || !lastResume;
+      if(isDownloading){
+        dlLabel.innerHTML = '<span class="spinner-dark"></span>Preparing...';
+      } else {
+        dlLabel.textContent = 'Download PDF';
+      }
+    }
+
+    async function postJson(url, payload) {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(payload)
+      });
+      const txt = await res.text();
+      try { return JSON.parse(txt); }
+      catch(e){ throw new Error("Non-JSON response: "+txt); }
+    }
+
+    function renderPreview(r){
+      let html = `<h3>${r.name || ""}</h3>`;
+      html += `<p>${r.email || ""} | ${r.phone || ""}</p>`;
+      html += `<h4>Summary</h4><p>${r.summary || ""}</p>`;
+      html += `<h4>Experience</h4><ul>`;
+      if(Array.isArray(r.experience)) r.experience.forEach(e=>html+=`<li>${e}</li>`);
+      else if (r.experience) html += `<li>${r.experience}</li>`;
+      html += `</ul><h4>Education</h4><p>${r.education || ""}</p>`;
+      html += `<h4>Skills</h4><p>${Array.isArray(r.skills)?r.skills.join(", "):r.skills||""}</p>`;
+      preview.innerHTML = html;
+    }
+
+    function getJobDescriptionValue() {
+      const el = document.getElementById("job-description") || document.getElementById("job_description");
+      return el ? el.value : "";
+    }
+
+    generateBtn.addEventListener("click", async () => {
+      status.textContent = "";
+      setGenerating(true);
+
+      const payload = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        education: document.getElementById("education").value,
+        experience: document.getElementById("experience").value,
+        skills: document.getElementById("skills").value,
+        job_description: getJobDescriptionValue()
+      };
+
+      try {
+        const res = await postJson("/resume/generate", payload);
+        if(!res || !res.success) {
+          const errMsg = res && res.error ? res.error : JSON.stringify(res);
+          throw new Error(errMsg || "API failed");
+        }
+        lastResume = res.resume;
+        renderPreview(lastResume);
+        status.textContent = "Generated! You can download PDF.";
+        downloadBtn.disabled = false;
+      } catch(err) {
+        status.textContent = "Error: "+(err.message || err);
+        preview.textContent = "—";
+        lastResume = null;
+        downloadBtn.disabled = true;
+      } finally {
+        setGenerating(false);
+      }
+    });
+
+    downloadBtn.addEventListener("click", async ()=>{
+      if(!lastResume) return;
+      status.textContent = "";
+      setDownloading(true);
+
+      try{
+        const res = await fetch("/resume/download_pdf", {
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({resume:lastResume})
+        });
+        if(!res.ok) {
+          const txt = await res.text();
+          throw new Error(txt || "Failed to download PDF");
+        }
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = (lastResume.name||"resume")+".pdf";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(url);
+        status.textContent = "PDF downloaded.";
+      }catch(err){
+        status.textContent="Error: "+(err.message || err);
+      }finally{
+        setDownloading(false);
+      }
+    });
+  </script>
+</body>
+</html>

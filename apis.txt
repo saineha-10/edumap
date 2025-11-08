@@ -1,0 +1,3 @@
+MONGO_URI=mongodb://localhost:27017/?directConnection=true
+GEMINI_API_KEY=AIzaSyCQv2qX_ATIyckgPOe8SjjDFbfZTd-Egq8
+NEWSDATA_API_KEY=pub_05a80a2ad12e4f638fb25b8b554fd144

@@ -1,0 +1,424 @@
+<!-- templates/after_10th_fragment.html -->
+ <link rel="stylesheet" href="/static/after_10th.css">
+<div id="fragment-root">
+
+  <section class="hero-section full-width-section" style="background-color: var(--bg-lighter-gray);">
+    <div class="hero-content">
+      <h1>Choose Your Path <br>After <span>10th Grade</span></h1>
+      <p>Our platform helps you identify ideal career streams and provides comprehensive roadmaps for your academic journey.</p>
+      <div class="hero-actions">
+        <a href="{{ url_for('career_quiz') }}" class="btn btn-primary">Start Assessment</a>
+        <a href="{{url_for('streams')}}" class="btn btn-secondary">Explore Streams</a>
+      </div>
+    </div>
+
+    <div class="hero-image-wrapper">
+      <img src="/static/10.jpg" alt="Students studying together" class="hero-image">
+    </div>
+  </section>
+
+  <section class="stream-options container" id="streams">
+    <h2>Explore Your <span>Stream Options</span></h2>
+    <p class="section-subtitle">Deep dive into different academic streams available after 10th grade and their potential career paths.</p>
+
+    <div class="stream-grid">
+      <div class="stream-card">
+        <div class="icon"><i class="fas fa-flask"></i></div>
+        <h3>Science (PCM)</h3>
+        <p>Focused on mathematics, chemistry, and physics. Leads to careers in engineering, architecture, data science, etc.</p>
+        <a href="{{ url_for('streams') }}#pcm" class="link">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="stream-card">
+        <div class="icon"><i class="fas fa-flask"></i></div>
+        <h3>Science (PCB)</h3>
+        <p>Focused on biology, chemistry, and physics. Leads to careers in medicine, pharmacy, biotechnology, etc.</p>
+        <a href="{{ url_for('streams') }}#pcb" class="link">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="stream-card">
+        <div class="icon"><i class="fas fa-chart-line"></i></div>
+        <h3>Commerce</h3>
+        <p>Concentrates on economics, business studies, accounting, and finance. Ideal for business, finance, and management careers.</p>
+        <a href="{{ url_for('streams') }}#commerce" class="link">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="stream-card">
+        <div class="icon"><i class="fas fa-palette"></i></div>
+        <h3>Arts & Humanities</h3>
+        <p>Includes subjects like history, political science, sociology, psychology, and literature. Leads to creative, social, and administrative roles.</p>
+        <a href="{{ url_for('streams') }}#arts" class="link">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="stream-card">
+        <div class="icon"><i class="fas fa-tools"></i></div>
+        <h3>Vocational & Skills</h3>
+        <p>Practical and job-oriented courses. Provides skills for immediate employment in various trades and professions.</p>
+        <a href="{{ url_for('streams') }}#vocational" class="link">Learn More <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="journey-section full-width-section" style="background-color: var(--bg-light-gray);">
+    <div class="container" style="padding-top: 0; padding-bottom: 0;">
+      <h2>Visualize Your <span>Journey</span></h2>
+      <p class="section-subtitle">Interactive career roadmaps showing timelines, difficulty levels, and earning potential.</p>
+
+      <div class="journey-grid">
+
+        <!-- Science (PCM) -->
+        <div class="career-path-card science" data-stream="science">
+          <div class="career-path-header">
+            <div class="header-main-info">
+              <div class="header-title"><h3>Science (PCM)</h3></div>
+              <div class="header-detail-tags">
+                <span class="header-tag tag-salary">Salary Range: ₹6-21 LPA</span>
+                <span class="header-tag tag-duration">Total Duration: 7 Years</span>
+              </div>
+            </div>
+            <span class="tag-growth-status very-high">Very High</span>
+          </div>
+
+          <div class="career-path-body">
+            <div class="timeline-step">
+              <div class="step-number">1</div>
+              <div class="step-content"><h4>11th-12th</h4><p>PCM Stream</p></div>
+              <div class="step-tags"><span class="step-tag">2 Years</span><span class="step-tag medium">Medium</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">2</div>
+              <div class="step-content"><h4>Entrance</h4><p>JEE Main/Advanced</p></div>
+              <div class="step-tags"><span class="step-tag">1 Year prep</span><span class="step-tag high">High</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">3</div>
+              <div class="step-content"><h4>Undergraduate</h4><p>BTech in CS/IT</p></div>
+              <div class="step-tags"><span class="step-tag">4 Years</span><span class="step-tag medium">Medium</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">4</div>
+              <div class="step-content"><h4>Career</h4><p>Software Developer</p></div>
+              <div class="step-tags"><span class="step-tag">Career</span></div>
+            </div>
+
+            <a class="view-skills-link" href="javascript:void(0);" aria-expanded="false">
+              <span>View Skills & Alternative Paths</span>
+              <i class="fas fa-chevron-right"></i>
+            </a>
+
+            <div class="expanded-content" style="max-height:0; overflow:hidden; transition: max-height 0.28s ease, padding-top 0.2s ease;">
+              <h4>Key Skills Required</h4>
+              <ul>
+                <li><strong>Programming:</strong> Logic, Python/Java/C++</li>
+                <li><strong>Problem Solving:</strong> Analytical thinking</li>
+                <li><strong>Mathematics:</strong> Calculus, Algebra</li>
+              </ul>
+
+              <h4>Alternative Career Paths</h4>
+              <ul>
+                <li><strong>Data Scientist:</strong> (B.Tech + Specialization)</li>
+                <li><strong>Architect:</strong> (Requires B.Arch)</li>
+                <li><strong>Commercial Pilot:</strong> (Requires flight school)</li>
+              </ul>
+
+              <h4>Top Entrance Exams</h4>
+              <ul>
+                <li>JEE (Main & Advanced), BITSAT, State-level (MHCET, etc.)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Commerce -->
+        <div class="career-path-card commerce" data-stream="commerce">
+          <div class="career-path-header">
+            <div class="header-main-info">
+              <div class="header-title"><h3>Commerce</h3></div>
+              <div class="header-detail-tags">
+                <span class="header-tag tag-salary">Salary Range: ₹7-18 LPA</span>
+                <span class="header-tag tag-duration">Total Duration: &gt;5 Years</span>
+              </div>
+            </div>
+            <span class="tag-growth-status high">High</span>
+          </div>
+
+          <div class="career-path-body">
+            <div class="timeline-step">
+              <div class="step-number">1</div>
+              <div class="step-content"><h4>11th-12th</h4><p>Commerce Stream</p></div>
+              <div class="step-tags"><span class="step-tag">2 Years</span><span class="step-tag medium">Medium</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">2</div>
+              <div class="step-content"><h4>Professional</h4><p>CA Foundation</p></div>
+              <div class="step-tags"><span class="step-tag">6 Months</span><span class="step-tag high">High</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">3</div>
+              <div class="step-content"><h4>Undergraduate</h4><p>BCom + CA Inter</p></div>
+              <div class="step-tags"><span class="step-tag">3 Years</span><span class="step-tag high">High</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">4</div>
+              <div class="step-content"><h4>Career</h4><p>Chartered Accountant</p></div>
+              <div class="step-tags"><span class="step-tag">Career</span></div>
+            </div>
+
+            <a class="view-skills-link" href="javascript:void(0);" aria-expanded="false">
+              <span>View Skills & Alternative Paths</span>
+              <i class="fas fa-chevron-right"></i>
+            </a>
+
+            <div class="expanded-content" style="max-height:0; overflow:hidden; transition: max-height 0.28s ease, padding-top 0.2s ease;">
+              <h4>Key Skills Required</h4>
+              <ul>
+                <li><strong>Numerical Ability:</strong> Strong with numbers</li>
+                <li><strong>Attention to Detail:</strong> Auditing, tax laws</li>
+                <li><strong>Discipline:</strong> Long study hours</li>
+              </ul>
+
+              <h4>Alternative Career Paths</h4>
+              <ul>
+                <li><strong>Investment Banker:</strong> (BBA/BCom + MBA Finance)</li>
+                <li><strong>Financial Analyst:</strong> (CFA certification)</li>
+                <li><strong>Company Secretary (CS):</strong> (ICSI certification)</li>
+              </ul>
+
+              <h4>Top Entrance Exams</h4>
+              <ul>
+                <li>CA Foundation, CS Foundation, CLAT (for B.Com LLB)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arts -->
+        <div class="career-path-card arts" data-stream="arts">
+          <div class="career-path-header">
+            <div class="header-main-info">
+              <div class="header-title">
+                <h3>Arts (Psychology)</h3>
+                <p>10th Grade</p>
+              </div>
+              <div class="header-detail-tags">
+                <span class="header-tag tag-salary">Salary Range: ₹4-15 LPA</span>
+                <span class="header-tag tag-duration">Total Duration: 7 Years</span>
+              </div>
+            </div>
+            <span class="tag-growth-status growing">Growing</span>
+          </div>
+
+          <div class="career-path-body">
+            <div class="timeline-step">
+              <div class="step-number">1</div>
+              <div class="step-content"><h4>11th-12th</h4><p>Arts with Psychology</p></div>
+              <div class="step-tags"><span class="step-tag">2 Years</span><span class="step-tag medium">Medium</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">2</div>
+              <div class="step-content"><h4>Undergraduate</h4><p>BA Psychology</p></div>
+              <div class="step-tags"><span class="step-tag">3 Years</span><span class="step-tag medium">Medium</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">3</div>
+              <div class="step-content"><h4>Postgraduate</h4><p>MA Psychology</p></div>
+              <div class="step-tags"><span class="step-tag">2 Years</span><span class="step-tag medium">Medium</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">4</div>
+              <div class="step-content"><h4>Career</h4><p>Clinical Psychologist</p></div>
+              <div class="step-tags"><span class="step-tag">Career</span></div>
+            </div>
+
+            <a class="view-skills-link" href="javascript:void(0);" aria-expanded="false">
+              <span>View Skills & Alternative Paths</span>
+              <i class="fas fa-chevron-right"></i>
+            </a>
+
+            <div class="expanded-content" style="max-height:0; overflow:hidden; transition: max-height 0.28s ease, padding-top 0.2s ease;">
+              <h4>Key Skills Required</h4>
+              <ul>
+                <li><strong>Empathy:</strong> Understanding others</li>
+                <li><strong>Communication:</strong> Active listening</li>
+                <li><strong>Patience:</strong> Long-term therapy</li>
+              </ul>
+
+              <h4>Alternative Career Paths</h4>
+              <ul>
+                <li><strong>HR Specialist:</strong> (MA in Org. Psychology)</li>
+                <li><strong>Lawyer:</strong> (Requires LLB)</li>
+                <li><strong>Journalist:</strong> (Requires Mass Comm.)</li>
+              </ul>
+
+              <h4>Top Entrance Exams</h4>
+              <ul>
+                <li>CUET, TISSNET (for MA), various university-specific exams.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vocational -->
+        <div class="career-path-card vocational" data-stream="vocational">
+          <div class="career-path-header">
+            <div class="header-main-info">
+              <div class="header-title"><h3>Vocational (Polytechnic)</h3><p>10th Grade</p></div>
+              <div class="header-detail-tags">
+                <span class="header-tag tag-salary">Salary Range: ₹3-12 LPA</span>
+                <span class="header-tag tag-duration">Total Duration: 1-2 Years</span>
+              </div>
+            </div>
+            <span class="tag-growth-status high">High</span>
+          </div>
+
+          <div class="career-path-body">
+            <div class="timeline-step">
+              <div class="step-number">1</div>
+              <div class="step-content"><h4>Diploma</h4><p>Polytechnic in CS</p></div>
+              <div class="step-tags"><span class="step-tag">3 Years</span><span class="step-tag low">Low-Medium</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">2</div>
+              <div class="step-content"><h4>Undergraduate</h4><p>BTech (Lateral Entry)</p></div>
+              <div class="step-tags"><span class="step-tag">3 Years</span><span class="step-tag medium">Medium</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">3</div>
+              <div class="step-content"><h4>Specialization</h4><p>Specialized Training</p></div>
+              <div class="step-tags"><span class="step-tag">6 Months</span><span class="step-tag medium">Medium</span></div>
+            </div>
+
+            <div class="timeline-step">
+              <div class="step-number">4</div>
+              <div class="step-content"><h4>Career</h4><p>Technical Engineer</p></div>
+              <div class="step-tags"><span class="step-tag">Career</span></div>
+            </div>
+
+            <a class="view-skills-link" href="javascript:void(0);" aria-expanded="false">
+              <span>View Skills & Alternative Paths</span>
+              <i class="fas fa-chevron-right"></i>
+            </a>
+
+            <div class="expanded-content" style="max-height:0; overflow:hidden; transition: max-height 0.28s ease, padding-top 0.2s ease;">
+              <h4>Key Skills Required</h4>
+              <ul>
+                <li><strong>Practical Skills:</strong> Hands-on work</li>
+                <li><strong>Troubleshooting:</strong> Identifying problems</li>
+                <li><strong>Technical Knowledge:</strong> Specific to the trade</li>
+              </ul>
+
+              <h4>Alternative Career Paths</h4>
+              <ul>
+                <li><strong>Junior Engineer:</strong> (Directly after Diploma)</li>
+                <li><strong>ITI Trades:</strong> (Electrician, Fitter, etc.)</li>
+                <li><strong>Graphic Designer:</strong> (Diploma in Design)</li>
+              </ul>
+
+              <h4>Top Entrance Exams</h4>
+              <ul>
+                <li>State-level Polytechnic Entrance Tests (POLYCET, etc.)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div> <!-- end journey-grid -->
+    </div> <!-- end container -->
+  </section>
+
+  <section class="resources-section container">
+    <h2>Career Guidance <span>Resources</span></h2>
+    <p class="section-subtitle">Expert advice to help you make the right decision.</p>
+
+    <div class="resources-grid">
+      <div class="resource-card">
+        <div class="icon-wrapper"><i class="fas fa-lightbulb"></i></div>
+        <div class="resource-card-content">
+          <h4>How to Choose the Right Stream?</h4>
+          <p>A comprehensive guide to understanding your strengths and interests.</p>
+        </div>
+        <a href="{{ url_for('resources') }}#choose-stream" class="read-article-link">Read Article <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="resource-card">
+        <div class="icon-wrapper"><i class="fas fa-book-open"></i></div>
+        <div class="resource-card-content">
+          <h4>Top Mistakes Students Make After 10th</h4>
+          <p>Learn from others' experiences and make informed decisions.</p>
+        </div>
+        <a href="{{ url_for('resources') }}#mistakes" class="read-article-link">Read Article <i class="fas fa-arrow-right"></i></a>
+      </div>
+
+      <div class="resource-card">
+        <div class="icon-wrapper"><i class="fas fa-chart-line"></i></div>
+        <div class="resource-card-content">
+          <h4>Emerging Careers in 2030</h4>
+          <p>Future-proof your career with these trending fields.</p>
+        </div>
+        <a href="{{ url_for('resources') }}#emerging-careers" class="read-article-link">Read Article <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="unsure-stream-section full-width-section" style="background-color: var(--bg-light-gray);">
+    <div class="container" style="padding-top: 0; padding-bottom: 0;">
+      <div class="unsure-card">
+        <div class="icon"><i class="fas fa-question-circle"></i></div>
+        <h3>Still Not Sure Which Stream Fits You?</h3>
+        <p>Our comprehensive assessment analyzes your interests, aptitudes, and personality to recommend the perfect stream.</p>
+        <a href="{{ url_for('career_quiz') }}" class="btn btn-primary">Take the Stream Recommender Test</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Optional fragment-scoped script: binds expand/collapse when fragment is injected.
+       If you already run a global fragment:loaded handler, you can omit this script and keep global instead. -->
+  <script>
+    (function bindExpanders() {
+      // find view-skills links inside this fragment-root only
+      const root = document.getElementById('fragment-root');
+      if (!root) return;
+      const links = root.querySelectorAll('.view-skills-link');
+
+      links.forEach(link => {
+        // Avoid double-binding
+        if (link.__bound) return;
+        link.__bound = true;
+
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          const parentBody = this.closest('.career-path-body');
+          if (!parentBody) return;
+          const content = parentBody.querySelector('.expanded-content');
+          const textSpan = this.querySelector('span');
+          this.classList.toggle('expanded');
+          const expanded = this.classList.contains('expanded');
+          this.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+
+          if (!content) return;
+          if (expanded) {
+            content.style.maxHeight = content.scrollHeight + 'px';
+            content.style.paddingTop = '20px';
+            if (textSpan) textSpan.textContent = 'Hide Details';
+          } else {
+            content.style.maxHeight = null;
+            content.style.paddingTop = null;
+            if (textSpan) textSpan.textContent = 'View Skills & Alternative Paths';
+          }
+        });
+      });
+    })();
+  </script>
+
+</div>

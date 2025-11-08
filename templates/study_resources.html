@@ -1,0 +1,390 @@
+<link rel="stylesheet" href="/static/dashboard.css">
+<div class="page-container study-resources-page">
+    <div class="page-header">
+        <h1>Study Resources</h1>
+        <p>Access curated learning materials organized by education level and exam</p>
+    </div>
+
+    <div class="controls-row" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px;">
+        <div class="resource-tabs" role="tablist" aria-label="Resource level tabs">
+            <button class="resource-tab-btn active" data-tab="10th">Class 10th</button>
+            <button class="resource-tab-btn" data-tab="12th">Class 12th</button>
+            <button class="resource-tab-btn" data-tab="jee">JEE Advanced</button>
+            <button class="resource-tab-btn" data-tab="neet">NEET</button>
+            <button class="resource-tab-btn" data-tab="gate">GATE</button>
+        </div>
+
+        <div class="filter-panel" style="margin-left:auto; display:flex; gap:10px; align-items:center;">
+            <input id="searchInput" type="search" placeholder="Search resources..." style="padding:8px 12px;border-radius:6px;border:1px solid var(--border-color);min-width:220px;">
+            <select id="sortSelect" style="padding:8px;border-radius:6px;border:1px solid var(--border-color);">
+                <option value="newest">Sort: Newest</option>
+                <option value="alpha">Sort: A → Z</option>
+            </select>
+
+            <div class="type-filters" title="Filter by type" style="display:flex;gap:6px;align-items:center;">
+                <label style="font-size:13px;color:var(--text-medium);">Type:</label>
+                <label><input type="checkbox" class="type-filter" value="pdf" checked> PDF</label>
+                <label><input type="checkbox" class="type-filter" value="test" checked> Test</label>
+                <label><input type="checkbox" class="type-filter" value="video" checked> Video</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Single global loading overlay (used while switching/filtering) -->
+    <div id="global-loading" style="display:none;position:relative;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+            <div class="loading-spinner" style="width:28px;height:28px;border:3px solid var(--bg-lighter-gray);border-top:3px solid var(--primary-purple);border-radius:50%;animation:spin 1s linear infinite;"></div>
+            <div style="color:var(--text-medium);font-size:14px;">Loading resources...</div>
+        </div>
+    </div>
+
+    <div class="resource-content">
+        <!-- Tab panes will be rendered from JS -->
+        <div class="resource-tab-pane active" id="tab-10th"></div>
+        <div class="resource-tab-pane" id="tab-12th"></div>
+        <div class="resource-tab-pane" id="tab-jee"></div>
+        <div class="resource-tab-pane" id="tab-neet"></div>
+        <div class="resource-tab-pane" id="tab-gate"></div>
+    </div>
+</div>
+
+<style>
+    /* Styles specific to study-resources-content.html */
+    :root { /* Ensure variables are available if this file is loaded standalone */
+        --primary-blue: #0A66C2;
+        --primary-purple: #7048E8;
+        --text-dark: #212529;
+        --text-medium: #495057;
+        --text-light: #868E96;
+        --bg-white: #FFFFFF;
+        --bg-light-gray: #F8F9FA;
+        --bg-lighter-gray: #F1F3F5;
+        --border-color: #DEE2E6;
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+    }
+    .study-resources-page .page-header { margin-bottom: 12px; text-align: left; }
+    .study-resources-page .page-header h1 { font-size: 28px; margin-bottom: 5px; }
+    .study-resources-page .page-header p { font-size: 15px; color: var(--text-medium); }
+
+    .resource-tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 0;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 10px;
+        overflow-x: auto; /* Allow horizontal scroll on small screens */
+    }
+    .resource-tab-btn {
+        padding: 8px 18px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        background-color: transparent;
+        color: var(--text-medium);
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        white-space: nowrap;
+        font-size: 14px; /* Ensure consistent font size */
+    }
+    .resource-tab-btn:hover { background-color: var(--bg-lighter-gray); color: var(--text-dark); }
+    .resource-tab-btn.active {
+        background-color: #F3F0FF; /* Use light purple */
+        color: var(--primary-purple);
+        font-weight: 600;
+        border-color: #F3F0FF;
+    }
+
+    .resource-tab-pane { display: none; padding-top:18px; }
+    .resource-tab-pane.active {
+        display: block;
+        animation: fadeIn 0.4s ease-in-out;
+    }
+
+    .resource-tab-pane h3 {
+        font-size: 20px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--primary-purple);
+    }
+    .resource-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+    }
+    .resource-card {
+        background-color: var(--bg-white);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: var(--shadow-sm);
+        position: relative;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        cursor: pointer;
+        min-height: 110px;
+        display:flex;
+        flex-direction:column;
+        justify-content:space-between;
+    }
+    .resource-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .resource-card h4 { font-size: 16px; font-weight: 600; margin-bottom: 5px; color: var(--text-dark); }
+    .resource-card p { font-size: 13px; color: var(--text-light); margin-bottom:8px; }
+    .resource-card .meta { font-size:12px;color:var(--text-light);display:flex;gap:10px;align-items:center; }
+    .resource-tag {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        font-size: 10px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 4px;
+        text-transform: uppercase;
+    }
+    .resource-tag.pdf { background-color: #FFE3E3; color: #E03131; } /* Reddish */
+    .resource-tag.test { background-color: #E0E7FF; color: #4C6EF5; } /* Bluish */
+    .resource-tag.video { background-color: #E6FCF0; color: #20C997; } /* Greenish */
+
+    .small-btn {
+        padding:6px 8px;border-radius:6px;border:1px solid var(--border-color);background:#fff;font-size:13px;cursor:pointer;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+</style>
+
+<script>
+    // ===== Expanded resource dataset =====
+    // Each resource: id, level (10th/12th/jee/neet/gate), title, desc, type (pdf/test/video), tags[], date (ISO), link (optional)
+    const resources = [
+        // 10th (expanded)
+        { id: 1, level: '10th', title: 'NCERT Solutions - Mathematics', desc: '15 chapters: full solutions & tricks', type: 'pdf', tags:['math','ncert'], date: '2024-05-10', link:'https://ncert.nic.in/textbook.php?jema1=0-15' },
+        { id: 2, level: '10th', title: 'NCERT Solutions - Science', desc: '16 chapters with diagrams & experiments', type: 'pdf', tags:['science','ncert'], date: '2023-12-01', link:'https://ncert.nic.in/textbook.php?jesc1=0-16' },
+        { id: 3, level: '10th', title: 'English Grammar & Writing', desc: '25 topics: grammar, comprehension, writing', type: 'pdf', tags:['english'], date: '2024-02-14', link:'https://drive.google.com/file/d/0B6EZaxlBQSZya25qdEd3X0l1eVk/view?resourcekey=0-o4Nhy_P4wzTr_4in37c9vQ' },
+        { id: 4, level: '10th', title: 'Social Studies Notes', desc: '20 chapters: history, civics, geography', type: 'pdf', tags:['social'], date: '2024-01-10', link:'https://ncert.nic.in/textbook.php?jess1=0-20' },
+        { id: 5, level: '10th', title: 'Previous Year Papers (State Boards)', desc: 'Solved papers (10 sets)', type: 'test', tags:['pastpapers'], date: '2023-11-20', link:'https://www.studiestoday.com/online-test/10/class-x.html' },
+        { id: 6, level: '10th', title: 'Sample Papers 2024', desc: '15 sets with marking scheme', type: 'test', tags:['sample'], date: '2024-03-05', link:'https://oswal.io/cbse-class-10-mock-test/' },
+        { id: 7, level: '10th', title: 'Math Quick Revision Cards', desc: 'Formula flashcards (printable)', type: 'pdf', tags:['math','revision'], date: '2024-06-01', link:'https://www.learncbse.in/ncert-solutions-for-class-10-maths/' },
+        { id: 8, level: '10th', title: 'Science Practical Guide', desc: 'Experiments + viva questions', type: 'pdf', tags:['practical'], date: '2024-04-15', link:'https://ncert.gov.in/division/dek/pdf/Manual_Secondary_Science_Kit-9&10_EN.pdf' },
+        { id: 9, level: '10th', title: '10th Full Syllabus Mock Test', desc: 'Timed full-length test', type: 'test', tags:['mock'], date: '2024-08-20', link:'https://www.studiestoday.com/online-test/10/class-x.html' },
+
+        // 12th (expanded)
+        { id: 11, level: '12th', title: 'NCERT Solutions - Physics', desc: '14 chapters with solved examples', type: 'pdf', tags:['physics','ncert'], date: '2024-04-08', link:'https://ncert.nic.in/textbook.php?lemh1=0-14' },
+        { id: 12, level: '12th', title: 'NCERT Solutions - Chemistry', desc: '16 chapters with reactions', type: 'pdf', tags:['chemistry','ncert'], date: '2024-04-10', link:'https://ncert.nic.in/textbook.php?lech1=0-16' },
+        { id: 13, level: '12th', title: 'NCERT Solutions - Biology', desc: '16 chapters, diagrams & mnemonics', type: 'pdf', tags:['biology','ncert'], date: '2024-04-12', link:'https://ncert.nic.in/textbook.php?lebo1=0-16' },
+        { id: 14, level: '12th', title: 'Mathematics Important Formulas', desc: 'All chapters - one-page formula sheets', type: 'pdf', tags:['math'], date: '2024-01-22', link:'https://instapdf.in/12th-maths-formulas-list/' },
+        { id: 15, level: '12th', title: 'Previous Year Board Papers', desc: 'Last 5 years solved', type: 'test', tags:['pastpapers'], date: '2023-11-01', link:'https://www.educart.co/previous-year-question-paper/cbse-previous-year-question-papers-class-12' },
+        { id: 16, level: '12th', title: 'Sample Papers 2025 (Science)', desc: '10 sets with solutions', type: 'test', tags:['sample'], date: '2025-01-15', link:'https://sharadkvs11.wordpress.com/cbse-sample-papers/' },
+        { id: 17, level: '12th', title: 'Chemistry Reaction Sheets', desc: 'Inorganic + Organic quick reference', type: 'pdf', tags:['chemistry','reactions'], date: '2024-07-10', link:'https://nammakalvi.com/uploads/3/0/7/5/30750087/namma_kalvi_12th_chemistry_name_reaction_study_material_em_216470.pdf' },
+        { id: 18, level: '12th', title: 'Biology Revision Videos (12th)', desc: 'Topic-wise video summaries', type: 'video', tags:['biology','revision'], date: '2024-09-12', link:'https://www.youtube.com/live/G0oXZ8tUCbI?si=lqoieVJ7429KJrV1' },
+
+        // JEE (expanded)
+        { id: 21, level: 'jee', title: 'Physics Mock Tests', desc: '20 tests covering JEE pattern', type: 'test', tags:['physics','mock'], date: '2024-07-20', link:'https://www.iitianacademy.com/iit-jee-advanced-physics-online-mock-test-series-chapter-wise/' },
+        { id: 22, level: 'jee', title: 'Chemistry Notes - Organic', desc: 'Mechanisms, practice problems', type: 'pdf', tags:['chemistry','organic'], date: '2024-06-05', link:'https://www.pw.live/iit-jee/exams/amines-jee-notes' },
+        { id: 23, level: 'jee', title: 'Mathematics Problem Sets', desc: 'Calculus & Algebra deep practice', type: 'pdf', tags:['math'], date: '2024-08-02', link:'https://www.iitianacademy.com/iit-jee-advanced-maths-study-materials-chapter-wise/' },
+        { id: 24, level: 'jee', title: 'JEE Advanced Past Papers (Solved)', desc: '2010 - 2024 categorized', type: 'test', tags:['pastpapers','solved'], date: '2024-09-10', link:'https://www.aakash.ac.in/jee-advanced-previous-year-question-papers' },
+        { id: 25, level: 'jee', title: 'Formula Sheets (PCM)', desc: 'Quick revision sheets', type: 'pdf', tags:['formulas'], date: '2024-10-01', link:'https://unacademy.com/content/wp-content/uploads/sites/2/2022/08/IIT-JEE-Formula-PCM.pdf' },
+        { id: 26, level: 'jee', title: 'Advanced Concept Videos', desc: 'Expert lectures & problem walkthroughs', type: 'video', tags:['video','lectures'], date: '2024-09-30', link:'https://www.youtube.com/watch?v=-TxQOZjq5Xs&list=PLbu_fGT0MPsvOennr2hL6WedMjtK2rxjl' },
+        { id: 27, level: 'jee', title: 'Topic-wise Concept Tests', desc: 'Short timed tests by topic', type: 'test', tags:['topicwise'], date: '2024-11-01', link:'https://www.embibe.com/exams/jee-advanced-mock-test/' },
+        { id: 28, level: 'jee', title: 'JEE Problem-Solving Workbook', desc: '500+ graded problems', type: 'pdf', tags:['practice','workbook'], date: '2024-10-15', link:'https://www.iitjeebooks.com/p/recent-books.html' },
+
+        // NEET (expanded)
+        { id: 31, level: 'neet', title: 'Biology Mock Tests (Zoology)', desc: '25 tests', type: 'test', tags:['zoology','mock'], date: '2024-05-02', link:'https://neet.ntaonline.in/' },
+        { id: 32, level: 'neet', title: 'Biology Mock Tests (Botany)', desc: '25 tests', type: 'test', tags:['botany','mock'], date: '2024-05-02', link:'https://neet.ntaonline.in/' },
+        { id: 33, level: 'neet', title: 'Physics Formula & Concept Maps', desc: 'All chapters mapped for quick recall', type: 'pdf', tags:['physics'], date: '2023-10-10', link:'https://byjus.com/neet/physics-formulas/' },
+        { id: 34, level: 'neet', title: 'Chemistry Notes - Inorganic', desc: 'NCERT-based with problem sets', type: 'pdf', tags:['chemistry','inorganic'], date: '2024-03-12', link:'https://www.embibe.com/exams/neet-chemistry-notes/' },
+        { id: 35, level: 'neet', title: 'NEET Previous Year Questions', desc: 'Chapter-wise compilation', type: 'test', tags:['pastpapers'], date: '2024-02-20', link:'https://sathee.iitk.ac.in/article/medical/neet_question_paper__download_neet_previous_year_question_papers_with_solutions_pdfs' },
+        { id: 36, level: 'neet', title: 'NEET Full Syllabus Tests', desc: '10 full-length sets with analysis', type: 'test', tags:['fullsprint'], date: '2024-06-18', link:'https://www.ourselfstudy.com/mock-test/neet' },
+        { id: 37, level: 'neet', title: 'High-yield Biology Notes', desc: 'Mnemonics & quick facts', type: 'pdf', tags:['biology','highyield'], date: '2024-08-05', link:'https://www.pw.live/neet/exams/neet-biology-notes' },
+        { id: 38, level: 'neet', title: 'NEET Strategy Videos', desc: 'Time-management & attempt strategy', type: 'video', tags:['strategy','video'], date: '2024-10-02', link:'https://www.youtube.com/@UnacademyNEET' },
+
+        // GATE (expanded)
+        { id: 41, level: 'gate', title: 'GATE CS Previous Papers', desc: 'Last 10 years with full solutions', type: 'test', tags:['cs','pastpapers'], date: '2024-03-01', link:'https://www.shiksha.com/engineering/articles/last-10-years-gate-question-papers-with-solutions-for-cse-pdf-blogId-209336' },
+        { id: 42, level: 'gate', title: 'Engineering Mathematics Notes', desc: 'Comprehensive coverage + solved examples', type: 'pdf', tags:['math'], date: '2024-07-07', link:'https://www.selfstudys.com/gate/civil-engineering/online/exam/engineering-mathematics' },
+        { id: 43, level: 'gate', title: 'Data Structures & Algorithms Notes', desc: 'Core concepts, proofs & practice', type: 'pdf', tags:['dsa'], date: '2024-08-25', link:'https://www.geeksforgeeks.org/dsa/data-structures-and-algorithms-dsa-guide-for-gate-cs-exam/' },
+        { id: 44, level: 'gate', title: 'GATE General Aptitude Practice', desc: '500 questions with solutions', type: 'test', tags:['ga'], date: '2024-05-30', link:'https://gatecse.in/gate-cse-resources/' },
+        { id: 45, level: 'gate', title: 'Subject-wise Mock Tests (CS)', desc: 'All subjects: 8 full mocks', type: 'test', tags:['mock','cs'], date: '2024-09-08', link:'https://www.geeksforgeeks.org/gate/gate-cse-mock-test-2025-online/' },
+        { id: 46, level: 'gate', title: 'GATE Topper Strategy Videos', desc: 'Interviews & tips from top rankers', type: 'video', tags:['video','interview'], date: '2024-10-20', link:'https://www.youtube.com/@GateSmashers' },
+        { id: 47, level: 'gate', title: 'System Design Primer (GATE CS)', desc: 'Key concepts and example questions', type: 'pdf', tags:['systemdesign'], date: '2024-11-01', link:'https://github.com/donnemartin/system-design-primer' },
+        { id: 48, level: 'gate', title: 'GATE Mock Series (Timed)', desc: 'Adaptive mock series with analytics', type: 'test', tags:['adaptive','mocks'], date: '2024-11-05', link:'https://www.testbook.com/gate-test-series' }
+    ];
+
+    // ===== Rendering / Filter logic (single global loading) =====
+    const panes = {
+        '10th': () => document.getElementById('tab-10th'),
+        '12th': () => document.getElementById('tab-12th'),
+        'jee': () => document.getElementById('tab-jee'),
+        'neet': () => document.getElementById('tab-neet'),
+        'gate': () => document.getElementById('tab-gate'),
+    };
+    const globalLoading = () => document.getElementById('global-loading');
+    let activeLevel = '10th';
+    let renderToken = 0; // helps ignore stale renders if any
+
+    function showGlobalLoading(show = true) {
+        const gl = globalLoading();
+        if (!gl) return;
+        gl.style.display = show ? 'block' : 'none';
+    }
+
+    // small helper to safely create resource card DOM
+    function createResourceCard(r) {
+        const card = document.createElement('div');
+        card.className = 'resource-card';
+
+        const top = document.createElement('div');
+        top.innerHTML = `<h4>${r.title}</h4><p>${r.desc}</p>`;
+
+        const metaRow = document.createElement('div');
+        metaRow.className = 'meta-row';
+        metaRow.style.display = 'flex';
+        metaRow.style.justifyContent = 'space-between';
+        metaRow.style.alignItems = 'center';
+
+        const meta = document.createElement('div');
+        meta.className = 'meta';
+        meta.innerHTML = `<span class="meta-type">${r.type.toUpperCase()}</span> <span> • </span> <span>${(new Date(r.date)).toLocaleDateString()}</span>`;
+
+        const actions = document.createElement('div');
+        actions.style.display = 'flex';
+        actions.style.gap = '8px';
+        actions.style.alignItems = 'center';
+
+        const openBtn = document.createElement('button');
+        openBtn.className = 'small-btn open-btn';
+        openBtn.textContent = 'Open';
+        // store the link on dataset
+        openBtn.dataset.link = r.link ? r.link : '';
+
+        openBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const link = openBtn.dataset.link;
+            if (link && link !== '#') {
+                window.open(link, '_blank', 'noopener');
+            } else {
+                alert('Open: ' + r.title);
+            }
+        });
+
+        actions.appendChild(openBtn);
+
+        metaRow.appendChild(meta);
+        metaRow.appendChild(actions);
+
+        card.appendChild(top);
+        card.appendChild(metaRow);
+
+        const tagSpan = document.createElement('span');
+        tagSpan.className = `resource-tag ${r.type}`;
+        tagSpan.textContent = r.type;
+        card.appendChild(tagSpan);
+
+        return card;
+    }
+
+    function renderResourcesFor(level) {
+        const thisToken = ++renderToken;
+        showGlobalLoading(true);
+
+        // small microtask delay to allow UI to show loading overlay instantly
+        setTimeout(() => {
+            // if token changed, abort this render (prevent race)
+            if (thisToken !== renderToken) return;
+
+            const searchInput = document.getElementById('searchInput');
+            const sortSelect = document.getElementById('sortSelect');
+            const searchText = searchInput ? searchInput.value.trim().toLowerCase() : '';
+            const checkedTypes = Array.from(document.querySelectorAll('.type-filter:checked')).map(n => n.value);
+            const sortVal = sortSelect ? sortSelect.value : 'newest';
+
+            let filtered = resources.filter(r => r.level === level && checkedTypes.includes(r.type));
+
+            if (searchText) {
+                filtered = filtered.filter(r =>
+                    r.title.toLowerCase().includes(searchText) ||
+                    (r.desc && r.desc.toLowerCase().includes(searchText)) ||
+                    (r.tags && r.tags.join(' ').toLowerCase().includes(searchText))
+                );
+            }
+
+            // sort
+            if (sortVal === 'alpha') {
+                filtered.sort((a,b) => a.title.localeCompare(b.title));
+            } else {
+                filtered.sort((a,b) => new Date(b.date) - new Date(a.date));
+            }
+
+            // build DOM
+            const container = document.createElement('div');
+            const h3Icon = level === '10th' ? 'book' : level === '12th' ? 'graduation-cap' : level === 'jee' ? 'atom' : level === 'neet' ? 'stethoscope' : 'cogs';
+            const titleText = level === '10th' ? '10th Resources' : level === '12th' ? '12th Resources' : level.toUpperCase() + ' Resources';
+            container.innerHTML = `<h3><i class="fas fa-${h3Icon}"></i> ${titleText}</h3>`;
+            const grid = document.createElement('div');
+            grid.className = 'resource-grid';
+
+            if (filtered.length === 0) {
+                const emptyCard = document.createElement('div');
+                emptyCard.className = 'resource-card';
+                emptyCard.innerHTML = `<h4>No resources found</h4><p>Try adjusting filters or search terms.</p>`;
+                grid.appendChild(emptyCard);
+            } else {
+                filtered.forEach(r => {
+                    const card = createResourceCard(r);
+                    grid.appendChild(card);
+                });
+            }
+
+            container.appendChild(grid);
+
+            // replace pane content and toggle active pane
+            Object.keys(panes).forEach(k => {
+                const p = panes[k]();
+                if (p) p.classList.remove('active');
+            });
+            const pane = panes[level]();
+            if (!pane) return;
+            pane.innerHTML = '';
+            pane.appendChild(container);
+            pane.classList.add('active');
+
+            showGlobalLoading(false);
+        }, 80);
+    }
+
+    // Tab click logic & Filters - run after DOM ready
+    document.addEventListener('DOMContentLoaded', () => {
+        const tabButtons = document.querySelectorAll('.resource-tab-btn');
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                tabButtons.forEach(b => b.classList.remove('active'));
+                button.classList.add('active');
+
+                activeLevel = button.dataset.tab;
+                renderResourcesFor(activeLevel);
+            });
+        });
+
+        document.getElementById('searchInput')?.addEventListener('input', () => renderResourcesFor(activeLevel));
+        document.getElementById('sortSelect')?.addEventListener('change', () => renderResourcesFor(activeLevel));
+        document.querySelectorAll('.type-filter').forEach(cb => cb.addEventListener('change', () => {
+            // ensure at least one type filter remains checked; if none, re-check all
+            const anyChecked = Array.from(document.querySelectorAll('.type-filter')).some(n => n.checked);
+            if (!anyChecked) {
+                document.querySelectorAll('.type-filter').forEach(n => n.checked = true);
+            }
+            renderResourcesFor(activeLevel);
+        }));
+
+        // initial render for default active tab
+        const activeBtn = document.querySelector('.resource-tab-btn.active');
+        if (activeBtn && activeBtn.dataset && activeBtn.dataset.tab) activeLevel = activeBtn.dataset.tab;
+        renderResourcesFor(activeLevel);
+    });
+</script>

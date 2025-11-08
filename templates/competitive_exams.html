@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GovExams PathFinder - Central & State Exams (AP & TS)</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        :root {
+            /* Core Colors */
+            --primary-blue: #0A66C2;
+            --secondary-blue: #1DA1F2;
+            --text-dark: #1F1F39;
+            --text-medium: #6D6D80;
+            --text-light: #A0A0B3;
+            --bg-white: #FFFFFF;
+            --bg-light-gray: #F8F9FA;
+            --bg-lighter-gray: #FAFBFC;
+            --border-color: #EAEAEA;
+
+            /* Shadows */
+            --shadow-light: 0px 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0px 8px 20px rgba(0, 0, 0, 0.08);
+
+             /* Specific Colors for Exam Categories */
+            --central-color: #3B82F6; /* Blue */
+            --ap-color: #10B981;    /* Green */
+            --ts-color: #F97316;    /* Orange */
+        }
+
+        /* --- General Setup --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Poppins', sans-serif; color: var(--text-dark); background-color: var(--bg-white); line-height: 1.6; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        section { padding: 50px 20px; }
+        h1, h2, h3, h4 { font-weight: 700; color: var(--text-dark); }
+        h2 { font-size: 30px; text-align: center; margin-bottom: 15px; }
+        .section-subtitle { font-size: 15px; color: var(--text-medium); text-align: center; max-width: 600px; margin: 0 auto 40px auto; }
+
+        .btn { display: inline-block; padding: 8px 20px; border-radius: 6px; text-decoration: none; font-weight: 500; transition: all 0.3s ease; font-size: 14px; text-align: center; border: 1px solid transparent; }
+        .btn-primary { background-color: var(--primary-blue); color: white; border-color: var(--primary-blue); }
+        .btn-primary:hover { background-color: #085aab; border-color: #085aab; }
+        .btn-secondary { background: var(--bg-white); color: var(--primary-blue); border: 1px solid var(--border-color); }
+        .btn-secondary:hover { background-color: var(--bg-light-gray); }
+        .btn-outline { background-color: transparent; color: var(--primary-blue); border: 1px solid var(--primary-blue); }
+        .btn-outline:hover { background-color: var(--primary-blue); color: white; }
+
+        /* --- Hero Section (MODIFIED) --- */
+        .hero-section {
+            background-color: var(--bg-lighter-gray);
+            padding: 60px 20px;
+            display: flex; /* Changed */
+            justify-content: space-between; /* Changed */
+            align-items: center; /* Changed */
+            gap: 40px; /* Added gap */
+            max-width: 1200px; /* Limit width */
+            margin: 0 auto; /* Center section */
+        }
+        .hero-content {
+            flex: 1; /* Take available space */
+            max-width: 550px;
+            text-align: left; /* Align text left */
+        }
+        .hero-content h1 {
+            font-size: 40px; /* Adjusted size */
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        .hero-content h1 span { color: var(--primary-blue); }
+        .hero-content p {
+            font-size: 16px;
+            color: var(--text-medium);
+            margin-bottom: 30px;
+        }
+        .hero-actions { display: flex; gap: 15px; align-items: center; }
+
+        .hero-image-wrapper { /* Added for image */
+            flex: 0 0 45%; /* Fixed width percentage */
+            max-width: 500px; /* Max width for image */
+            display: flex;
+            justify-content: center;
+        }
+        .hero-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            box-shadow: var(--shadow-medium);
+        }
+        /* --- End Hero Modification --- */
+
+        /* --- Exam Sections --- */
+        .exam-section { background-color: var(--bg-light-gray); }
+        .exam-section h2 { margin-bottom: 40px; position: relative; display: inline-block; left: 50%; transform: translateX(-50%); }
+        .exam-section h2::after { content: ''; display: block; width: 60px; height: 3px; margin: 8px auto 0; }
+        .central-exams h2::after { background-color: var(--central-color); }
+        .ap-exams h2::after { background-color: var(--ap-color); }
+        .ts-exams h2::after { background-color: var(--ts-color); }
+
+        .exam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .exam-card { background-color: var(--bg-white); border-radius: 10px; border: 1px solid var(--border-color); padding: 20px; box-shadow: var(--shadow-light); transition: transform 0.2s ease, box-shadow 0.2s ease; display: flex; flex-direction: column; }
+        .exam-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-medium); }
+        .exam-card-header { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid var(--border-color); }
+        .exam-card-icon { font-size: 20px; width: 40px; height: 40px; border-radius: 8px; display: flex; justify-content: center; align-items: center; color: white; flex-shrink: 0; }
+        .central-exams .exam-card-icon { background-color: var(--central-color); }
+        .ap-exams .exam-card-icon { background-color: var(--ap-color); }
+        .ts-exams .exam-card-icon { background-color: var(--ts-color); }
+        .exam-card-title h3 { font-size: 18px; font-weight: 600; margin-bottom: 3px; }
+        .exam-card-title p { font-size: 13px; color: var(--text-light); font-weight: 500; }
+        .exam-card-body { flex-grow: 1; }
+        .exam-card-body ul { list-style: none; font-size: 14px; color: var(--text-medium); margin-bottom: 20px; }
+        .exam-card-body ul li { margin-bottom: 8px; display: flex; align-items: baseline; }
+        .exam-card-body ul li i { width: 18px; margin-right: 8px; color: var(--text-light); font-size: 13px; }
+        .exam-card-body ul li span { font-weight: 500; color: var(--text-dark); margin-right: 5px; }
+        .exam-card-footer { margin-top: auto; text-align: right; }
+
+        /* --- Footer (NEW Detailed Footer) --- */
+        .footer { background-color: var(--bg-white); border-top: 1px solid var(--border-color); padding: 60px 20px 20px 20px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 30px; max-width: 1200px; margin: 0 auto 40px auto; }
+        .footer-logo { font-size: 22px; font-weight: 700; color: var(--primary-blue); margin-bottom: 15px; }
+        .footer-column p { font-size: 14px; color: var(--text-medium); line-height: 1.6; margin-bottom: 15px; }
+        .footer-socials a { color: var(--text-light); margin-right: 15px; font-size: 18px; text-decoration: none; }
+        .footer-column h3 { font-size: 18px; margin-bottom: 20px; }
+        .footer-column ul { list-style: none; }
+        .footer-column ul li { margin-bottom: 12px; }
+        .footer-column ul a { text-decoration: none; color: var(--text-medium); font-weight: 500; font-size: 14px; }
+        .footer-column ul a:hover { color: var(--primary-blue); }
+        .footer-bottom { text-align: center; padding-top: 20px; border-top: 1px solid var(--border-color); max-width: 1200px; margin: 0 auto; color: var(--text-light); font-size: 13px; }
+        /* --- End Footer Styles --- */
+
+        /* --- Responsive Adjustments --- */
+         @media (max-width: 992px) {
+            .hero-section { flex-direction: column; text-align: center; gap: 30px; }
+            .hero-content { max-width: 100%; text-align: center;} /* Center text */
+            .hero-actions { justify-content: center; }
+            .hero-image-wrapper { max-width: 400px; } /* Slightly reduce image size */
+            .exam-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+         }
+        @media (max-width: 768px) {
+             h1 { font-size: 30px !important; }
+             h2 { font-size: 26px; }
+             .hero-section h1 { font-size: 32px; }
+             .exam-grid { grid-template-columns: 1fr; }
+             .footer-grid { grid-template-columns: 1fr; text-align: center; }
+             .footer-socials { justify-content: center; display: flex; }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero-section"> <div class="hero-content">
+            <h1>Central & State <br><span>Government Exams</span></h1>
+            <p>Your comprehensive guide to major government recruitment exams conducted by the Central Government, Andhra Pradesh (APPSC), and Telangana (TSPSC).</p>
+            <div class="hero-actions">
+                 <a href="#central-exams" class="btn btn-primary">Explore Exams</a>
+                 <a href="#resources" class="btn btn-secondary">Prep Resources</a>
+            </div>
+        </div>
+        <div class="hero-image-wrapper">
+             <img src="/static/competetive_exams.jpg" alt="Students preparing for government exams" class="hero-image">
+        </div>
+    </section>
+
+    <div class="container">
+
+        <section id="central-exams" class="exam-section central-exams">
+            <h2>Central Government Exams</h2>
+            <div class="exam-grid">
+
+                <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-card-icon"><i class="fas fa-landmark"></i></div>
+                        <div class="exam-card-title">
+                            <h3>UPSC Civil Services (CSE)</h3>
+                            <p>Union Public Service Commission</p>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <ul>
+                            <li><i class="fas fa-user-graduate"></i><span>Eligibility:</span> Graduation</li>
+                            <li><i class="fas fa-calendar-alt"></i><span>Frequency:</span> Annual</li>
+                            <li><i class="fas fa-users"></i><span>Posts:</span> IAS, IPS, IFS, IRS, etc.</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="https://www.upsc.gov.in" class="btn btn-outline">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-card-icon"><i class="fas fa-calculator"></i></div>
+                        <div class="exam-card-title">
+                            <h3>SSC CGL</h3>
+                            <p>Staff Selection Commission</p>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <ul>
+                            <li><i class="fas fa-user-graduate"></i><span>Eligibility:</span> Graduation</li>
+                            <li><i class="fas fa-calendar-alt"></i><span>Frequency:</span> Annual</li>
+                            <li><i class="fas fa-briefcase"></i><span>Posts:</span> Asst. Audit Officer, Inspector, etc.</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="https://ssc.gov.in" class="btn btn-outline">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                 <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-card-icon"><i class="fas fa-pencil-alt"></i></div>
+                        <div class="exam-card-title">
+                            <h3>SSC CHSL (10+2)</h3>
+                            <p>Staff Selection Commission</p>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <ul>
+                            <li><i class="fas fa-user-graduate"></i><span>Eligibility:</span> 12th Pass</li>
+                            <li><i class="fas fa-calendar-alt"></i><span>Frequency:</span> Annual</li>
+                            <li><i class="fas fa-keyboard"></i><span>Posts:</span> LDC, JSA, PA, SA, DEO</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="https://ssc.gov.in" class="btn btn-outline">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-card-icon"><i class="fas fa-university"></i></div>
+                        <div class="exam-card-title">
+                            <h3>IBPS PO / Clerk</h3>
+                            <p>Institute of Banking Personnel Selection</p>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <ul>
+                            <li><i class="fas fa-user-graduate"></i><span>Eligibility:</span> Graduation</li>
+                            <li><i class="fas fa-calendar-alt"></i><span>Frequency:</span> Annual</li>
+                            <li><i class="fas fa-building"></i><span>Posts:</span> PO, Clerk in Public Sector Banks</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="https://www.ibps.in" class="btn btn-outline">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                 <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-card-icon"><i class="fas fa-landmark"></i></div>
+                        <div class="exam-card-title">
+                            <h3>SBI PO / Clerk</h3>
+                            <p>State Bank of India</p>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <ul>
+                            <li><i class="fas fa-user-graduate"></i><span>Eligibility:</span> Graduation</li>
+                            <li><i class="fas fa-calendar-alt"></i><span>Frequency:</span> Annual</li>
+                            <li><i class="fas fa-building"></i><span>Posts:</span> Probationary Officer, Clerk in SBI</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="https://sbi.co.in/careers" class="btn btn-outline">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                 <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-card-icon"><i class="fas fa-train"></i></div>
+                        <div class="exam-card-title">
+                            <h3>RRB NTPC / Group D</h3>
+                            <p>Railway Recruitment Boards</p>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <ul>
+                            <li><i class="fas fa-user-graduate"></i><span>Eligibility:</span> 12th / Graduation (Varies)</li>
+                            <li><i class="fas fa-calendar-alt"></i><span>Frequency:</span> Irregular</li>
+                            <li><i class="fas fa-subway"></i><span>Posts:</span> Station Master, Clerk, Track Maintainer etc.</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="https://indianrailways.gov.in" class="btn btn-outline">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                 <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-card-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div class="exam-card-title">
+                            <h3>Defence Exams (CDS, NDA)</h3>
+                            <p>UPSC / Indian Air Force</p>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <ul>
+                            <li><i class="fas fa-user-graduate"></i><span>Eligibility:</span> 12th / Graduation (Varies)</li>
+                            <li><i class="fas fa-calendar-alt"></i><span>Frequency:</span> Biannual / Annual</li>
+                            <li><i class="fas fa-fighter-jet"></i><span>Posts:</span> Officers in Army, Navy, Air Force</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="https://www.upsc.gov.in" class="btn btn-outline">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-card-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div class="exam-card-title">
+                            <h3>Defence Exams (AFCAT)</h3>
+                            <p>UPSC / Indian Air Force</p>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <ul>
+                            <li><i class="fas fa-user-graduate"></i><span>Eligibility:</span> 12th / Graduation (Varies)</li>
+                            <li><i class="fas fa-calendar-alt"></i><span>Frequency:</span> Biannual / Annual</li>
+                            <li><i class="fas fa-fighter-jet"></i><span>Posts:</span> Officers in Army, Navy, Air Force</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="https://afcat.cdac.in" class="btn btn-outline">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-card-icon"><i class="fas fa-balance-scale-right"></i></div>
+                        <div class="exam-card-title">
+                            <h3>RBI Grade B / Assistant</h3>
+                            <p>Reserve Bank of India</p>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <ul>
+                            <li><i class="fas fa-user-graduate"></i><span>Eligibility:</span> Graduation</li>
+                            <li><i class="fas fa-calendar-alt"></i><span>Frequency:</span> Annual</li>
+                            <li><i class="fas fa-piggy-bank"></i><span>Posts:</span> Managerial & Assistant Roles in RBI</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="https://www.rbi.org.in" class="btn btn-outline">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ap-exams" class="exam-section ap-exams">
+            <h2>Andhra Pradesh State Exams</h2>
+            <div class="exam-grid">
+
+                 <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-card-icon"><i class="fas fa-users-cog"></i></div>
+                        <div class="exam-card-title">
+                            <h3>APPSC Group 1</h3>
+                            <p>Andhra Pradesh Public Service Commission</p>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <ul>
+                            <li><i class="fas fa-user-graduate"></i><span>Eligibility:</span> Graduation</li>
+                            <li><i class="fas fa-calendar-alt"></i><span>Frequency:</span> Irregular</li>
+                            <li><i class="fas fa-user-tie"></i><span>Posts:</span> Deputy Collector, DSP, CTO etc.</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="https://psc.ap.gov.in" class="btn btn-outline">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                 <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-card-icon"><i class="fas fa-users"></i></div>
+                        <div class="exam-card-title">
+                            <h3>APPSC Group 2</h3>
+                            <p>Andhra Pradesh Public Service Commission</p>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <ul>
+                            <li><i class="fas fa-user-graduate"></i><span>Eligibility:</span> Graduation</li>
+                            <li><i class="fas fa-calendar-alt"></i><span>Frequency:</span> Irregular</li>
+                            <li><i class="fas fa-user-edit"></i><span>Posts:</span> Asst. Section Officer, ACTO etc.</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="https://psc.ap.gov.in" class="btn btn-outline">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                 <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-card-icon"><i class="fas fa-user-tag"></i></div>
+                        <div class="exam-card-title">
+                            <h3>APPSC Group 3 (Panchayat Sec.)</h3>
+                            <p>Andhra Pradesh Public Service Commission</p>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <ul>
+                            <li><i class="fas fa-user-graduate"></i><span>Eligibility:</span> Graduation</li>
+                            <li><i class="fas fa-calendar-alt"></i><span>Frequency:</span> Irregular</li>
+                            <li><i class="fas fa-vote-yea"></i><span>Posts:</span> Panchayat Secretary</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="https://psc.ap.gov.in" class="btn btn-outline">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                 <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-card-icon"><i class="fas fa-user-shield"></i></div>
+                        <div class="exam-card-title">
+                            <h3>AP Police SI / Constable</h3>
+                            <p>AP State Level Police Recruitment Board</p>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <ul>
+                            <li><i class="fas fa-user-graduate"></i><span>Eligibility:</span> Intermediate / Graduation</li>
+                            <li><i class="fas fa-calendar-alt"></i><span>Frequency:</span> Irregular</li>
+                            <li><i class="fas fa-taxi"></i><span>Posts:</span> Sub Inspector, Constable</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="https://slprb.ap.gov.in" class="btn btn-outline">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                 <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-card-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <div class="exam-card-title">
+                            <h3>AP DSC / TET</h3>
+                            <p>Dept. of School Education, AP</p>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <ul>
+                            <li><i class="fas fa-user-graduate"></i><span>Eligibility:</span> Graduation + B.Ed/D.Ed</li>
+                            <li><i class="fas fa-calendar-alt"></i><span>Frequency:</span> Irregular</li>
+                            <li><i class="fas fa-school"></i><span>Posts:</span> School Assistants, SGTs</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="https://cse.ap.gov.in" class="btn btn-outline">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                 <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-card-icon"><i class="fas fa-hard-hat"></i></div>
+                        <div class="exam-card-title">
+                            <h3>APPSC AE / AEE</h3>
+                            <p>Andhra Pradesh Public Service Commission</p>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <ul>
+                            <li><i class="fas fa-user-graduate"></i><span>Eligibility:</span> Diploma / B.E/B.Tech</li>
+                            <li><i class="fas fa-calendar-alt"></i><span>Frequency:</span> Irregular</li>
+                            <li><i class="fas fa-cogs"></i><span>Posts:</span> Asst. Engineer, Asst. Executive Engineer</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="https://psc.ap.gov.in" class="btn btn-outline">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ts-exams" class="exam-section ts-exams">
+            <h2>Telangana State Exams</h2>
+            <div class="exam-grid">
+
+                 <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-card-icon"><i class="fas fa-users-cog"></i></div>
+                        <div class="exam-card-title">
+                            <h3>TSPSC Group 1</h3>
+                            <p>Telangana State Public Service Commission</p>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <ul>
+                            <li><i class="fas fa-user-graduate"></i><span>Eligibility:</span> Graduation</li>
+                            <li><i class="fas fa-calendar-alt"></i><span>Frequency:</span> Irregular</li>
+                            <li><i class="fas fa-user-tie"></i><span>Posts:</span> Deputy Collector, DSP, CTO etc.</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="https://www.tspsc.gov.in" class="btn btn-outline">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+                 <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-card-icon"><i class="fas fa-users"></i></div>
+                        <div class="exam-card-title">
+                            <h3>TSPSC Group 2</h3>
+                            <p>Telangana State Public Service Commission</p>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <ul>
+                            <li><i class="fas fa-user-graduate"></i><span>Eligibility:</span> Graduation</li>
+                            <li><i class="fas fa-calendar-alt"></i><span>Frequency:</span> Irregular</li>
+                            <li><i class="fas fa-user-edit"></i><span>Posts:</span> Municipal Comm., ACTO, Sub-Registrar etc.</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="https://www.tspsc.gov.in" class="btn btn-outline">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                 <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-card-icon"><i class="fas fa-user-friends"></i></div>
+                        <div class="exam-card-title">
+                            <h3>TSPSC Group 3</h3>
+                            <p>Telangana State Public Service Commission</p>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <ul>
+                            <li><i class="fas fa-user-graduate"></i><span>Eligibility:</span> Graduation</li>
+                            <li><i class="fas fa-calendar-alt"></i><span>Frequency:</span> Irregular</li>
+                            <li><i class="fas fa-clipboard-list"></i><span>Posts:</span> Senior Assistant, Auditor etc.</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="https://www.tspsc.gov.in" class="btn btn-outline">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                 <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-card-icon"><i class="fas fa-user-shield"></i></div>
+                        <div class="exam-card-title">
+                            <h3>TS Police SI / Constable</h3>
+                            <p>TS State Level Police Recruitment Board</p>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <ul>
+                            <li><i class="fas fa-user-graduate"></i><span>Eligibility:</span> Intermediate / Graduation</li>
+                            <li><i class="fas fa-calendar-alt"></i><span>Frequency:</span> Irregular</li>
+                            <li><i class="fas fa-taxi"></i><span>Posts:</span> Sub Inspector, Constable</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="https://www.tslprb.in" class="btn btn-outline">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                 <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-card-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                        <div class="exam-card-title">
+                            <h3>TS DSC / TET</h3>
+                            <p>Dept. of School Education, TS</p>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <ul>
+                            <li><i class="fas fa-user-graduate"></i><span>Eligibility:</span> Graduation + B.Ed/D.Ed</li>
+                            <li><i class="fas fa-calendar-alt"></i><span>Frequency:</span> Irregular</li>
+                            <li><i class="fas fa-school"></i><span>Posts:</span> School Assistants, SGTs, PETs</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="https://tstet.cgg.gov.in" class="btn btn-outline">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                 <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-card-icon"><i class="fas fa-bolt"></i></div>
+                        <div class="exam-card-title">
+                            <h3>TS TRANSCO</h3>
+                            <p>Telangana Power Utilities</p>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <ul>
+                            <li><i class="fas fa-user-graduate"></i><span>Eligibility:</span> B.E/B.Tech (Electrical)</li>
+                            <li><i class="fas fa-calendar-alt"></i><span>Frequency:</span> Irregular</li>
+                            <li><i class="fas fa-broadcast-tower"></i><span>Posts:</span> Assistant Engineer (Electrical)</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="https://www.tstransco.in" class="btn btn-outline">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="exam-card">
+                    <div class="exam-card-header">
+                        <div class="exam-card-icon"><i class="fas fa-bolt"></i></div>
+                        <div class="exam-card-title">
+                            <h3>TS GENCO</h3>
+                            <p>Telangana Power Utilities</p>
+                        </div>
+                    </div>
+                    <div class="exam-card-body">
+                        <ul>
+                            <li><i class="fas fa-user-graduate"></i><span>Eligibility:</span> B.E/B.Tech (Electrical)</li>
+                            <li><i class="fas fa-calendar-alt"></i><span>Frequency:</span> Irregular</li>
+                            <li><i class="fas fa-broadcast-tower"></i><span>Posts:</span> Assistant Engineer (Electrical)</li>
+                        </ul>
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="https://tssouthernpower.com" class="btn btn-outline">View Details <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <div class="footer-logo">EduMap</div>
+                <p>Your guide to Central and State Government Exams (AP & TS).</p>
+                <div class="footer-socials">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Central Exams</h3>
+                <ul>
+                    <li><a href="#">UPSC CSE</a></li>
+                    <li><a href="#">SSC CGL/CHSL</a></li>
+                    <li><a href="#">IBPS/SBI PO/Clerk</a></li>
+                    <li><a href="#">RRB NTPC/Group D</a></li>
+                    <li><a href="#">Defence Exams</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>State Exams</h3>
+                <ul>
+                    <li><a href="#">APPSC Groups</a></li>
+                    <li><a href="#">AP Police</a></li>
+                    <li><a href="#">AP DSC/TET</a></li>
+                    <li><a href="#">TSPSC Groups</a></li>
+                    <li><a href="#">TS Police</a></li>
+                    <li><a href="#">TS DSC/TET</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Disclaimer</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 EduMap. All Rights Reserved. Refer to official notifications for accurate details.</p>
+        </div>
+    </footer>
+    
+    </body>
+</html>

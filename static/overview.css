@@ -1,0 +1,463 @@
+.career-quiz-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #eef2ff, #f3f4ff);
+  padding: 20px 28px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.4);
+  box-shadow: 0px 3px 12px rgba(0,0,0,0.06);
+  gap: 24px;
+}
+
+.cq-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.cq-icon {
+  background: linear-gradient(90deg, #7c4dff, #5a36ff);
+  color: #fff;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cq-text h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1c1c1c;
+}
+
+.cq-text p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.cq-btn {
+  background: linear-gradient(90deg, #7c4dff, #5a36ff);
+  color: white;
+  padding: 10px 22px;
+  border-radius: 24px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.cq-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Responsive fix */
+@media (max-width: 600px) {
+  .career-quiz-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.clean-roadmap-container {
+margin: 25px 0 35px 0;
+background: white;
+border-radius: 16px;
+padding: 25px;
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+border: 1px solid #e8ecef;
+position: relative;
+overflow: hidden;
+}
+
+.clean-roadmap-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 25px;
+position: relative;
+z-index: 3;
+}
+
+.clean-header-content h2 {
+color: #1a365d;
+font-size: 24px;
+font-weight: 700;
+margin: 0 0 6px 0;
+}
+
+.clean-header-content p {
+color: #718096;
+font-size: 14px;
+margin: 0;
+font-weight: 500;
+}
+
+.clean-controls {
+display: flex;
+gap: 12px;
+align-items: center;
+background: #f7fafc;
+padding: 12px 18px;
+border-radius: 12px;
+border: 1px solid #e2e8f0;
+}
+
+.clean-control-group {
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.clean-control-group label {
+color: #4a5568;
+font-size: 12px;
+font-weight: 600;
+white-space: nowrap;
+}
+
+.clean-select {
+background: white;
+border: 1px solid #e2e8f0;
+border-radius: 8px;
+padding: 6px 10px;
+font-size: 12px;
+font-weight: 600;
+color: #2d3748;
+min-width: 100px;
+transition: all 0.2s ease;
+}
+
+.clean-select:focus {
+border-color: #4299e1;
+box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+}
+
+.clean-btn {
+padding: 8px 16px;
+border: none;
+border-radius: 10px;
+font-weight: 700;
+font-size: 12px;
+cursor: pointer;
+transition: all 0.3s ease;
+}
+
+.clean-btn-primary {
+background: linear-gradient(135deg, #4299e1, #3182ce);
+color: white;
+box-shadow: 0 2px 8px rgba(66, 153, 225, 0.3);
+}
+
+.clean-btn-primary:hover:not(:disabled) {
+transform: translateY(-1px);
+box-shadow: 0 4px 12px rgba(66, 153, 225, 0.4);
+}
+
+.clean-btn-ghost {
+background: white;
+color: #4a5568;
+border: 1px solid #e2e8f0;
+}
+
+.clean-btn-ghost:hover {
+background: #f7fafc;
+border-color: #cbd5e0;
+}
+
+.clean-btn:disabled {
+opacity: 0.6;
+cursor: not-allowed;
+transform: none !important;
+}
+
+.clean-roadmap-visual {
+position: relative;
+padding: 40px 20px 30px 20px;
+background: #f8fafc;
+border-radius: 12px;
+border: 1px solid #e2e8f0;
+}
+
+.clean-progress-line {
+position: absolute;
+left: 50px;
+right: 50px;
+top: 100px;
+height: 6px;
+background: #e2e8f0;
+border-radius: 8px;
+overflow: hidden;
+}
+
+.clean-progress-fill {
+position: absolute;
+left: 0;
+top: 0;
+height: 100%;
+background: linear-gradient(90deg, #48bb78, #38a169);
+border-radius: 8px;
+transition: width 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+box-shadow: 0 0 10px rgba(72, 187, 120, 0.3);
+}
+
+.clean-nodes-container {
+display: flex;
+justify-content: space-between;
+position: relative;
+z-index: 2;
+}
+
+.clean-roadmap-node {
+display: flex;
+flex-direction: column;
+align-items: center;
+text-align: center;
+width: 120px;
+cursor: pointer;
+transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+position: relative;
+}
+
+.clean-node-visual-wrapper {
+position: relative;
+margin-bottom: 15px;
+}
+
+.clean-node-orb {
+width: 65px;
+height: 65px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+position: relative;
+z-index: 3;
+transition: all 0.4s ease;
+box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+border: 3px solid transparent;
+}
+
+.clean-node-icon {
+font-size: 18px;
+color: white;
+z-index: 4;
+position: relative;
+}
+
+.clean-node-label {
+color: #2d3748;
+font-weight: 700;
+font-size: 13px;
+margin-bottom: 4px;
+transition: color 0.3s ease;
+}
+
+.clean-node-subtitle {
+color: #718096;
+font-size: 11px;
+min-height: 14px;
+font-weight: 500;
+}
+
+/* Node States */
+.clean-roadmap-node.completed .clean-node-orb {
+background: linear-gradient(135deg, #48bb78, #38a169);
+transform: scale(1);
+border-color: #48bb78;
+}
+
+.clean-roadmap-node.current .clean-node-orb {
+background: linear-gradient(135deg, #4299e1, #3182ce);
+transform: scale(1.1);
+box-shadow: 0 8px 25px rgba(66, 153, 225, 0.3);
+border-color: #4299e1;
+animation: clean-float 3s ease-in-out infinite;
+}
+
+.clean-roadmap-node.future .clean-node-orb {
+background: #e2e8f0;
+border-color: #cbd5e0;
+}
+
+.clean-roadmap-node.future .clean-node-icon {
+color: #a0aec0;
+}
+
+.clean-roadmap-node.future .clean-node-label {
+color: #a0aec0;
+}
+
+/* Enhanced Wave Animation */
+.clean-node-waves {
+position: absolute;
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+width: 80px;
+height: 80px;
+pointer-events: none;
+z-index: 2;
+}
+
+.clean-wave {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+border-radius: 50%;
+border: 2px solid rgba(66, 153, 225, 0.2);
+animation: clean-wave-expand 2.5s ease-out infinite;
+}
+
+.clean-wave-2 {
+animation-delay: 0.8s;
+border-color: rgba(66, 153, 225, 0.15);
+}
+
+.clean-wave-3 {
+animation-delay: 1.6s;
+border-color: rgba(66, 153, 225, 0.1);
+}
+
+@keyframes clean-wave-expand {
+0% {
+    transform: scale(0.8);
+    opacity: 1;
+}
+100% {
+    transform: scale(1.8);
+    opacity: 0;
+}
+}
+
+@keyframes clean-float {
+0%, 100% {
+    transform: scale(1.1) translateY(0px);
+}
+50% {
+    transform: scale(1.1) translateY(-5px);
+}
+}
+
+/* Connection Lines */
+.clean-node-connector {
+position: absolute;
+top: 32px;
+width: calc(100% - 65px);
+left: 65px;
+height: 2px;
+background: #e2e8f0;
+z-index: 1;
+}
+
+.clean-connector-fill {
+position: absolute;
+left: 0;
+top: 0;
+height: 100%;
+background: linear-gradient(90deg, #48bb78, #38a169);
+border-radius: 2px;
+transition: width 1s ease;
+}
+
+/* Progress Stats */
+.clean-roadmap-footer {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-top: 25px;
+padding-top: 20px;
+border-top: 1px solid #e2e8f0;
+}
+
+.clean-progress-stats {
+display: flex;
+align-items: center;
+gap: 20px;
+}
+
+.clean-progress-percent {
+font-size: 28px;
+font-weight: 800;
+color: #4299e1;
+}
+
+.clean-progress-text {
+color: #4a5568;
+font-size: 14px;
+font-weight: 600;
+}
+
+.clean-milestone-info {
+background: #f7fafc;
+padding: 10px 15px;
+border-radius: 8px;
+color: #4a5568;
+font-size: 13px;
+font-weight: 600;
+border: 1px solid #e2e8f0;
+}
+
+/* Toast Notification */
+.clean-toast {
+position: fixed;
+bottom: 30px;
+right: 30px;
+background: white;
+color: #2d3748;
+padding: 15px 20px;
+border-radius: 10px;
+box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+display: none;
+z-index: 10000;
+border-left: 4px solid #48bb78;
+border: 1px solid #e2e8f0;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+.clean-nodes-container {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+.clean-roadmap-node {
+    width: 100px;
+}
+
+.clean-node-orb {
+    width: 55px;
+    height: 55px;
+}
+
+.clean-progress-line {
+    display: none;
+}
+}
+
+@media (max-width: 768px) {
+.clean-roadmap-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.clean-controls {
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.clean-roadmap-footer {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+}

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Career Assessment Quiz</title>
+
+  <!-- quick marker: helps confirm the served file -->
+  <meta name="served-by" content="career_quiz_v1">
+
+  <!-- Styles (kept as before) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* (Paste all your CSS here exactly as before) */
+    :root{
+      --bg:#f7fafc; --card:#ffffff; --accent:#1f6feb;
+      --primary-purple:#6b21a8; --primary-blue:#0b5fff;
+      --bg-white:#ffffff; --border-color:#e6e6f0;
+      --bg-lighter-gray:#f8f8fb; --text-medium:#6b7280;
+      --text-dark:#111827; --text-light:#9ca3af;
+      --shadow-sm: 0 6px 18px rgba(15,23,42,0.06);
+    }
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;margin:0;background:var(--bg);color:var(--text-dark);}
+    .page-container{max-width:1200px;margin:28px auto;padding:18px;}
+    .page-header{text-align:left;margin-bottom:30px;}
+    .page-header h1{font-size:28px;margin-bottom:5px;}
+    .page-header p{font-size:15px;color:var(--text-medium);margin-top:0;}
+    .quiz-layout{display:flex;gap:30px;align-items:flex-start;}
+    .quiz-main-content{flex-grow:1;}
+    .quiz-sidebar{width:300px;flex-shrink:0;}
+    /* ... INCLUDE THE REST OF YOUR CSS EXACTLY AS BEFORE ... */
+    /* For brevity I'm not repeating all CSS here. Use your existing CSS block from the previous HTML. */
+
+    .quiz-intro-card{background-color:#F3F0FF;border-radius:8px;padding:20px 25px;margin-bottom:30px;}
+    .quiz-intro-card h4{font-size:16px;color:var(--primary-purple);margin-bottom:5px;display:flex;align-items:center;gap:8px;}
+    .quiz-intro-card p{font-size:14px;color:var(--text-medium);margin:0;}
+    .start-quiz-section{background-color:var(--bg-white);border:1px solid var(--border-color);border-radius:12px;padding:40px;text-align:center;box-shadow:var(--shadow-sm);}
+    .start-icon{width:50px;height:50px;background-color:var(--primary-purple);color:white;border-radius:50%;display:inline-flex;justify-content:center;align-items:center;font-size:22px;margin-bottom:15px;}
+    .start-quiz-section h3{font-size:20px;margin-bottom:10px;}
+    .start-quiz-section p{font-size:15px;color:var(--text-medium);max-width:520px;margin:0 auto 25px auto;}
+    .start-quiz-section .btn{padding:12px 25px;font-size:15px;display:inline-flex;align-items:center;gap:8px;border-radius:8px;border:0;cursor:pointer;}
+    .quiz-details-card,.quiz-benefits-card{background-color:var(--bg-lighter-gray);border:1px solid var(--border-color);border-radius:12px;padding:20px;margin-bottom:20px;}
+    .quiz-details-card h4,.quiz-benefits-card h4{font-size:16px;margin-bottom:15px;border-bottom:1px solid var(--border-color);padding-bottom:10px;}
+    .quiz-details-card ul,.quiz-benefits-card ul{list-style:none;padding-left:0;margin:0;}
+    .quiz-details-card li{display:flex;justify-content:space-between;font-size:14px;color:var(--text-medium);margin-bottom:10px;}
+    .quiz-details-card li strong{font-weight:600;color:var(--text-dark);}
+    .quiz-benefits-card li{position:relative;padding-left:20px;margin-bottom:8px;font-size:14px;color:var(--text-medium);}
+    .quiz-benefits-card li::before{content:"\f00c";font-family:'Font Awesome 6 Free';font-weight:900;color:var(--primary-blue);position:absolute;left:0;top:3px;font-size:12px;}
+    .quiz-area{background:var(--card);border-radius:12px;padding:20px;box-shadow:var(--shadow-sm);}
+    .quiz-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;}
+    .quiz-header h2{margin:0;font-size:18px;}
+    .progress-wrap{margin-bottom:16px;}
+    .progress{width:100%;height:12px;background:#f0f4ff;border-radius:8px;overflow:hidden;}
+    .progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#7cc3ff);transition:width .35s ease;}
+    .question-card{background:#fff;border-radius:10px;padding:18px;margin-bottom:12px;border:1px solid #f2f4f8;}
+    .q-meta{font-size:13px;color:var(--text-medium);margin-bottom:8px;}
+    .q-text{font-size:18px;margin-bottom:12px;color:var(--text-dark);}
+    .choices{display:flex;gap:8px;flex-wrap:wrap;}
+    .choice{padding:12px 14px;background:#fbfbff;border-radius:10px;cursor:pointer;border:1px solid #eef1ff;min-width:110px;text-align:center;transition:transform .12s ease, box-shadow .12s ease;}
+    .choice:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(15,23,42,0.06);}
+    .choice.selected{background:linear-gradient(180deg,#eef6ff,#ffffff);border-color:var(--accent);box-shadow:0 8px 24px rgba(31,111,235,0.08);}
+    .controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;}
+    .controls .left{display:flex;gap:8px;align-items:center;}
+    .controls .right{display:flex;gap:8px;align-items:center;}
+    .btn{background:var(--accent);color:#fff;padding:9px 14px;border-radius:8px;border:0;cursor:pointer;font-weight:600;box-shadow:0 6px 18px rgba(31,111,235,0.08);}
+    .btn.ghost{background:#fff;color:var(--accent);border:1px solid #e8f0ff;box-shadow:none;}
+    .btn.secondary{background:#6b7280;}
+    .btn[disabled]{opacity:0.6;cursor:not-allowed;box-shadow:none;}
+    .small{font-size:13px;color:var(--text-medium);}
+    .roadmap{background:#fbfdff;padding:18px;border-radius:10px;margin-top:14px;border:1px solid #eef6ff;}
+    .result-card{background:linear-gradient(180deg,#ffffff,#fcfdff);border-radius:12px;padding:18px;margin-top:18px;border:1px solid #eef6ff;}
+    .result-card h3{margin:0 0 8px 0;}
+    .result-steps{margin-top:12px;}
+    .result-steps li{margin-bottom:8px;font-size:14px;}
+    @media(max-width:992px){.quiz-layout{flex-direction:column;}.quiz-sidebar{width:100%;order:-1;margin-bottom:20px;}}
+
+  </style>
+</head>
+<body>
+  <div class="page-container career-quiz-page">
+    <div class="page-header">
+      <h1>Career Assessment Quiz</h1>
+      <p>Discover your ideal career path with AI-powered guidance</p>
+    </div>
+
+    <div class="quiz-layout">
+      <div class="quiz-main-content">
+        <div class="quiz-intro-card">
+          <h4><i class="fas fa-compass"></i> Career Path Discovery</h4>
+          <p>Answer questions to find careers that match your interests and skills</p>
+        </div>
+
+        <div class="quiz-area">
+          <div id="introBox">
+            <div class="start-quiz-section">
+              <div class="start-icon"><i class="fas fa-rocket"></i></div>
+              <h3>Start Your Journey</h3>
+              <p>Take our comprehensive assessment to discover careers that align with your personality, interests, and goals.</p>
+              <button id="startBtn" class="btn"><i class="fas fa-play"></i> Begin Assessment</button>
+            </div>
+          </div>
+
+          <div id="quizBox" style="display:none;margin-top:16px;">
+            <div class="quiz-header">
+              <h2>Career Assessment</h2>
+              <div class="small">30 Questions • approx 15 minutes</div>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress"><i id="progressBarInner" style="width:0%"></i></div>
+              <div class="q-meta" id="progressText">Question 1 of 30</div>
+            </div>
+
+            <div class="question-card">
+              <div class="q-text" id="qText"></div>
+              <div class="choices" id="choicesContainer"></div>
+            </div>
+
+            <div class="controls">
+              <div class="left">
+                <button id="prevBtn" class="btn ghost" disabled><i class="fas fa-arrow-left"></i> Prev</button>
+                <button id="saveNextBtn" class="btn ghost"><i class="fas fa-save"></i> Save & Next</button>
+                <div class="small" id="savedHint" style="margin-left:8px;color:var(--text-medium)"></div>
+              </div>
+              <div class="right">
+                <button id="nextBtn" class="btn ghost">Next <i class="fas fa-arrow-right"></i></button>
+                <button id="submitBtn" class="btn" style="display:none;background:#10b981"><i class="fas fa-check"></i> Final Submit</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="resultBox" style="display:none;">
+            <div class="result-card">
+              <h3 id="resultTitle">Your Recommended Career</h3>
+              <div class="small" id="resultReason" style="margin-top:6px;"></div>
+
+              <div class="roadmap" id="roadmapArea">
+                <h4 style="margin-top:0">Roadmap</h4>
+                <div id="roadmapContent"></div>
+                <div id="mermaidContainer" style="margin-top:12px;"></div>
+              </div>
+
+              <div style="margin-top:12px;display:flex;gap:8px;">
+                <a id="downloadBtn" class="btn ghost" href="#" style="text-decoration:none;">Download PDF</a>
+                <button id="retakeBtn" class="btn ghost">Retake Quiz</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="quiz-sidebar">
+        <div class="quiz-details-card">
+          <h4>Quiz Details</h4>
+          <ul>
+            <li><span>Duration</span><strong>15 mins</strong></li>
+            <li><span>Questions</span><strong>30</strong></li>
+            <li><span>Career Matches</span><strong>5+</strong></li>
+          </ul>
+        </div>
+        <div class="quiz-benefits-card">
+          <h4>What You'll Get</h4>
+          <ul>
+            <li>Personalized career recommendations</li>
+            <li>Skill gap analysis</li>
+            <li>Learning path suggestions</li>
+            <li>Salary expectations</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Marker so you can confirm this exact file loaded -->
+  <div id="servedMarker" style="display:none">served-by=career_quiz_v1</div>
+
+  <!-- load the quiz JS as a static file; using defer is important -->
+  
+
+</body>
+
+
+<script src="/static/quiz.js"></script>
+</html>

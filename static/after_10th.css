@@ -1,0 +1,776 @@
+:root {
+    /* Core Colors */
+    --primary-blue: #0A66C2; 
+    --secondary-blue: #1DA1F2; 
+    --text-dark: #1F1F39;
+    --text-medium: #6D6D80;
+    --text-light: #A0A0B3;
+    --bg-white: #FFFFFF;
+    --bg-light-gray: #F8F9FA; 
+    --bg-lighter-gray: #FAFBFC;
+    --border-color: #EAEAEA;
+
+    /* Shadows */
+    --shadow-light: 0px 4px 12px rgba(0, 0, 0, 0.05);
+    --shadow-medium: 0px 8px 20px rgba(0, 0, 0, 0.08);
+
+    /* Card-Specific Colors */
+    --card-science-bg: #E0E7FF; 
+    --card-science-text: #3B82F6; 
+    --card-commerce-bg: #D1FAE5; 
+    --card-commerce-text: #10B981; 
+    --card-arts-bg: #FFEDD5; 
+    --card-arts-text: #F97316; 
+    --card-vocational-bg: #FEE2E2; 
+    --card-vocational-text: #EF4444; 
+
+    /* Status Colors */
+    --status-active-bg: #D1FAE5;
+    --status-active-text: #10B981;
+    --status-inactive-bg: #FEE2E2;
+    --status-inactive-text: #EF4444;
+
+    /* Tag colors */
+    --tag-salary-bg: #E0F2FE; 
+    --tag-salary-text: #0284C7;
+    --tag-duration-bg: #FEF3C7;
+    --tag-duration-text: #D97706; 
+    --tag-high-bg: #FEE2E2; 
+    --tag-high-text: #DC2626; 
+    --tag-medium-bg: #FEF3C7; 
+    --tag-medium-text: #D97706; 
+    --tag-low-bg: #D1FAE5; /* Example for low */
+    --tag-low-text: #059669; /* Example for low */
+
+    /* New Growth Tag colors */
+    --tag-growing-bg: #E0E7FF;    /* Light Purple/Blue */
+    --tag-growing-text: #6366F1;   /* Purple */
+    --tag-high-growth-bg: #CCFBF1; /* Light Teal */
+    --tag-high-growth-text: #14B8A6;/* Teal */
+}
+
+/* --- General Setup --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--bg-white);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px; 
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+section {
+    padding: 60px 20px;
+}
+.full-width-section {
+        max-width: 100%;
+        padding-left: calc((100vw - 1200px) / 2); 
+        padding-right: calc((100vw - 1200px) / 2);
+}
+@media (max-width: 1200px) {
+    .full-width-section {
+            padding-left: 20px;
+            padding-right: 20px;
+    }
+}
+
+h1, h2, h3, h4 {
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+h2 {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    font-size: 15px;
+    color: var(--text-medium);
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    font-size: 15px;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: white;
+    border: 1px solid var(--primary-blue);
+}
+.btn-primary:hover {
+    background-color: #085aab;
+    border-color: #085aab;
+}
+
+.btn-secondary {
+    background: var(--bg-white);
+    color: var(--primary-blue);
+    border: 1px solid var(--border-color);
+}
+.btn-secondary:hover {
+    background-color: var(--bg-light-gray);
+}
+
+/* --- Main Layout (Simplified) --- */
+.main-wrapper {
+        max-width: 1200px; /* Content is centered */
+        margin: 0 auto;
+        padding: 0 20px; /* Add padding for smaller screens */
+}
+
+/* --- Main Content --- */
+.main-content {
+    background-color: var(--bg-white);
+    min-width: 0; 
+}
+
+/* --- Hero Section --- */
+.hero-section {
+    background-color: var(--bg-lighter-gray);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+}
+.hero-content {
+    flex: 1;
+    max-width: 500px;
+}
+.hero-content h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+.hero-content h1 span {
+    color: var(--primary-blue);
+}
+.hero-content p {
+    font-size: 16px;
+    color: var(--text-medium);
+    margin-bottom: 25px;
+}
+.hero-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+.hero-image-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    max-width: 500px; 
+}
+.hero-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: var(--shadow-medium);
+}
+
+/* --- Explore Stream Options --- */
+.stream-options {
+    background-color: var(--bg-white);
+}
+.stream-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+.stream-card {
+    background-color: var(--bg-lighter-gray);
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.stream-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-light);
+}
+.stream-card .icon {
+    font-size: 30px;
+    color: var(--primary-blue);
+    margin-bottom: 15px;
+    background-color: #EBF2FA; 
+    padding: 10px;
+    border-radius: 8px;
+}
+.stream-card h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+}
+.stream-card p {
+    font-size: 14px;
+    color: var(--text-medium);
+    margin-bottom: 15px;
+    flex-grow: 1; 
+}
+.stream-card .link {
+    font-size: 14px;
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-weight: 500;
+}
+.stream-card .link i {
+    margin-left: 5px;
+}
+
+/* --- Visualize Your Journey (RE-CORRECTED for header layout) --- */
+.journey-section {
+    background-color: var(--bg-light-gray);
+    /* padding remains */
+}
+
+.journey-tabs {
+    display: none; /* Hide the tabs */
+}
+
+.journey-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Keep 2 columns */
+    gap: 30px;
+    margin-top: 40px; /* Added margin */
+}
+
+.career-path-card {
+    background-color: var(--bg-white);
+    border-radius: 12px;
+    border: 1px solid var(--border-color); /* Add border */
+    box-shadow: var(--shadow-light);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative; /* Needed for the top border */
+    padding-top: 5px; /* Space for the top border */
+}
+
+.career-path-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+.career-path-card.science::before { background-color: var(--card-science-text); }
+.career-path-card.commerce::before { background-color: var(--card-commerce-text); }
+.career-path-card.arts::before { background-color: var(--card-arts-text); }
+.career-path-card.vocational::before { background-color: var(--card-vocational-text); }
+
+.career-path-header {
+    padding: 20px 20px 15px 20px; /* Adjusted padding */
+    display: flex;
+    justify-content: space-between; /* Space out entire title block and the final tag */
+    align-items: flex-start; /* Align items to the top */
+    gap: 15px; /* Gap between title-and-details and the final tag */
+    background-color: transparent; /* Remove colored background */
+}
+
+.header-main-info { /* New wrapper for the main title, salary, and duration */
+    display: flex;
+    flex-direction: column; /* Stack title and detail-tags vertically */
+    align-items: flex-start;
+    flex-grow: 1; /* Allow it to take up available space */
+}
+
+.header-title { /* Existing title wrapper */
+    display: flex;
+    align-items: baseline; /* Align h3 and p baseline */
+    gap: 10px; /* Space between title and its optional small description */
+    margin-bottom: 8px; /* Space between title line and salary/duration tags */
+}
+.header-title h3 {
+    font-size: 20px; /* Larger title */
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0; /* Reset margin */
+}
+.header-title p { /* Small description like "10th Grade" */
+    font-size: 13px;
+    color: var(--text-light); /* Lighter color for subtitle */
+    font-weight: 500;
+    margin-bottom: 0; /* Reset margin */
+}
+
+.header-detail-tags { /* New wrapper for Salary Range and Total Duration */
+    display: flex;
+    gap: 10px; /* Space between salary and duration tags */
+    align-items: center;
+}
+
+.header-tag { /* Existing base tag style */
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    line-height: 1; /* Prevent extra line height */
+}
+/* Specific color rules for salary and duration */
+.tag-salary { background-color: var(--tag-salary-bg); color: var(--tag-salary-text); }
+.tag-duration { background-color: var(--tag-duration-bg); color: var(--tag-duration-text); }
+
+/* The "Very High" / "High" / "Growing" tag is now isolated */
+.tag-growth-status { /* This is the single tag to the far right */
+    flex-shrink: 0; /* Prevent it from shrinking */
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    line-height: 1;
+}
+.tag-growth-status.growing {
+        background-color: var(--tag-growing-bg);
+        color: var(--tag-growing-text);
+}
+.tag-growth-status.high { 
+        background-color: var(--tag-high-growth-bg);
+        color: var(--tag-high-growth-text);
+}
+.tag-growth-status.very-high { /* Added for Science (PCM) */
+    background-color: var(--tag-high-growth-bg); /* Using same as 'high' for now, can be changed */
+    color: var(--tag-high-growth-text);
+}
+
+
+.career-path-body {
+    padding: 0 20px 20px 20px; /* Adjusted padding */
+    flex-grow: 1;
+}
+
+.timeline-step {
+    display: flex;
+    align-items: flex-start; /* Align items to top */
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px dashed var(--border-color); /* Dashed border */
+}
+.timeline-step:last-of-type { /* Adjust last step if it's the skills link */
+        border-bottom: none;
+}
+
+.step-number {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    background-color: var(--bg-light-gray);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-medium);
+    margin-top: 2px; /* Align with text */
+}
+
+.step-content {
+    flex-grow: 1; /* Take remaining space */
+}
+.step-content h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-light); /* Lighter color for step title */
+    margin-bottom: 2px;
+}
+.step-content p {
+    font-size: 15px;
+    font-weight: 600; /* Main text is bolder */
+    color: var(--text-dark);
+}
+
+.step-tags {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+}
+.step-tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background-color: var(--bg-lighter-gray); /* Default tag background */
+    color: var(--text-medium); /* Default tag text */
+    border: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.tag-difficulty-high, .step-tag.high {
+    background-color: var(--tag-high-bg); 
+    color: var(--tag-high-text); 
+    border-color: var(--tag-high-bg); /* Match border */
+}
+.tag-difficulty-medium, .step-tag.medium {
+    background-color: var(--tag-medium-bg); 
+    color: var(--tag-medium-text); 
+    border-color: var(--tag-medium-bg); /* Match border */
+}
+.tag-difficulty-low, .step-tag.low { 
+    background-color: var(--tag-low-bg); 
+    color: var(--tag-low-text); 
+    border-color: var(--tag-low-bg); /* Match border */
+}
+
+.view-skills-link { /* Styling for the last item */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0 0 0; /* Padding top only */
+    text-decoration: none;
+    font-weight: 600;
+    color: var(--primary-blue);
+    font-size: 14px;
+    border-top: 1px solid var(--border-color); /* Add border top */
+    margin-top: 15px; /* Space above */
+}
+
+.career-path-footer {
+    display: none;
+}
+/* --- End of Journey Correction --- */
+
+/* --- Styles for Expanded Journey Details --- */
+.view-skills-link {
+    cursor: pointer; /* Show it's clickable */
+}
+.view-skills-link i {
+    transition: transform 0.3s ease; /* Animate the icon */
+}
+.view-skills-link.expanded i {
+    transform: rotate(90deg); /* Rotate when expanded */
+}
+
+.expanded-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out, padding-top 0.4s ease-out;
+    /* padding-top will be added by JS */
+}
+
+/* Styles for the new content inside the expanded box */
+.expanded-content h4 {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    margin-top: 10px; /* Space between sections */
+}
+.expanded-content ul {
+    list-style: disc;
+    list-style-position: inside;
+    padding-left: 5px;
+    margin-bottom: 15px;
+}
+.expanded-content li {
+    font-size: 14px;
+    color: var(--text-medium);
+    margin-bottom: 5px;
+}
+.expanded-content li strong {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+/* --- Unsure Stream Section --- */
+.unsure-stream-section {
+    background-color: var(--bg-light-gray);
+    text-align: center;
+}
+.unsure-card {
+    background-color: var(--bg-white);
+    border-radius: 16px;
+    box-shadow: var(--shadow-medium);
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+.unsure-card .icon {
+    font-size: 40px;
+    color: var(--primary-blue);
+}
+.unsure-card h3 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+.unsure-card p {
+    font-size: 16px;
+    color: var(--text-medium);
+    max-width: 500px;
+}
+
+/* --- Career Guidance Resources (CORRECTED based on new image) --- */
+.resources-section {
+    /* padding remains the same */
+}
+.resources-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+.resource-card {
+    background-color: var(--bg-white); /* White background */
+    border-radius: 12px;
+    border: 1px solid var(--border-color); /* Subtle border */
+    padding: 25px;
+    box-shadow: var(--shadow-light); /* Light shadow */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex; /* Use flex for layout */
+    flex-direction: column; /* Stack elements vertically */
+    align-itemss: flex-start; /* Align content to the left */
+}
+.resource-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-medium);
+}
+.resource-card .icon-wrapper { /* Renamed for clarity */
+    width: 45px;
+    height: 45px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #EBF2FA; /* Light blue background */
+    border-radius: 8px; /* Rounded corners */
+    margin-bottom: 15px; /* Space below icon */
+}
+.resource-card .icon-wrapper i { /* Target icon inside wrapper */
+    font-size: 22px; /* Icon size */
+    color: var(--primary-blue);
+}
+.resource-card-content {
+    flex-grow: 1; /* Allow text content to take up space */
+}
+.resource-card-content h4 {
+    font-size: 18px; /* Heading size */
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 8px; /* Space below heading */
+}
+.resource-card-content p {
+    font-size: 14px;
+    color: var(--text-medium);
+    line-height: 1.6;
+    margin-bottom: 15px; /* Space below paragraph */
+}
+.resource-card .read-article-link { /* New class for the link */
+    text-decoration: none;
+    color: var(--primary-blue);
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: auto; /* Push link to the bottom */
+}
+.resource-card .read-article-link i {
+    margin-left: 5px;
+    transition: margin-left 0.2s ease;
+}
+.resource-card .read-article-link:hover i {
+    margin-left: 8px;
+}
+/* --- End of Resource Correction --- */
+
+/* --- Personal Guidance CTA --- */
+.guidance-cta-section {
+    background-color: var(--bg-light-gray);
+}
+.guidance-card {
+    background-color: var(--bg-white);
+    border-radius: 16px;
+    box-shadow: var(--shadow-medium);
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+.guidance-card .icon {
+    font-size: 40px;
+    color: var(--primary-blue);
+}
+.guidance-card h3 {
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+.guidance-card p {
+    font-size: 16px;
+    color: var(--text-medium);
+    max-width: 500px;
+}
+
+/* --- Footer --- */
+.footer {
+    background-color: var(--bg-white);
+    border-top: 1px solid var(--border-color);
+    padding: 60px 20px 20px 20px;
+}
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto 40px auto;
+}
+.footer-logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary-blue);
+    margin-bottom: 15px;
+}
+.footer-column p {
+    font-size: 14px;
+    color: var(--text-medium);
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+.footer-socials a {
+    color: var(--text-light);
+    margin-right: 15px;
+    font-size: 18px;
+    text-decoration: none;
+}
+.footer-column h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+.footer-column ul {
+    list-style: none;
+}
+.footer-column ul li {
+    margin-bottom: 12px;
+}
+.footer-column ul a {
+    text-decoration: none;
+    color: var(--text-medium);
+    font-weight: 500;
+    font-size: 14px;
+}
+.footer-column ul a:hover {
+    color: var(--primary-blue);
+}
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+    max-width: 1200px;
+    margin: 0 auto;
+    color: var(--text-light);
+    font-size: 13px;
+}
+
+/* --- Responsive Adjustments --- */
+    @media (max-width: 1200px) {
+    .full-width-section {
+            padding-left: 20px;
+            padding-right: 20px;
+    }
+}
+
+@media (max-width: 992px) {
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+    .hero-content {
+        max-width: 100%;
+    }
+    .hero-actions {
+        justify-content: center;
+    }
+    .stream-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .journey-grid {
+        grid-template-columns: 1fr;
+    }
+    .resources-grid {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 32px !important;
+    }
+    h2 {
+        font-size: 28px;
+    }
+    .hero-content h1 {
+        font-size: 36px;
+    }
+    .stream-grid {
+        grid-template-columns: 1fr;
+    }
+    .journey-tabs {
+        justify-content: center;
+    }
+        .resources-grid {
+        grid-template-columns: 1fr; /* Stack resources on mobile */
+    }
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    .footer-socials {
+        justify-content: center;
+        display: flex;
+    }
+
+    /* Responsive adjustments for new header layout */
+    .career-path-header {
+        flex-direction: column; /* Stack main info and growth status vertically */
+        align-items: flex-start;
+        gap: 10px; /* Reduce gap */
+    }
+    .header-main-info {
+        width: 100%; /* Take full width */
+    }
+    .header-detail-tags {
+        flex-wrap: wrap; /* Allow tags to wrap if screen is very small */
+    }
+    .tag-growth-status {
+        align-self: flex-end; /* Push the final tag to the right for mobile */
+    }
+}
+

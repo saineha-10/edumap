@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMap - Navigate Your Career Path with Confidence</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="/static/landing.css">
+
+    
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <div class="header-logo"><i class="fas fa-graduation-cap"></i> EduMap</div>
+            <nav class="header-nav">
+                <a href="#">Products</a>
+                <a href="#">How it Works</a>
+                <a href="#">Career Paths</a>
+                <a href="#">About</a>
+            </nav>
+        </div>
+        <div class="header-actions">
+            <a href="{{ url_for('login') }}" class="sign-in">Sign In</a>
+            <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started</a>
+            
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Navigate Your <span style="color: var(--primary-blue);">Career Path</span> with Confidence</h1>
+            <p>Discover personalized career guidance for students after 10th, 12th & Graduation. Our AI-powered platform and expert counselors are here to help you make informed decisions about your future.</p>
+            <div class="hero-actions">
+                    <a href="{{ url_for('register')}}" class="btn btn-primary">Get Started Now</a>
+            </div>
+            <div class="hero-stats-bar">
+                <div class="hero-stats-item">
+                    <h4>500+</h4>
+                    <p>Career Paths</p>
+                </div>
+                <div class="hero-stats-item">
+                    <h4>50K+</h4>
+                    <p>Students Guided</p>
+                </div>
+                <div class="hero-stats-item">
+                    <h4>100+</h4>
+                    <p>Expert Counselors</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="/static/landing.jpg" alt="Students looking at a digital map of careers">
+        </div>
+    </section>
+
+    <section class="features container">
+        <h2>Everything You Need to <span>Plan Your Future</span></h2>
+        <p class="section-subtitle">EduMap provides a comprehensive toolkit and resources to help you make intelligent choices about your education and career.</p>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="icon-wrapper"><i class="fas fa-compass"></i></div>
+                <h3>Personalized Guidance</h3>
+                <p>Leverage our AI-driven system to uncover your strengths, interests, and educational background for tailored career and course recommendations.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-wrapper"><i class="fas fa-search"></i></div>
+                <h3>Comprehensive Search</h3>
+                <p>Access an extensive database of universities, colleges, courses, and competitive exams, complete with detailed information and admission criteria.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-wrapper"><i class="fas fa-chart-line"></i></div>
+                <h3>Detailed Course Info</h3>
+                <p>Delve into course structures, eligibility criteria, fees, and career prospects. Understand the scope and return on investment for various programs.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-wrapper"><i class="fas fa-route"></i></div>
+                <h3>Career Roadmaps</h3>
+                <p>Visualize your academic and career journey with clear, step-by-step roadmaps, from selecting your 10th-grade stream to achieving your dream career.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-wrapper"><i class="fas fa-clipboard-check"></i></div>
+                <h3>Exam Preparation</h3>
+                <p>Find updated information on competitive exams including NEET, JEE, UPSC, GATE, and more. Get access to syllabus, dates, and study materials.</p>
+            </div>
+            <div class="feature-card">
+                <div class="icon-wrapper"><i class="fas fa-hands-helping"></i></div>
+                <h3>Expert Support</h3>
+                <p>Connect with experienced career counselors and industry professionals for personalized advice, mentorship, and clarification on your career doubts.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works container">
+        <h2>How EduMap <span>Works For You</span></h2>
+        <p class="section-subtitle">Simple steps to discover your perfect career path.</p>
+        <div class="how-it-works-grid">
+            <div class="how-it-works-step">
+                <div class="step-icon-wrapper"><i class="fas fa-user-plus"></i></div>
+                <h3>Create Your Profile</h3>
+                <p>Tell us about your interests, academic level, and what makes you unique.</p>
+            </div>
+            <div class="how-it-works-step">
+                <div class="step-icon-wrapper"><i class="fas fa-lightbulb"></i></div>
+                <h3>Explore Options</h3>
+                <p>Use our tools to discover various careers, courses, and colleges.</p>
+            </div>
+            <div class="how-it-works-step">
+                <div class="step-icon-wrapper"><i class="fas fa-thumbs-up"></i></div>
+                <h3>Get Recommendations</h3>
+                <p>Receive a tailored list of paths that perfectly align with your goals.</p>
+            </div>
+            <div class="how-it-works-step">
+                <div class="step-icon-wrapper"><i class="fas fa-flag"></i></div>
+                <h3>Start Your Journey</h3>
+                <p>Begin your chosen path with confidence and expert guidance.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="explore-careers container">
+        <h2>Explore Popular <span>Career Paths</span></h2>
+        <p class="section-subtitle">Discover the most sought-after career fields from different fields.</p>
+
+        <div class="explore-grid">
+            <div class="career-card">
+                <div class="career-card-header">
+                    <div class="icon-bg red"><i class="fas fa-heartbeat"></i></div>
+                    <h4>Medical & Healthcare</h4>
+                </div>
+                <div class="career-tags">
+                    <span class="career-tag">MBBS</span>
+                    <span class="career-tag">BDS</span>
+                    <span class="career-tag">Nursing</span>
+                    <span class="career-tag">Pharmacy</span>
+                </div>
+                <p class="career-description">Directly impact lives by working in hospitals, clinics, and research. High demand and rewarding careers.</p>
+                <div class="career-details">
+                    <div><span>Avg. Salary:</span> ₹7-15 LPA</div>
+                    <div><span>Scope:</span> High</div>
+                </div>
+            </div>
+
+            <div class="career-card">
+                <div class="career-card-header">
+                    <div class="icon-bg blue"><i class="fas fa-laptop-code"></i></div>
+                    <h4>Engineering & Technology</h4>
+                </div>
+                <div class="career-tags">
+                    <span class="career-tag">B.Tech</span>
+                    <span class="career-tag">M.Tech</span>
+                    <span class="career-tag">AI/ML</span>
+                    <span class="career-tag">Data Science</span>
+                </div>
+                <p class="career-description">Shape the future with innovation in software development, robotics, and cutting-edge technologies.</p>
+                <div class="career-details">
+                    <div><span>Avg. Salary:</span> ₹6-18 LPA</div>
+                    <div><span>Scope:</span> Very High</div>
+                </div>
+            </div>
+
+            <div class="career-card">
+                <div class="career-card-header">
+                    <div class="icon-bg purple"><i class="fas fa-chart-bar"></i></div>
+                    <h4>Business & Management</h4>
+                </div>
+                <div class="career-tags">
+                    <span class="career-tag">BBA</span>
+                    <span class="career-tag">MBA</span>
+                    <span class="career-tag">Marketing</span>
+                    <span class="career-tag">Finance</span>
+                </div>
+                <p class="career-description">Lead organizations, strategize growth, and excel in corporate roles. Diverse opportunities in every sector.</p>
+                <div class="career-details">
+                    <div><span>Avg. Salary:</span> ₹5-12 LPA</div>
+                    <div><span>Scope:</span> High</div>
+                </div>
+            </div>
+
+            <div class="career-card">
+                <div class="career-card-header">
+                    <div class="icon-bg green"><i class="fas fa-balance-scale"></i></div>
+                    <h4>Civil Services</h4>
+                </div>
+                <div class="career-tags">
+                    <span class="career-tag">UPSC</span>
+                    <span class="career-tag">IAS</span>
+                    <span class="career-tag">IPS</span>
+                    <span class="career-tag">State PSC</span>
+                </div>
+                <p class="career-description">Serve the nation in administrative roles, policy-making, and law enforcement. A prestigious and impactful career.</p>
+                <div class="career-details">
+                    <div><span>Avg. Salary:</span> ₹8-15 LPA</div>
+                    <div><span>Scope:</span> Moderate</div>
+                </div>
+            </div>
+
+            <div class="career-card">
+                <div class="career-card-header">
+                    <div class="icon-bg orange"><i class="fas fa-paint-brush"></i></div>
+                    <h4>Arts & Design</h4>
+                </div>
+                <div class="career-tags">
+                    <span class="career-tag">B.Des</span>
+                    <span class="career-tag">NIFT</span>
+                    <span class="career-tag">Animation</span>
+                    <span class="career-tag">Journalism</span>
+                </div>
+                <p class="career-description">Express creativity in fields like fashion, graphic design, media, and fine arts. Constantly evolving and innovative.</p>
+                <div class="career-details">
+                    <div><span>Avg. Salary:</span> ₹4-10 LPA</div>
+                    <div><span>Scope:</span> Growing</div>
+                </div>
+            </div>
+
+            <div class="career-card">
+                <div class="career-card-header">
+                    <div class="icon-bg teal"><i class="fas fa-flask"></i></div>
+                    <h4>Science & Research</h4>
+                </div>
+                <div class="career-tags">
+                    <span class="career-tag">B.Sc</span>
+                    <span class="career-tag">M.Sc</span>
+                    <span class="career-tag">Ph.D</span>
+                    <span class="career-tag">Researcher</span>
+                </div>
+                <p class="career-description">Contribute to scientific advancements and discovery in various disciplines. Perfect for analytical minds.</p>
+                <div class="career-details">
+                    <div><span>Avg. Salary:</span> ₹5-12 LPA</div>
+                    <div><span>Scope:</span> High</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section-2">
+        <h2>Ready to <span>Discover Your Perfect Path?</span></h2>
+        <p>Join 50,000+ students who have found their dream careers with EduMap. Get personalized guidance and a clear roadmap for your future.</p>
+        <div class="cta-form">
+                <a href="{{ url_for('register') }}" class="btn btn-secondary">Get Started Free</a>                  
+        </div>
+        <div class="cta-form">
+                <a href="{{ url_for('register') }}" class="btn btn-primary">Sign In</a>
+        </div>
+        <div class="cta-benefits">
+            <span><i class="fas fa-check-circle"></i> No credit card required</span>
+            <span><i class="fas fa-check-circle"></i> Free to use</span>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <div class="footer-logo"><i class="fas fa-graduation-cap"></i> EduMap</div>
+                <p>Empowering students to find their perfect career path through technology and expert guidance.</p>
+                <div class="footer-socials">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Resource</h3>
+                <ul>
+                    <li><a href="#">College Finder</a></li>
+                    <li><a href="#">Exam Calendar</a></li>
+                    <li><a href="#">Career Quiz</a></li>
+                    <li><a href="#">Guides</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Get In Touch</h3>
+                <ul>
+                    <li><a href="#">info@edumap.com</a></li>
+                    <li><a href="#">+91 12345 67890</a></li>
+                    <li><a href="#">Hyderabad, India</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 EduMap. All Rights Reserved.</p>
+            <div class="links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

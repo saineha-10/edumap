@@ -1,0 +1,616 @@
+<link rel="stylesheet" href="/static/overview.css"> 
+<div class="dashboard-overview-page">
+  <div class="welcome-header">
+    <h1>Welcome back, <span>{{ user.username.split()[0] if user.username else 'Student' }}!</span></h1>
+    <p>Your career is in our hands, let's make today count! 🚀</p>
+  </div>
+
+  <!-- Enhanced Roadmap with Clean Design -->
+  <div id="cleanRoadmap" class="clean-roadmap-container" data-current-status="{{ user.current_status or '' }}">
+    
+
+    <div class="clean-roadmap-header">
+      <div class="clean-header-content">
+        <h2>Evergreen Career Roadmap</h2>
+        <p>Your personalized journey from education to career success</p>
+      </div>
+
+      <div class="clean-controls">
+        <div class="clean-control-group">
+          <label>Path:</label>
+          <select class="clean-select" id="cleanPathSelect">
+            <option value="regular">Regular Path</option>
+            <option value="diploma">Diploma Path</option>
+          </select>
+        </div>
+
+        <div class="clean-control-group">
+          <label>Goal:</label>
+          <select class="clean-select" id="cleanFinalSelect">
+            <option value="job">Job</option>
+            <option value="mtech">MTech</option>
+          </select>
+        </div>
+
+        <button class="clean-btn clean-btn-ghost" id="cleanSyncBtn">
+          <i class="fas fa-sync-alt"></i> Sync
+        </button>
+        <button class="clean-btn clean-btn-primary" id="cleanAdvanceBtn">
+          Next Step <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="clean-roadmap-visual">
+      <div class="clean-progress-line">
+        <div class="clean-progress-fill" id="cleanProgressFill"></div>
+      </div>
+
+      <div class="clean-nodes-container" id="cleanNodesContainer"></div>
+
+      <div class="clean-roadmap-footer">
+        <div class="clean-progress-stats">
+          <div class="clean-progress-percent" id="cleanProgressPercent">0%</div>
+          <div class="clean-progress-text" id="cleanProgressText">Starting your journey</div>
+        </div>
+        <div class="clean-milestone-info" id="cleanMilestoneInfo">
+          Current: <span id="cleanCurrentMilestone">Not set</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="clean-toast" id="cleanToast"></div>
+
+  <script>
+    (function() {
+      const container = document.getElementById('cleanNodesContainer');
+      const roadmap = document.getElementById('cleanRoadmap');
+      const advanceBtn = document.getElementById('cleanAdvanceBtn');
+      const syncBtn = document.getElementById('cleanSyncBtn');
+      const pathSelect = document.getElementById('cleanPathSelect');
+      const finalSelect = document.getElementById('cleanFinalSelect');
+      const progressPercent = document.getElementById('cleanProgressPercent');
+      const progressText = document.getElementById('cleanProgressText');
+      const progressFill = document.getElementById('cleanProgressFill');
+      const currentMilestone = document.getElementById('cleanCurrentMilestone');
+      const toast = document.getElementById('cleanToast');
+
+      if (!roadmap || !container) return;
+
+      function getStages(path, finalGoal) {
+        if (path === 'diploma') {
+          const base = ['10th', 'Diploma Y1', 'Diploma Y2', 'Diploma Y3', 'Graduation'];
+          if (finalGoal === 'mtech') base.push('MTech');
+          base.push('Job');
+          return base;
+        } else {
+          const base = ['10th', '11th', '12th', 'Grad Y1', 'Grad Y2', 'Grad Y3', 'Grad Y4'];
+          if (finalGoal === 'mtech') base.push('MTech');
+          base.push('Job');
+          return base;
+        }
+      }
+
+      const iconMap = {
+        '10th': 'fas fa-school',
+        '11th': 'fas fa-book-open',
+        '12th': 'fas fa-graduation-cap',
+        'Grad Y1': 'fas fa-user-graduate',
+        'Grad Y2': 'fas fa-user-graduate',
+        'Grad Y3': 'fas fa-user-graduate',
+        'Grad Y4': 'fas fa-user-graduate',
+        'Diploma Y1': 'fas fa-tools',
+        'Diploma Y2': 'fas fa-tools',
+        'Diploma Y3': 'fas fa-tools',
+        'Graduation': 'fas fa-university',
+        'MTech': 'fas fa-flask',
+        'Job': 'fas fa-briefcase'
+      };
+
+      let currentStatus = (roadmap.dataset.currentStatus || '').trim();
+      if (!currentStatus) currentStatus = '10th';
+
+      // Initialize select values based on current status
+      if (/diploma/i.test(currentStatus)) pathSelect.value = 'diploma';
+      else pathSelect.value = 'regular';
+
+      if (/mtech/i.test(currentStatus) || /m\.tech/i.test(currentStatus)) finalSelect.value = 'mtech';
+      else finalSelect.value = 'job';
+
+      function renderNodes() {
+        const stages = getStages(pathSelect.value, finalSelect.value);
+        container.innerHTML = '';
+
+        stages.forEach((stage, index) => {
+          const node = document.createElement('div');
+          node.className = 'clean-roadmap-node';
+          node.dataset.stage = stage;
+
+          const nodeWrapper = document.createElement('div');
+          nodeWrapper.className = 'clean-node-visual-wrapper';
+
+          // Add connector line between nodes
+          if (index > 0) {
+            const connector = document.createElement('div');
+            connector.className = 'clean-node-connector';
+            const connectorFill = document.createElement('div');
+            connectorFill.className = 'clean-connector-fill';
+            connectorFill.id = `clean-connector-${index}`;
+            connector.appendChild(connectorFill);
+            nodeWrapper.appendChild(connector);
+          }
+
+          const orb = document.createElement('div');
+          orb.className = 'clean-node-orb';
+
+          const icon = document.createElement('i');
+          icon.className = `clean-node-icon ${iconMap[stage] || 'fas fa-circle'}`;
+
+          // Add wave animation container for current node
+          const waves = document.createElement('div');
+          waves.className = 'clean-node-waves';
+          const wave1 = document.createElement('div');
+          wave1.className = 'clean-wave';
+          const wave2 = document.createElement('div');
+          wave2.className = 'clean-wave clean-wave-2';
+          const wave3 = document.createElement('div');
+          wave3.className = 'clean-wave clean-wave-3';
+          waves.appendChild(wave1);
+          waves.appendChild(wave2);
+          waves.appendChild(wave3);
+
+          orb.appendChild(icon);
+          nodeWrapper.appendChild(orb);
+          nodeWrapper.appendChild(waves);
+
+          const label = document.createElement('div');
+          label.className = 'clean-node-label';
+          label.textContent = stage === 'Job' ? 'Career Goal' : stage;
+
+          const subtitle = document.createElement('div');
+          subtitle.className = 'clean-node-subtitle';
+          subtitle.textContent = '';
+
+          node.appendChild(nodeWrapper);
+          node.appendChild(label);
+          node.appendChild(subtitle);
+
+          node.addEventListener('click', async function() {
+            if (!confirm(`Set your current stage to "${stage}"?`)) return;
+            const oldStatus = currentStatus;
+            currentStatus = stage;
+            updateVisuals();
+            const success = await updateServerStatus(stage);
+            if (!success) {
+              currentStatus = oldStatus;
+              updateVisuals();
+            }
+          });
+
+          container.appendChild(node);
+        });
+
+        updateVisuals();
+      }
+
+      function updateVisuals() {
+        const nodes = Array.from(container.children);
+        const currentIndex = nodes.findIndex(node => node.dataset.stage === currentStatus);
+        const totalNodes = nodes.length;
+        const progressPercentage = totalNodes > 0 ? Math.round(((currentIndex + 1) / totalNodes) * 100) : 0;
+
+        // Update progress bar
+        progressFill.style.width = `${progressPercentage}%`;
+        progressPercent.textContent = `${progressPercentage}%`;
+        
+        // Update progress text
+        if (progressPercentage === 0) {
+          progressText.textContent = 'Starting your journey';
+        } else if (progressPercentage === 100) {
+          progressText.textContent = 'Journey completed! 🎉';
+        } else {
+          progressText.textContent = `${currentIndex + 1} of ${totalNodes} milestones completed`;
+        }
+
+        // Update current milestone
+        currentMilestone.textContent = currentStatus;
+
+        // Update node states and connector fills
+        nodes.forEach((node, index) => {
+          node.classList.remove('completed', 'current', 'future');
+          
+          if (index < currentIndex) {
+            node.classList.add('completed');
+            // Fill connector to next node
+            if (index < nodes.length - 1) {
+              const connector = document.getElementById(`clean-connector-${index + 1}`);
+              if (connector) connector.style.width = '100%';
+            }
+          } else if (index === currentIndex) {
+            node.classList.add('current');
+            // Fill connector halfway to next node
+            if (index < nodes.length - 1) {
+              const connector = document.getElementById(`clean-connector-${index + 1}`);
+              if (connector) connector.style.width = '50%';
+            }
+          } else {
+            node.classList.add('future');
+            // Reset connector fill
+            if (index < nodes.length - 1) {
+              const connector = document.getElementById(`clean-connector-${index + 1}`);
+              if (connector) connector.style.width = '0%';
+            }
+          }
+        });
+
+        // Update button state
+        if (currentIndex >= totalNodes - 1) {
+          advanceBtn.disabled = true;
+          advanceBtn.innerHTML = 'Goal Reached <i class="fas fa-trophy"></i>';
+        } else {
+          advanceBtn.disabled = false;
+          advanceBtn.innerHTML = 'Next Step <i class="fas fa-arrow-right"></i>';
+        }
+
+        // Scroll current node into view
+        const currentNode = nodes[currentIndex];
+        if (currentNode) {
+          setTimeout(() => {
+            currentNode.scrollIntoView({
+              behavior: 'smooth',
+              inline: 'center',
+              block: 'nearest'
+            });
+          }, 300);
+        }
+      }
+
+      function showToast(message, duration = 2000) {
+        toast.textContent = message;
+        toast.style.display = 'block';
+        clearTimeout(toast.timeout);
+        toast.timeout = setTimeout(() => {
+          toast.style.display = 'none';
+        }, duration);
+      }
+
+      async function updateServerStatus(status) {
+        try {
+          const formData = new FormData();
+          formData.append('current_status', status);
+          
+          const response = await fetch('/update_status', {
+            method: 'POST',
+            credentials: 'same-origin',
+            body: formData,
+            headers: {
+              'X-Requested-With': 'XMLHttpRequest'
+            }
+          });
+
+          if (response.ok) {
+            showToast(`✓ Status updated to: ${status}`);
+            return true;
+          } else {
+            showToast('✗ Failed to update status');
+            return false;
+          }
+        } catch (error) {
+          showToast('✗ Network error');
+          return false;
+        }
+      }
+
+      // Event Listeners
+      advanceBtn.addEventListener('click', async function() {
+        const nodes = Array.from(container.children);
+        const currentIndex = nodes.findIndex(node => node.dataset.stage === currentStatus);
+        
+        if (currentIndex < nodes.length - 1) {
+          const nextStage = nodes[currentIndex + 1].dataset.stage;
+          const oldStatus = currentStatus;
+          currentStatus = nextStage;
+          updateVisuals();
+          const success = await updateServerStatus(nextStage);
+          if (!success) {
+            currentStatus = oldStatus;
+            updateVisuals();
+          }
+        }
+      });
+
+      syncBtn.addEventListener('click', async function() {
+        try {
+          const response = await fetch(location.pathname + '?_t=' + Date.now(), {
+            credentials: 'same-origin'
+          });
+          
+          if (!response.ok) {
+            showToast('✗ Sync failed');
+            return;
+          }
+          
+          const html = await response.text();
+          const match = html.match(/data-current-status="([^"]*)"/);
+          
+          if (match && match[1]) {
+            currentStatus = match[1];
+            
+            // Update selects based on synced status
+            if (/diploma/i.test(currentStatus)) {
+              pathSelect.value = 'diploma';
+            } else {
+              pathSelect.value = 'regular';
+            }
+            
+            if (/mtech/i.test(currentStatus) || /m\.tech/i.test(currentStatus)) {
+              finalSelect.value = 'mtech';
+            } else {
+              finalSelect.value = 'job';
+            }
+            
+            renderNodes();
+            showToast('✓ Status synced from server');
+          } else {
+            showToast('✗ No status found');
+          }
+        } catch (error) {
+          showToast('✗ Sync error');
+        }
+      });
+
+      pathSelect.addEventListener('change', renderNodes);
+      finalSelect.addEventListener('change', renderNodes);
+
+      // Initialize
+      renderNodes();
+
+      // Expose to global scope for potential external access
+      window.CleanRoadmap = {
+        setStatus: async function(status) {
+          currentStatus = status;
+          updateVisuals();
+          await updateServerStatus(status);
+        },
+        getStatus: function() {
+          return currentStatus;
+        },
+        setPath: function(path) {
+          pathSelect.value = path;
+          renderNodes();
+        },
+        setGoal: function(goal) {
+          finalSelect.value = goal;
+          renderNodes();
+        }
+      };
+    })();
+  </script>
+
+  <!-- Rest of the original page content -->
+  <p class="section-subtitle">Explore career pathways at every stage</p>
+
+  <div class="education-journey-grid">
+    {% if not user.current_status or user.current_status == '10th' %}
+    <div class="journey-card">
+      <div class="journey-card-icon"><i class="fas fa-book"></i></div>
+      <h3>After 10th</h3>
+      <p class="journey-subtitle">Choose your stream and foundation path</p>
+      <div class="category-title">Career Options</div>
+      <ul>
+        <li>Science Stream (PCM/PCB)</li>
+        <li>Commerce Stream</li>
+        <li>Arts/Humanities</li>
+        <li>Vocational Courses</li>
+      </ul>
+      <div class="category-title">Popular Exams</div>
+      <div class="popular-tags">
+        <span>NTSE</span>
+        <span>Olympiads</span>
+      </div>
+      <a href="{{ url_for('after10th') }}" class="explore-link">Explore More <i class="fas fa-arrow-right"></i></a>
+    </div>
+    {% endif %}
+
+    {% if not user.current_status or user.current_status in ['10th','11th','12th'] %}
+    <div class="journey-card">
+      <div class="journey-card-icon"><i class="fas fa-graduation-cap"></i></div>
+      <h3>After 12th</h3>
+      <p class="journey-subtitle">Pursue undergraduate programs</p>
+      <div class="category-title">Career Options</div>
+      <ul>
+        <li>Engineering (B.Tech/B.E)</li>
+        <li>Medical (MBBS/BDS)</li>
+        <li>Commerce (B.Com/BBA)</li>
+        <li>Arts (BA)</li>
+      </ul>
+      <div class="category-title">Popular Exams</div>
+      <div class="popular-tags">
+        <span>JEE</span>
+        <span>NEET</span>
+        <span>CLAT</span>
+        <span>CUET</span>
+      </div>
+      <a href="{{ url_for('after12th') }}" class="explore-link">Explore More <i class="fas fa-arrow-right"></i></a>
+    </div>
+    {% endif %}
+
+    {% if not user.current_status or user.current_status in ['10th','11th','12th','Diploma Y1','Diploma Y2','Diploma Y3'] %}
+    <div class="journey-card">
+      <div class="journey-card-icon"><i class="fas fa-tools"></i></div>
+      <h3>After Diploma</h3>
+      <p class="journey-subtitle">Continue education or start career</p>
+      <div class="category-title">Career Options</div>
+      <ul>
+        <li>Lateral Entry B.Tech</li>
+        <li>Job Opportunities</li>
+        <li>Higher Diploma</li>
+        <li>Professional Certifications</li>
+      </ul>
+      <div class="category-title">Popular Exams</div>
+      <div class="popular-tags">
+        <span>Lateral Entry Exams</span>
+      </div>
+      <a href="{{ url_for('afterdiploma') }}" class="explore-link">Explore More <i class="fas fa-arrow-right"></i></a>
+    </div>
+    {% endif %}
+
+    {% if not user.current_status or user.current_status in ['10th','11th','12th','Diploma Y1','Diploma Y2','Diploma Y3','Grad Y1','Grad Y2','Grad Y3','Grad Y4'] %}
+    <div class="journey-card">
+      <div class="journey-card-icon"><i class="fas fa-university"></i></div>
+      <h3>After Graduation</h3>
+      <p class="journey-subtitle">Advance your career path</p>
+      <div class="category-title">Career Options</div>
+      <ul>
+        <li>Post-Graduation (M.Tech/MBA/MA)</li>
+        <li>Government Jobs</li>
+        <li>Private Sector Jobs</li>
+        <li>Research Programs</li>
+      </ul>
+      <div class="category-title">Popular Exams</div>
+      <div class="popular-tags">
+        <span>GATE</span>
+        <span>CAT</span>
+        <span>UPSC</span>
+        <span>SSC</span>
+      </div>
+      <a href="{{ url_for('aftergraduation') }}" class="explore-link">Explore More <i class="fas fa-arrow-right"></i></a>
+    </div>
+    {% endif %}
+  </div>
+
+  {% if not user.current_status %}
+  <div class="not-sure-banner">
+    <i class="fas fa-question-circle icon"></i>
+    <p>You haven't set your current status yet. Select your current education stage to get personalized recommendations.</p>
+    <a href="#" id="openStatusModal" class="btn">Set Status</a>
+  </div>
+  {% endif %}
+
+<div class="career-quiz-banner">
+  <div class="cq-left">
+    <div class="cq-icon">
+      <i class="fas fa-graduation-cap"></i>
+    </div>
+    <div class="cq-text">
+      <h3>Not sure which path to take?</h3>
+      <p>Take our AI-powered career assessment to discover the best path based on your interests and skills</p>
+    </div>
+  </div>
+
+  <a href="{{url_for('career_quiz')}}" class="cq-btn">Take Quiz</a>
+</div>
+<p></p><p></p>
+<p></p><p></p>
+
+
+
+  <div class="updates-alerts-grid">
+    <div class="live-updates">
+      <div class="updates-alerts-header">
+        <i class="fas fa-broadcast-tower icon"></i>
+        <h4>Live AI Updates</h4>
+      </div>
+
+      {% if news_list %}
+        {% for news in news_list %}
+        <div class="update-item">
+          <div class="item-header">
+            <div class="item-title">{{ news.title }}</div>
+            <span class="item-tag
+                  {% if news.category == 'Exam' %}green
+                  {% elif news.category == 'Scholarship' %}orange
+                  {% elif news.category == 'Job' %}blue
+                  {% elif news.category == 'Deadline' %}red
+                  {% else %}blue{% endif %}">{{ news.category }}</span>
+          </div>
+          <div class="item-meta">{{ news.date_added.strftime('%d %b %Y, %I:%M %p') }}</div>
+          <div class="item-content"><p>{{ news.summary }}</p></div>
+          <a href="{{ news.link }}" target="_blank" class="item-link">Learn More <i class="fas fa-arrow-right"></i></a>
+        </div>
+        {% endfor %}
+      {% else %}
+        <p>No live updates available yet. Check back later.</p>
+      {% endif %}
+    </div>
+
+    <div class="recent-alerts">
+      <div class="updates-alerts-header">
+        <i class="fas fa-bell icon"></i>
+        <h4>Recent Alerts</h4>
+      </div>
+
+      <div class="alert-item">
+        <div class="item-header">
+          <div class="item-title">Complete Your Profile</div>
+        </div>
+        <div class="item-meta">Today</div>
+        <div class="item-content"><p>Add your skills to get personalized recommendations.</p></div>
+        <a href="{{ url_for('update_profile') }}" class="item-link">Add Skills <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-cards-grid">
+    <div class="bottom-card">
+      <div class="icon"><i class="fas fa-file-signature"></i></div>
+      <h4>Resume Builder</h4>
+      <p>Create ATS-friendly resumes with AI assistance.</p>
+      <a href="{{ url_for('resume_builder') }}" class="btn">Get Started</a>
+    </div>
+
+    <div class="bottom-card">
+      <div class="icon"><i class="fab fa-linkedin-in"></i></div>
+      <h4>LinkedIn Enhancer</h4>
+      <p>Optimize your profile for maximum visibility.</p>
+      <a href="{{ url_for('linkedin_enhancer') }}" class="btn">Get Started</a>
+    </div>
+
+    <div class="bottom-card">
+      <div class="icon"><i class="fas fa-search-location"></i></div>
+      <h4>Career Quiz</h4>
+      <p>Discover your ideal career path with AI insights.</p>
+      <a href="{{ url_for('career_quiz') }}" class="btn">Get Started</a>
+    </div>
+
+    <div class="bottom-card">
+      <div class="icon"><i class="fas fa-flag"></i></div>
+      <h4>Competitive Exams</h4>
+      <p>Prepare for UPSC, JEE, NEET, GATE & more.</p>
+      <a href="{{ url_for('competitive_exams') }}" class="btn">Get Started</a>
+    </div>
+
+    <div class="bottom-card">
+      <div class="icon"><i class="fas fa-award"></i></div>
+      <h4>Scholarships</h4>
+      <p>Find and apply for relevant scholarships easily.</p>
+      <a href="{{ url_for('scholarship') }}" class="btn">Get Started</a>
+    </div>
+
+    <div class="bottom-card">
+      <div class="icon"><i class="fas fa-book-reader"></i></div>
+      <h4>Study Resources</h4>
+      <p>Access curated learning materials & practice tests.</p>
+      <a href="{{ url_for('study_resources') }}" class="btn">Get Started</a>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const openBtn = document.getElementById('openStatusModal');
+    if (openBtn) {
+      openBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const modal = window.parent.document.getElementById('statusModal');
+        if (modal) {
+          modal.style.display = 'flex';
+        } else {
+          alert('Open status modal (not available).');
+        }
+      });
+    }
+  })();
+</script>

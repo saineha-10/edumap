@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Courses After 12th - EduMap</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Core Colors */
+            --primary-blue: #0A66C2; 
+            --secondary-blue: #1DA1F2; 
+            --text-dark: #1F1F39;
+            --text-medium: #6D6D80;
+            --text-light: #A0A0B3;
+            --bg-white: #FFFFFF;
+            --bg-light-gray: #F8F9FA; 
+            --bg-lighter-gray: #FAFBFC;
+            --border-color: #EAEAEA;
+
+            /* Shadows */
+            --shadow-light: 0px 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0px 8px 20px rgba(0, 0, 0, 0.08);
+
+            /* Card-Specific Colors */
+            --card-science-bg: #E0E7FF; 
+            --card-science-text: #3B82F6; 
+            --card-commerce-bg: #D1FAE5; 
+            --card-commerce-text: #10B981; 
+            --card-arts-bg: #FFEDD5; 
+            --card-arts-text: #F97316; 
+            --card-medical-bg: #FEE2E2; /* Using vocational color for medical */
+            --card-medical-text: #EF4444; 
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light-gray);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px; /* Narrower for better reading */
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            text-align: center;
+        }
+        .btn-secondary {
+            background: var(--bg-white);
+            color: var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+        .btn-secondary:hover {
+            background-color: var(--bg-lighter-gray);
+        }
+
+    </style>
+    
+    <style>
+        .simple-header {
+            background-color: var(--bg-white);
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .page-title h1 {
+            font-size: 36px;
+        }
+        .page-title h1 span {
+            color: var(--primary-blue);
+        }
+        .page-title p {
+            font-size: 16px;
+            color: var(--text-medium);
+            max-width: 600px;
+            margin: 10px auto 0 auto;
+        }
+
+        /* Renamed from stream-detail-card */
+        .course-detail-card {
+            background-color: var(--bg-white);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-light);
+            margin-bottom: 30px;
+            overflow: hidden;
+            position: relative;
+            transition: box-shadow 0.3s ease;
+        }
+        .course-detail-card:hover {
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .course-detail-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 8px;
+        }
+
+        /* Applying theme colors */
+        .course-detail-card.engineering::before { background-color: var(--card-science-text); }
+        .course-detail-card.medical::before { background-color: var(--card-medical-text); }
+        .course-detail-card.commerce::before { background-color: var(--card-commerce-text); }
+        .course-detail-card.arts::before { background-color: var(--card-arts-text); }
+        
+        .course-card-header {
+            padding: 25px 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .course-card-header .icon {
+            font-size: 30px;
+            flex-shrink: 0;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+        }
+        
+        .course-card-header.engineering .icon { background-color: var(--card-science-bg); color: var(--card-science-text); }
+        .course-card-header.medical .icon { background-color: var(--card-medical-bg); color: var(--card-medical-text); }
+        .course-card-header.commerce .icon { background-color: var(--card-commerce-bg); color: var(--card-commerce-text); }
+        .course-card-header.arts .icon { background-color: var(--card-arts-bg); color: var(--card-arts-text); }
+        
+        .course-card-header h2 {
+            font-size: 24px;
+            margin: 0;
+        }
+        .course-card-header p {
+            font-size: 15px;
+            color: var(--text-medium);
+            margin: 0;
+        }
+        
+        .course-card-body {
+            padding: 0 30px 30px 30px;
+        }
+
+        .course-card-body > p {
+             margin-bottom: 10px;
+        }
+        
+        .course-card-body h4 {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-top: 25px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+        
+        .course-card-body ul {
+            list-style-type: disc;
+            list-style-position: outside; /* Use 'outside' for better alignment */
+            padding-left: 20px; /* Indent list */
+            color: var(--text-medium);
+        }
+        .course-card-body li {
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: var(--text-dark); /* Darker text for list items */
+        }
+        .course-card-body h4 + p {
+            font-size: 14px;
+            color: var(--text-medium);
+            line-height: 1.7;
+        }
+
+    </style>
+</head>
+<body>
+
+    
+
+    <div class="container">
+        
+        <div class="page-title">
+            <h1>Explore <span>Options After 12th</span></h1>
+            <p>Deep dive into the most popular academic and professional fields available after completing your 12th grade.</p>
+        </div>
+
+        <div class="course-detail-card engineering" id="engineering">
+            <div class="course-card-header engineering">
+                <div class="icon"><i class="fas fa-cogs"></i></div>
+                <div>
+                    <h2>Engineering & Technology</h2>
+                    <p>B.Tech, B.E., B.Arch, and more</p>
+                </div>
+            </div>
+            <div class="course-card-body">
+                <p>This field is for problem-solvers who love science and mathematics. It involves designing, building, and maintaining machines, structures, and software. It's the backbone of modern innovation.</p>
+                
+                <h4>Popular Degree Courses</h4>
+                <ul>
+                    <li><strong>B.Tech / B.E.:</strong> (4 years) In Computer Science, Mechanical, Civil, Electrical, AI & ML, etc.</li>
+                    <li><strong>B.Arch:</strong> (5 years) Bachelor of Architecture, for designing buildings.</li>
+                    <li><strong>B.Sc. in CS/IT:</strong> (3 years) A science-focused degree in computing.</li>
+                    <li><strong>BCA:</strong> (3 years) Bachelor of Computer Applications, focused on software.</li>
+                </ul>
+                
+                <h4>Top Entrance Exams</h4>
+                <ul>
+                    <li><strong>JEE Main & Advanced:</strong> For IITs, NITs, and other central colleges.</li>
+                    <li><strong>BITSAT:</strong> For BITS Pilani campuses.</li>
+                    <li><strong>State CETs:</strong> (e.g., MHT-CET, KCET, EAMCET) For state-level colleges.</li>
+                    <li><strong>NATA / JEE Main (Paper 2):</strong> For Architecture (B.Arch).</li>
+                </ul>
+
+                <h4>Popular Career Paths</h4>
+                <ul>
+                    <li>Software Engineer / Developer</li>
+                    <li>Data Scientist / AI Engineer</li>
+                    <li>Civil Engineer / Project Manager</li>
+                    <li>Mechanical Engineer</li>
+                    <li>Architect</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="course-detail-card medical" id="medical">
+            <div class="course-card-header medical">
+                <div class="icon"><i class="fas fa-stethoscope"></i></div>
+                <div>
+                    <h2>Medical & Healthcare</h2>
+                    <p>MBBS, BDS, Pharmacy, Nursing</p>
+                </div>
+            </div>
+            <div class="course-card-body">
+                <p>This noble profession is dedicated to diagnosing, treating, and preventing illness and injury. It requires dedication, compassion, and a strong foundation in biology and chemistry.</p>
+                
+                <h4>Popular Degree Courses</h4>
+                <ul>
+                    <li><strong>MBBS:</strong> (5.5 years) Bachelor of Medicine, Bachelor of Surgery.</li>
+                    <li><strong>BDS:</strong> (5 years) Bachelor of Dental Surgery.</li>
+                    <li><strong>BAMS / BHMS:</strong> (5.5 years) Ayurvedic and Homeopathic medicine.</li>
+                    <li><strong>B.Pharm / D.Pharm:</strong> (4 / 2 years) Bachelor's/Diploma in Pharmacy.</li>
+                    <li><strong>B.Sc. Nursing:</strong> (4 years) A professional degree for healthcare.</li>
+                    <li><strong>Allied Health Sciences:</strong> (BPT, B.Sc. in MLT, Radiology, etc.)</li>
+                </ul>
+                
+                <h4>Top Entrance Exams</h4>
+                <ul>
+                    <li><strong>NEET UG:</strong> The single, mandatory exam for MBBS, BDS, and AYUSH courses.</li>
+                    <li><strong>AIIMS / JIPMER:</strong> Use NEET scores, but also have exams for Nursing/Paramedical.</li>
+                    <li><strong>State CETs:</strong> For Pharmacy, Nursing, and Allied Health courses in many states.</li>
+                </ul>
+
+                <h4>Popular Career Paths</h4>
+                <ul>
+                    <li>Doctor (General Physician or Specialist)</li>
+                    <li>Dentist</li>
+                    <li>Pharmacist (in industry or retail)</li>
+                    <li>Nurse Practitioner / Head Nurse</li>
+                    <li>Hospital Administrator</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="course-detail-card commerce" id="commerce">
+            <div class="course-card-header commerce">
+                <div class="icon"><i class="fas fa-briefcase"></i></div>
+                <div>
+                    <h2>Commerce & Management</h2>
+                    <p>B.Com, BBA, CA, Finance</p>
+                </div>
+            </div>
+            <div class="course-card-body">
+                <p>This stream is the engine of the economy. It deals with business operations, finance, accounting, and marketing. It's ideal for those with strong numerical skills and an interest in how markets work.</p>
+                
+                <h4>Popular Degree Courses</h4>
+                <ul>
+                    <li><strong>B.Com (Hons. / Gen):</strong> (3 years) The foundational degree in commerce.</li>
+                    <li><strong>BBA / BMS:</strong> (3 years) Bachelor of Business Administration/Management Studies.</li>
+                    <li><strong>B.A. (Hons.) Economics:</strong> (3 years) A deep dive into economic theory and policy.</li>
+                    <li><strong>Integrated MBA:</strong> (5 years) A combined BBA + MBA program.</li>
+                </ul>
+
+                <h4>Top Professional Courses (Alongside/After Degree)</h4>
+                <ul>
+                    <li><strong>CA (Chartered Accountancy):</strong> Highly respected, focusing on audit and tax.</li>
+                    <li><strong>CS (Company Secretary):</strong> Focuses on corporate law and governance.</li>
+                    <li><strong>CMA (Cost & Management Accountant):</strong> Focuses on cost analysis and strategy.</li>
+                </ul>
+
+                <h4>Popular Career Paths</h4>
+                <ul>
+                    <li>Chartered Accountant / Auditor</li>
+                    <li>Investment Banker / Financial Analyst</li>
+                    <li>Marketing Manager / Brand Manager</li>
+                    <li>Human Resources (HR) Manager</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="course-detail-card arts" id="arts">
+            <div class="course-card-header arts">
+                <div class="icon"><i class="fas fa-university"></i></div>
+                <div>
+                    <h2>Arts, Humanities & Law</h2>
+                    <p>B.A., B.Des, LLB, Journalism</p>
+                </div>
+            </div>
+            <div class="course-card-body">
+                <p>This broad field explores human society, culture, expression, and governance. It builds powerful skills in critical thinking, communication, and analysis, leading to diverse careers in law, media, design, and public service.</p>
+                
+                <h4>Popular Degree Courses</h4>
+                <ul>
+                    <li><strong>B.A. (Hons.):</strong> (3 years) In Psychology, Political Sc., History, English, etc.</li>
+                    <li><strong>B.A. / B.B.A. LLB:</strong> (5 years) Integrated law degree.</li>
+                    <li><strong>B.Des:</strong> (4 years) Bachelor of Design (Fashion, Product, UI/UX).</li>
+                    <li><strong>BJMC:</strong> (3 years) Bachelor of Journalism & Mass Communication.</li>
+                    <li><strong>BFA:</strong> (4 years) Bachelor of Fine Arts.</li>
+                </ul>
+                
+                <h4>Top Entrance Exams</h4>
+                <ul>
+                    <li><strong>CLAT / AILET / LSAT:</strong> For Law (B.A. LLB).</li>
+                    <li><strong>NIFT / NID DAT / UCEED:</strong> For Design (B.Des).</li>
+                    <li><strong>CUET:</strong> For B.A. and other courses in central universities.</li>
+                    <li>Many universities also use 12th-grade marks for B.A. admissions.</li>
+                </ul>
+
+                <h4>Popular Career Paths</h4>
+                <ul>
+                    <li>Corporate Lawyer / Litigator</li>
+                    <li>Journalist / Editor</li>
+                    <li>UI/UX Designer / Fashion Designer</li>
+                    <li>Civil Servant (IAS, IPS, IFS)</li>
+                    <li>Clinical Psychologist / Therapist</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

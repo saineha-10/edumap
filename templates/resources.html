@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Guidance Resources - EduMap</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display.swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Core Colors */
+            --primary-blue: #0A66C2; 
+            --secondary-blue: #1DA1F2; 
+            --text-dark: #1F1F39;
+            --text-medium: #6D6D80;
+            --text-light: #A0A0B3;
+            --bg-white: #FFFFFF;
+            --bg-light-gray: #F8F9FA; 
+            --bg-lighter-gray: #FAFBFC;
+            --border-color: #EAEAEA;
+
+            /* Shadows */
+            --shadow-light: 0px 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0px 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-white); /* White background for article */
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            text-align: center;
+        }
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: white;
+            border: 1px solid var(--primary-blue);
+        }
+        .btn-primary:hover {
+            background-color: #085aab;
+            border-color: #085aab;
+        }
+        .btn-secondary {
+            background: var(--bg-white);
+            color: var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+        .btn-secondary:hover {
+            background-color: var(--bg-lighter-gray);
+        }
+
+    </style>
+    
+    <style>
+        .simple-header {
+            background-color: var(--bg-white);
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .container-article {
+            max-width: 800px; /* Narrower for better reading */
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .article-header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 40px;
+        }
+        
+        .article-header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .article-header p.subtitle {
+            font-size: 16px;
+            color: var(--text-medium);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Styles for the main article content */
+        .article-body {
+            line-height: 1.8; /* More spacing for readability */
+        }
+
+        .article-body h2 {
+            font-size: 28px;
+            color: var(--primary-blue);
+            margin-top: 45px;
+            margin-bottom: 20px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid var(--primary-blue);
+        }
+        
+        .article-body h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .article-body p {
+            font-size: 16px;
+            color: var(--text-dark); /* Darker for easy reading */
+            margin-bottom: 20px;
+        }
+
+        .article-body ul {
+            list-style-type: disc;
+            list-style-position: outside;
+            padding-left: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .article-body li {
+            font-size: 16px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+        
+        .article-body li strong {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        /* A "callout" box for emphasis */
+        .article-body .callout {
+            background-color: var(--bg-lighter-gray);
+            border-left: 4px solid var(--primary-blue);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 4px;
+            font-style: italic;
+            color: var(--text-medium);
+        }
+        
+        .article-body .callout strong {
+            color: var(--text-dark);
+        }
+
+        .article-footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border-color);
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    
+
+    <div class="container-article">
+        
+        <header class="article-header">
+            <h1>The Ultimate Guide to Choosing Your Path After 10th</h1>
+            <p class="subtitle">Expert advice on selecting the right stream, avoiding common mistakes, and looking toward the future of careers.</p>
+        </header>
+
+        <main class="article-body">
+
+            <h2 id="choose-stream">
+                <i class="fas fa-lightbulb"></i> How to Choose the Right Stream?
+            </h2>
+            <p>Choosing your stream after 10th grade is one of the first major decisions of your life. It feels daunting, but it's really a process of self-discovery. The key is to balance what you love with what you're good at, and what the world needs.</p>
+            <p>Instead of just following the crowd, use a structured approach. We recommend a simple four-part analysis:</p>
+
+            <h3>1. Understand Your Interests (The 'What')</h3>
+            <p>This is the most important step. What subjects do you genuinely enjoy? Not just the ones you get good marks in, but the ones you find yourself thinking about. Do you like solving complex math problems? Are you fascinated by how the human body works? Do you love reading about historical events or debating politics?</p>
+            <ul>
+                <li><strong>For Science:</strong> You are curious about *why* things work. You enjoy logic, experiments, and clear-cut answers.</li>
+                <li><strong>For Commerce:</strong> You are interested in the economy, how businesses run, and are comfortable with numbers and data.</li>
+                <li><strong>For Arts:</strong> You are curious about human behavior, culture, and expression. You enjoy reading, writing, and thinking critically.</li>
+            </ul>
+            
+            <h3>2. Analyze Your Aptitude (The 'How')</h3>
+            <p>Interests are what you *like*, aptitude is what you're *naturally good at*. You might love the *idea* of being an engineer (Interest), but do you have the aptitude for complex physics and math?</p>
+            <p>Be honest with yourself. Where do your talents lie? Are you a logical thinker, a creative problem-solver, a people-person, or good with your hands? Your marks in different subjects can be a good *indicator* of aptitude, but not the final word. A career-aptitude test can also provide valuable, unbiased insights.</p>
+
+            
+
+            <h3>3. Consider Your Personality</h3>
+            <p>Your personality plays a huge role in career satisfaction. Are you an introvert who thrives in quiet, focused environments? A career in research (Science) or accounting (Commerce) might suit you. Are you an extrovert who loves interacting with people? A career in management (Commerce), psychology (Arts), or journalism (Arts) might be a better fit.</p>
+
+            <h3>4. Research Career Paths (The 'Why')</h3>
+            <p>Once you have a stream in mind, research the *end goal*. Don't just pick "Science" because you want to be an engineer. Look up what an engineer *actually does* all day. Read about the subjects you'll have to study in college (like Mechanical Engineering or Biotechnology) and see if they still sound interesting.</p>
+            <div class="callout">
+                <strong>Pro-Tip:</strong> Talk to people! Find a senior from your school, or a relative who is in a career you're curious about. Ask them what they like, and what they *dislike*, about their job.
+            </div>
+
+            <hr>
+
+            <h2 id="mistakes">
+                <i class="fas fa-book-open"></i> Top Mistakes Students Make After 10th
+            </h2>
+            <p>Making an informed decision is also about knowing what *not* to do. Many students fall into common traps that can lead to regret later. Here are the biggest ones to avoid:</p>
+
+            <h3>1. Bowing to Peer Pressure</h3>
+            <p>This is the number one mistake. "All my friends are taking Science, so I will too." This is a terrible reason to choose a path that will define the next 2-4 years of your academic life. Your friends have different strengths and interests. What's right for them might be completely wrong for you. Have the courage to choose your own path.</p>
+
+            <h3>2. Following "Parental Pressure" Blindly</h3>
+            <p>Your parents want the best for you, but their idea of "best" might be based on an outdated view of the world (e.g., "only doctors and engineers are successful"). Have an open, adult conversation with them. Show them this guide. Explain your own interests and aptitudes. When they see you've done your research, they're more likely to support your decision.</p>
+
+            <h3>3. Focusing Only on High Marks</h3>
+            <p>Just because you scored 95 in Science doesn't automatically mean you *must* take the Science stream. Do you actually *enjoy* it? High marks can be the result of hard work and good memory, which is fantastic, but your *interest* is what will sustain you through the difficult years of college and a long-term career.</p>
+
+            <h3>4. Ignoring Your Own Strengths</h3>
+            <p>The opposite is also true. Many students who are brilliant writers, debaters, or artists are pushed into Commerce or Science because Arts is seen as "lesser." This is completely false. A top lawyer, psychologist, or designer (all from the Arts stream) is far more successful and happy than a burnt-out engineer who hated the subject from day one.</p>
+
+            <h3>5. Not Researching Enough</h3>
+            <p>Don't pick a stream based on a vague idea. "Commerce sounds easy" or "Science has a lot of scope" are lazy assumptions. "Scope" exists in every field for those who are good at what they do. Do the research. Look at the subjects, the college requirements, and the future career options.</p>
+
+            <hr>
+
+            <h2 id="emerging-careers">
+                <i class="fas fa-chart-line"></i> Emerging Careers in 2030
+            </h2>
+            <p>The world is changing faster than ever. The job you'll have in 10 years might not even exist today! This is why it's crucial to pick a stream that teaches you how to *think* and *adapt*.</p>
+            <p>No matter which stream you choose, focus on building "future-proof" skills like critical thinking, communication, problem-solving, and digital literacy. Here are some high-growth fields that are linked to the core streams:</p>
+
+            <h3>1. Artificial Intelligence & Data Science</h3>
+            <ul>
+                <li><strong>Stream:</strong> Primarily **Science (PCM)**.</li>
+                <li><strong>Why it's growing:</strong> Every company, from Netflix to NASA, runs on data. Data Scientists and AI specialists are needed to make sense of this data, build smart products, and automate tasks. This field has massive potential and is at the core of modern technology.</li>
+            </ul>
+
+            <h3>2. Biotechnology & Healthcare Tech</h3>
+            <ul>
+                <li><strong>Stream:</strong> Primarily **Science (PCB)**.</li>
+                <li><strong>Why it's growing:</strong> From developing new vaccines (like for COVID-19) to creating gene-editing therapies, this field is at the forefront of medicine. It also includes creating new medical devices, and health-tech apps to monitor patients remotely.</li>
+            </ul>
+            
+            <h3>3. FinTech & Digital Finance</h3>
+            <ul>
+                <li><strong>Stream:</strong> Primarily **Commerce** (especially with Math).</li>
+                <li><strong>Why it's growing:</strong> Think about UPI, digital wallets, and stock-trading apps. The world of finance is moving entirely online. Experts who understand both finance (Commerce) and technology are in extremely high demand to build, manage, and secure these new financial systems.</li>
+            </ul>
+
+            <h3>4. Digital Marketing & Content Creation</h3>
+            <ul>
+                <li><strong>Stream:</strong> Any stream, but **Arts** (Psychology, Literature) or **Commerce** (Marketing) gives a strong base.</li>
+                <li><strong>Why it't growing:</strong> Every brand in the world needs to be online. This field includes everything from running social media campaigns and creating viral videos to writing blog posts (like this one!) and analyzing user data to see what works. It's perfect for creative and analytical minds.</li>
+            </ul>
+            
+            <h3>5. Clinical Psychology & Mental Wellness</h3>
+            <ul>
+                <li><strong>Stream:</strong> Primarily **Arts** (with Psychology).</li>
+                <li><strong>Why it's growing:</strong> The world is finally recognizing the importance of mental health. There is a huge, growing demand for trained psychologists, therapists, and counselors in schools, corporations, and private practice.</li>
+            </ul>
+
+        </main>
+
+        
+
+    </div>
+    
+</body>
+</html>

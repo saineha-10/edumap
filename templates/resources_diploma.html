@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guidance After Diploma - EduMap</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Core Colors */
+            --primary-blue: #0A66C2; 
+            --secondary-blue: #1DA1F2; 
+            --text-dark: #1F1F39;
+            --text-medium: #6D6D80;
+            --text-light: #A0A0B3;
+            --bg-white: #FFFFFF;
+            --bg-light-gray: #F8F9FA; 
+            --bg-lighter-gray: #FAFBFC;
+            --border-color: #EAEAEA;
+
+            /* Shadows */
+            --shadow-light: 0px 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0px 8px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            text-align: center;
+        }
+        .btn-primary {
+            background-color: var(--primary-blue);
+            color: white;
+            border: 1px solid var(--primary-blue);
+        }
+        .btn-primary:hover {
+            background-color: #085aab;
+            border-color: #085aab;
+        }
+        .btn-secondary {
+            background: var(--bg-white);
+            color: var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+        .btn-secondary:hover {
+            background-color: var(--bg-lighter-gray);
+        }
+
+    </style>
+    
+    <style>
+        .simple-header {
+            background-color: var(--bg-white);
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .container-article {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .article-header {
+            text-align: center;
+            padding: 40px 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 40px;
+        }
+        
+        .article-header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        
+        .article-header p.subtitle {
+            font-size: 16px;
+            color: var(--text-medium);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .article-body {
+            line-height: 1.8;
+        }
+
+        .article-body h2 {
+            font-size: 28px;
+            color: var(--primary-blue);
+            margin-top: 45px;
+            margin-bottom: 20px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid var(--primary-blue);
+        }
+        
+        .article-body h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .article-body p {
+            font-size: 16px;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .article-body ul {
+            list-style-type: disc;
+            list-style-position: outside;
+            padding-left: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .article-body li {
+            font-size: 16px;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+        
+        .article-body li strong {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .article-body .callout {
+            background-color: var(--bg-lighter-gray);
+            border-left: 4px solid var(--primary-blue);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 4px;
+            font-style: italic;
+            color: var(--text-medium);
+        }
+        
+        .article-body .callout strong {
+            color: var(--text-dark);
+        }
+
+        .article-footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid var(--border-color);
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    
+
+    <div class="container-article">
+        
+        <header class="article-header">
+            <h1>Your Post-Diploma Career Guide</h1>
+            <p class="subtitle">Detailed strategies for lateral entry, cracking government exams, and finding high-growth industry skills.</p>
+        </header>
+
+        <main class="article-body">
+
+            <h2 id="lateral-entry">
+                <i class="fas fa-graduation-cap"></i> Lateral Entry Guide
+            </h2>
+            <p>Choosing to pursue a B.Tech/B.E. after your diploma is a smart move for long-term career growth. "Lateral Entry" is the special process that makes this possible and efficient.</p>
+
+            <h3>What is Lateral Entry?</h3>
+            <p>It's the process of admitting diploma holders directly into the **second year (3rd semester)** of a 4-year B.E. or B.Tech program. This acknowledges the three years of technical education you've already completed, saving you one full academic year.</p>
+
+            <h3>Eligibility</h3>
+            <ul>
+                <li>Most colleges require a minimum of **50% to 60% aggregate marks** in your 3-year diploma.</li>
+                <li>You must apply for a B.Tech branch that is **equivalent** to your diploma branch (e.g., Diploma in Mechanical -> B.Tech in Mechanical/Production/Automobile).</li>
+            </ul>
+
+            <h3>Key Entrance Exams</h3>
+            <p>Admission is almost always through a competitive entrance exam, commonly called LEET (Lateral Entry Entrance Test). Every state has its own:</p>
+            <ul>
+                <li><strong>State-Level LEETs:</strong> Examples include Haryana LEET, Punjab LEET, UKSEE, etc. These are for state government and private colleges.</li>
+                <li><strong>University Exams:</strong> Some private universities (like Manipal, Thapar) have their own lateral entry tests.</li>
+                <li><strong>Diploma Marks:</strong> A few states or colleges might offer admission based on your final diploma percentage (merit-based).</li>
+            </ul>
+
+            <div class="callout">
+                <strong>Be Prepared for the Jump:</strong> The B.Tech curriculum in the 2nd year is much more mathematically intensive (e.g., advanced calculus, data structures). You will need to put in extra effort in the first semester to bridge the gap from the diploma syllabus.
+            </div>
+
+            <hr>
+
+            <h2 id="gov-prep">
+                <i class="fas fa-file-signature"></i> Govt. Job Exam Prep
+            </h2>
+            <p>A diploma is the minimum qualification for the highly-coveted "Junior Engineer" (JE) post in all government departments. These exams are competitive but offer unmatched job security.</p>
+
+            <h3>The Main Exams to Target</h3>
+            <ul>
+                <li><strong>SSC JE (Staff Selection Commission):</strong> The biggest one. Recruits Junior Engineers for all central departments like CPWD, MES, CWC, etc.</li>
+                <li><strong>RRB JE (Railway Recruitment Board):</strong> Recruits JEs for the Indian Railways. This is a massive-scale exam.</li>
+                <li><strong>State JE Exams:</strong> Every state (e.g., UPPSC, PWD, Electricity Boards) recruits JEs.</li>
+                <li><strong>PSU Exams:</strong> Top PSUs like NTPC, BHEL, ONGC, and DRDO recruit "Diploma Trainees" or "Technicians."</li>
+            </ul>
+            
+            <h3>Common Exam Structure</h3>
+            <p>Most JE exams have two main parts:</p>
+            <ol>
+                <li><strong>Part 1: Technical Paper:</strong> 100% based on your 3-year diploma syllabus for your specific branch (e.g., all Mechanical, Civil, or Electrical subjects).</li>
+                <li><strong>Part 2: Non-Technical Paper:</strong> This is a General Awareness and Aptitude test. It includes:
+                    <ul>
+                        <li>General Intelligence & Reasoning (Logic)</li>
+                        <li>General Awareness (Current Affairs, History, Geography, Science)</li>
+                        <li>Quantitative Aptitude (Basic Math)</li>
+                    </ul>
+                </li>
+            </ol>
+            
+            <h3>Winning Strategy</h3>
+            <p>The technical syllabus is vast. The key is not to learn anything new, but to **master your diploma fundamentals**. Get the previous 10 years' question papers for SSC JE and RRB JE. You will see a clear pattern in the types of questions asked. Your non-technical score is often the tie-breaker, so do not ignore it!</p>
+
+            <hr>
+
+            <h2 id="skill-trends">
+                <i class="fas fa-tools"></i> Industry Skill Trends
+            </h2>
+            <p>For the private sector, your diploma gets you the interview, but your **specific skills** get you the job. Companies are looking for diploma holders who are "job-ready" and know the latest technologies.</p>
+
+            <h3>Hot Skills by Branch:</h3>
+            
+            <h4>For Computer Science / IT Diploma</h4>
+            <ul>
+                <li><strong>Cloud Computing:</strong> Get certified in AWS (Certified Cloud Practitioner) or Microsoft Azure (AZ-900). This is the #1 demand.</li>
+                <li><strong>Web Development:</strong> Beyond basic HTML/CSS. Learn a framework like **React** (for front-end) or **Node.js** (for back-end).</li>
+                <li><strong>Cybersecurity:</strong> Basic certifications like CompTIA Security+ or CCNA can get you an entry-level job in a Network Operations Center (NOC).</li>
+            </ul>
+
+            <h4>For Mechanical / Automobile / Production Diploma</h4>
+            <ul>
+                <li><strong>Advanced CAD/CAM:</strong> Everyone knows AutoCAD. You need to know **SolidWorks**, **CATIA**, or **ANSYS** for design and analysis.</li>
+                <li><strong>CNC Programming:</strong> Moving from manual operation to programming CNC machines is a huge value-add.</li>
+                <li><strong>EV Technology:</strong> The future is electric. Certifications in Electric Vehicle design, battery management systems (BMS), and maintenance are new and in high demand.</li>
+            </ul>
+
+            <h4>For Electrical / Electronics (EEE/ECE) Diploma</h4>
+            <ul>
+                <li><strong>PLC / SCADA:</strong> This is the core of all industrial automation. Knowing how to program and maintain Programmable Logic Controllers (PLCs) is a "super-skill."</li>
+                <li><strong>Embedded Systems & IoT:</strong> Learning to program microcontrollers (like Arduino, Raspberry Pi, or ESP32) is key for "smart" device companies.</li>
+                <li><strong>Solar Technology:</strong> Certifications in solar panel installation and maintenance are excellent for the power sector.</li>
+            </ul>
+
+            <h4>For Civil Diploma</h4>
+            <ul>
+                <li><strong>BIM Software:</strong> Basic AutoCAD is not enough. You must learn **Revit** (for Building Information Modeling - BIM) or **Primavera** (for project management).</li>
+                <li><strong>Surveying Technology:</strong> Get hands-on with modern tools like Total Stations and DGPS.</li>
+                <li><strong>Green Building & Sustainability:</strong> Certifications in green building practices are a growing trend.</li>
+            </ul>
+
+        </main>
+
+        <footer class="article-footer">
+            <p>Ready to make your choice?</p>
+            <a href="diploma.html" class="btn btn-primary">Back to Home Dashboard</a>
+        </footer>
+
+    </div>
+    
+</body>
+</html>

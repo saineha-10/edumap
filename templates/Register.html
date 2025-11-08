@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register | Mobile Review Hub</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f4f4f4;
+    }
+
+    .register-container {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .register-container h2 {
+      text-align: center;
+      margin-bottom: 24px;
+      color: #333;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: #555;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: #6200ee;
+      outline: none;
+    }
+
+    .btn-register {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(45deg, #6200ee, #3700b3);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.18);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-register:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.26);
+    }
+
+    .btn-register:active {
+      transform: translateY(0);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.14);
+    }
+
+    .login-link {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .login-link a {
+      color: #6200ee;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* small responsive tweak */
+    @media (max-width: 420px) {
+      .register-container { padding: 28px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="register-container" role="main" aria-labelledby="createAccountHeading">
+    <h2 id="createAccountHeading">Create Account</h2>
+    
+    <form action="{{ url_for('register') }}" method="POST" onsubmit="return validateForm();">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input aria-label="username" type="text" id="username" name="username" placeholder="Choose a username" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input aria-label="email" type="email" id="email" name="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input aria-label="password" type="password" id="password" name="password" placeholder="Create a password (min 8 chars)" required minlength="8">
+      </div>
+
+      <div class="form-group">
+        <label for="confirm-password">Confirm Password</label>
+        <input aria-label="confirm password" type="password" id="confirm-password" name="confirm-password" placeholder="Re-enter your password" required minlength="8">
+      </div>
+
+      <button type="submit" class="btn-register" value="Register">Register</button>
+    </form>
+
+    <div class="login-link">
+      Already have an account? <a href="{{ url_for('login') }}">Login</a>
+    </div>
+  </div>
+
+  <script>
+    function validateForm() {
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirm-password').value;
+  
+      if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        document.getElementById('confirm-password').focus();
+        return false; // Stops the form from submitting
+      }
+      // Optionally: add more checks here (strength, banned passwords, etc.)
+      return true; // Allows submission
+    }
+  </script>
+</body>
+</html>

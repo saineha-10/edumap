@@ -1,0 +1,554 @@
+{# dashboard.html - full file: fixed sidebar, AJAX loader, profile avatar fallback, notifications -> update_news -> overview -> scroll to .live-updates #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EduMap Dashboard</title>
+
+    <!-- Fonts & icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/dashboard.css"> 
+</head>
+<body>
+    <div class="dashboard-layout" id="layoutRoot">
+        <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+            <div class="sidebar-logo">
+                <i class="fas fa-graduation-cap"></i> EduMap
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Sidebar">
+                <div class="sidebar-menu">
+                    <div class="menu-title">Main Tools</div>
+                    <ul>
+                        <li><a href="#" class="nav-link active" data-href="{{ url_for('overview') }}" data-page="overview"><i class="fas fa-home icon"></i> Dashboard</a></li>
+                        <li><a href="{{ url_for('resume_builder') }}" class="nav-link" data-href="{{ url_for('resume_builder') }}" data-page="resume_builder"><i class="fas fa-file-alt icon"></i> Resume Builder</a></li>
+                        <li><a href="#" class="nav-link" data-href="{{ url_for('linkedin_enhancer') }}" data-page="linkedin_enhancer"><i class="fab fa-linkedin icon"></i> LinkedIn Enhancer</a></li>
+                        <li><a href="{{ url_for('career_quiz') }}" class="nav-link" data-href="{{ url_for('career_quiz') }}" data-page="career_quiz"><i class="fas fa-compass icon"></i> Career Quiz</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-menu">
+                    <div class="menu-title">Explore</div>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-href="{{ url_for('competitive_exams') }}" data-page="competitive_exams"><i class="fas fa-flag-checkered icon"></i> Competitive Exams</a></li>
+                        <li><a href="#" class="nav-link" data-href="{{ url_for('scholarship') }}" data-page="scholarship"><i class="fas fa-graduation-cap icon"></i> Scholarships</a></li>
+                        <li><a href="#" class="nav-link" data-href="{{ url_for('study_resources') }}" data-page="study_resources"><i class="fas fa-book icon"></i> Study Resources</a></li>
+                        <li><a href="#" class="nav-link" data-href="{{ url_for('quick_links') }}" data-page="quick_links"><i class="fas fa-link icon"></i> Quick Links</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-menu">
+                    <div class="menu-title">Education Stages</div>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-href="{{ url_for('after10th') }}" data-page="after10th"><i class="fas fa-book icon"></i> After 10th</a></li>
+                        <li><a href="#" class="nav-link" data-href="{{ url_for('after12th') }}" data-page="after12th"><i class="fas fa-graduation-cap icon"></i> After 12th</a></li>
+                        <li><a href="#" class="nav-link" data-href="{{ url_for('afterdiploma') }}" data-page="afterdiploma"><i class="fas fa-tools icon"></i> After Diploma</a></li>
+                        <li><a href="#" class="nav-link" data-href="{{ url_for('aftergraduation') }}" data-page="aftergraduation"><i class="fas fa-university icon"></i> After Graduation</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="main-content" id="mainContent" role="main">
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <i class="fas fa-bars toggle-menu" id="menuToggle" title="Toggle menu" role="button" aria-label="Toggle sidebar"></i>
+                    <div style="font-weight:700; font-size:16px;" id="greetingRoot">
+                        <span id="greetingLine">Welcome back,</span>
+                        <div style="font-size:13px;color:var(--text-medium);" id="greetingSub">Good morning</div>
+                    </div>
+                </div>
+
+                <div style="display:flex; align-items:center; gap:14px;">
+                    <div class="notification-icon" title="Notifications" id="notificationIcon" role="button" aria-label="Notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge">3</span>
+                    </div>
+
+                    <div class="user-profile" id="profileToggle" aria-haspopup="true" aria-expanded="false">
+                        <div class="user-info" aria-hidden="true">
+                            <div class="user-name">{{ user.username }}</div>
+                            <div class="user-title">{{ user.user_title or 'Student' }}</div>
+                        </div>
+
+                        <div class="user-avatar" id="avatarWrapper" aria-hidden="true">
+    {% if user.profile_pic_gridfs_id %}
+        <img src="{{ url_for('profile_image', user_id=user._id) }}?t={{ user.profile_pic_gridfs_id }}" alt="Profile">
+    {% elif user.profile_pic_url %}
+        <img src="{{ user.profile_pic_url }}" alt="Profile">
+    {% elif user.profile_pic %}
+        <img src="data:image/png;base64,{{ user.profile_pic }}" alt="Profile">
+    {% else %}
+        {{ (user.username or 'U')[:2] | upper }}
+    {% endif %}
+                        </div>
+
+                        <div class="profile-dropdown" id="profileDropdown" role="menu" aria-hidden="true">
+                            <div class="pd-header">
+                                <h4>{{ user.username }}</h4>
+                                <p>{{ user.user_title or 'Student' }}</p>
+                            </div>
+                            <div class="pd-body">
+                                <div class="pd-row"><strong>Status:</strong> {{ user.current_status if user.current_status else 'Not set' }}</div>
+                                <div class="pd-row"><strong>Email:</strong> {{ user.email }}</div>
+                                <div class="pd-row"><strong>Joined:</strong> {% if user.join_date %}{{ user.join_date.strftime("%d %b %Y") }}{% else %}—{% endif %}</div>
+                            </div>
+                            <div class="pd-footer">
+                                <a href="{{ url_for('update_profile') }}" class="logout-btn" style="background:#7048E8;">Update Profile</a>
+                                <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div id="contentArea" class="dashboard-content" tabindex="0" aria-live="polite">
+                {# Server-side fallback: include overview fragment if present #}
+                {% include 'overview.html' %}
+            </div>
+        </main>
+    </div>
+
+    <!-- Status modal -->
+    <div id="statusModal" role="dialog" aria-hidden="true">
+        <div class="modal-inner">
+            <h3 style="margin-bottom:8px;">Set Your Current Status</h3>
+            <p style="margin-bottom:12px; color:var(--text-medium);">Choose the stage that best describes you right now. This helps us personalize your dashboard.</p>
+            <form id="statusForm" method="post" action="{{ url_for('update_profile') }}">
+                <input type="hidden" name="user_id" value="{{ user._id }}">
+                <div style="margin-bottom:10px;">
+                    <select name="current_status" required style="width:100%; padding:8px; border:1px solid var(--border-color); border-radius:6px;">
+                        <option value="" disabled selected>Select your current stage</option>
+                        <option value="10th">10th</option>
+                        <option value="11th">11th</option>
+                        <option value="12th">12th</option>
+                        <option value="Graduation y1">Graduation year1</option>
+                        <option value="Graduation y2">Graduation year2</option>
+                        <option value="Graduation y3">Graduation year3</option>
+                        <option value="Graduation y4">Graduation year4</option>
+                        <option value="Diploma">Diploma year1</option>
+                        <option value="Diploma y2">Diploma year2</option>
+                        <option value="Post Graduation">Post Graduation</option>
+                        <option value="Working Professional">Working Professional</option>
+                    </select>
+                </div>
+                <div style="display:flex; gap:10px; justify-content:flex-end;">
+                    <button type="button" id="cancelStatus" style="padding:8px 14px; border-radius:6px; background:#E9ECEF; border:none;">Cancel</button>
+                    <button type="submit" style="padding:8px 14px; border-radius:6px; background:var(--primary-purple); color:white; border:none;">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JS: AJAX loader, avatar fallback, notification behavior, sidebar toggle -->
+    <script>
+    (function () {
+      'use strict';
+
+      /* Cached refs */
+      const layoutRoot = document.getElementById('layoutRoot');
+      const sidebar = document.getElementById('sidebar');
+      const contentArea = document.getElementById('contentArea');
+      const profileToggle = document.getElementById('profileToggle');
+      const profileDropdown = document.getElementById('profileDropdown');
+      const menuToggle = document.getElementById('menuToggle');
+      const statusModal = document.getElementById('statusModal');
+      const cancelStatus = document.getElementById('cancelStatus');
+      const navLinks = Array.from(document.querySelectorAll('.nav-link') || []);
+      const notificationIcon = document.getElementById('notificationIcon');
+
+      if (!contentArea) console.warn('No #contentArea found - AJAX loader will not work.');
+
+      /* Helpers */
+      function safeFetch(url, opts = {}) { return fetch(url, Object.assign({ credentials: 'same-origin' }, opts)); }
+      function isDataUrl(src) { return typeof src === 'string' && src.startsWith('data:'); }
+
+      /* Script loader helpers */
+      function loadScriptOnce(src, attrs = {}) {
+        return new Promise((resolve, reject) => {
+          if (!src) return resolve();
+          try {
+            const abs = new URL(src, location.href).href;
+            if (Array.from(document.scripts).some(s => s.src === abs)) return resolve();
+            const s = document.createElement('script');
+            s.src = abs;
+            if (attrs.type) s.type = attrs.type;
+            if (attrs.async) s.async = true;
+            if (attrs.defer) s.defer = true;
+            s.onload = () => resolve();
+            s.onerror = () => reject(new Error('Failed to load script ' + abs));
+            document.head.appendChild(s);
+          } catch (e) { console.warn('loadScriptOnce error', e); resolve(); }
+        });
+      }
+
+      function execInline(code) {
+        try {
+          const s = document.createElement('script');
+          s.text = code;
+          document.body.appendChild(s);
+          document.body.removeChild(s);
+        } catch (err) { console.warn('execInline error', err); }
+      }
+
+      async function runScriptsFromHtml(htmlText) {
+        if (!htmlText) return;
+        const tmp = document.createElement('div');
+        tmp.innerHTML = htmlText;
+        const scripts = Array.from(tmp.querySelectorAll('script'));
+        for (const s of scripts) {
+          const attrs = { type: s.type || '', async: s.hasAttribute('async'), defer: s.hasAttribute('defer'), nomodule: s.hasAttribute('nomodule') };
+          if (s.src) {
+            try { await loadScriptOnce(s.src, attrs); } catch (err) { console.warn('Failed to load external script', s.src, err); }
+          } else {
+            try { execInline(s.textContent || s.innerText || ''); } catch (err) { console.warn('Inline script execution error', err); }
+          }
+        }
+      }
+
+      /* Loader UI */
+      function showLoader() {
+        if (!contentArea) return;
+        contentArea.innerHTML = `
+          <div style="padding:36px;text-align:center;color:var(--text-medium);">
+            <div style="width:48px;height:48px;border:4px solid var(--bg-lighter-gray);border-top:4px solid var(--primary-blue);border-radius:50%;margin:0 auto 12px;animation:spin 1s linear infinite"></div>
+            <div>Loading...</div>
+          </div>
+          <style>@keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}</style>
+        `;
+      }
+
+      /* Avatar normalization & fallback */
+      function normalizeAvatarOnce() {
+        try {
+          const wrapper = document.getElementById('avatarWrapper');
+          if (!wrapper) return;
+
+          function setInitialsText(text) {
+            wrapper.innerHTML = '';
+            wrapper.style.backgroundColor = getComputedStyle(document.documentElement).getPropertyValue('--primary-purple') || '#7048E8';
+            wrapper.style.color = '#fff';
+            wrapper.style.display = 'flex';
+            wrapper.style.justifyContent = 'center';
+            wrapper.style.alignItems = 'center';
+            wrapper.style.fontWeight = '600';
+            wrapper.style.fontSize = '16px';
+            wrapper.textContent = (text || 'U').toUpperCase().slice(0, 2);
+          }
+
+          const img = wrapper.querySelector('img');
+
+          if (!img) {
+            const existingText = (wrapper.textContent || '').trim();
+            if (!existingText) {
+              const nameEl = document.querySelector('.user-name');
+              const uname = nameEl ? (nameEl.textContent || nameEl.innerText || '').trim() : '';
+              const initials = uname ? uname.split(' ').filter(Boolean).map(s => s[0]).slice(0, 2).join('') : 'U';
+              setInitialsText(initials);
+            }
+            return;
+          }
+
+          // normalize relative src -> absolute where possible
+          try {
+            const src = img.getAttribute('src') || '';
+            if (src && !isDataUrl(src) && !/^(https?:)?\/\//i.test(src)) {
+              const abs = new URL(src, location.origin).href;
+              img.src = abs;
+            }
+          } catch (e) { /* ignore */ }
+
+          img.style.width = '100%';
+          img.style.height = '100%';
+          img.style.objectFit = 'cover';
+          img.alt = img.alt || 'Profile';
+          try { if (!isDataUrl(img.src)) img.crossOrigin = 'anonymous'; } catch (e) {}
+
+          let done = false;
+          function fallback() {
+            if (done) return;
+            done = true;
+            const nameEl = document.querySelector('.user-name');
+            const uname = nameEl ? (nameEl.textContent || nameEl.innerText || '').trim() : '';
+            const initials = uname ? uname.split(' ').filter(Boolean).map(s => s[0]).slice(0, 2).join('') : 'U';
+            setTimeout(() => setInitialsText(initials), 40);
+          }
+          function onLoad() {
+            if (done) return;
+            if (!img.naturalWidth || img.naturalWidth === 0) return fallback();
+            done = true;
+            wrapper.innerHTML = '';
+            wrapper.appendChild(img);
+          }
+          function onError() { fallback(); }
+
+          if (img.complete) onLoad();
+          else {
+            img.addEventListener('load', onLoad, { once: true });
+            img.addEventListener('error', onError, { once: true });
+            setTimeout(() => {
+              if (!done) {
+                if (img.naturalWidth && img.naturalWidth > 0) onLoad();
+                else fallback();
+              }
+            }, 3000);
+          }
+        } catch (err) { console.warn('normalizeAvatarOnce error', err); }
+      }
+
+      normalizeAvatarOnce();
+
+      (function observeAvatarChanges() {
+        try {
+          const root = document.getElementById('layoutRoot');
+          if (!root || !window.MutationObserver) return;
+          const mo = new MutationObserver(() => {
+            clearTimeout(window.__avatarDebounce);
+            window.__avatarDebounce = setTimeout(() => normalizeAvatarOnce(), 60);
+          });
+          mo.observe(root, { subtree: true, childList: true, attributes: true });
+          setTimeout(() => mo.disconnect(), 120000);
+        } catch (e) {}
+      })();
+
+      /* Main AJAX loader */
+      let _loadLock = null;
+
+      async function loadContent(url, linkEl = null, pushState = true) {
+        if (!contentArea || !url) return;
+        if (_loadLock === url) return;
+        _loadLock = url;
+        showLoader();
+
+        try {
+          const res = await safeFetch(url);
+          if (!res.ok) throw new Error(`Failed to fetch ${url} — ${res.status}`);
+          const htmlText = await res.text();
+
+          const tmp = document.createElement('div');
+          tmp.innerHTML = htmlText;
+          Array.from(tmp.querySelectorAll('script')).forEach(n => n.parentNode && n.parentNode.removeChild(n));
+          contentArea.innerHTML = tmp.innerHTML;
+
+          await runScriptsFromHtml(htmlText);
+
+          try {
+            const ev = new Event('DOMContentLoaded', { bubbles: true, cancelable: false });
+            document.dispatchEvent(ev);
+            const frag = new CustomEvent('fragment:loaded', { detail: { url } });
+            document.dispatchEvent(frag);
+          } catch (e) { console.warn('dispatch DOMContentLoaded error', e); }
+
+          document.querySelectorAll('.sidebar-nav .nav-link').forEach(el => el.classList.remove('active'));
+          if (linkEl && linkEl.classList) linkEl.classList.add('active');
+
+          if (pushState && linkEl && linkEl.dataset && linkEl.dataset.page) {
+            const stateObj = { page: linkEl.dataset.page, url };
+            try { history.pushState(stateObj, '', `?page=${linkEl.dataset.page}`); } catch (e) {}
+          }
+
+          normalizeAvatarOnce();
+
+        } catch (err) {
+          console.error('loadContent error', err);
+          contentArea.innerHTML = `<div style="padding:20px;color:#FA5252">Error loading content: ${err.message}</div>`;
+        } finally {
+          _loadLock = null;
+          try { if (profileDropdown && profileDropdown.classList) profileDropdown.classList.remove('active'); } catch (e) {}
+        }
+      }
+
+      /* Wire nav links */
+      navLinks.forEach(link => {
+        link.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          const href = (link.dataset && link.dataset.href) || link.getAttribute('href');
+          if (!href) { console.warn('nav link missing href/data-href', link); return; }
+          loadContent(href, link, true);
+          if (window.innerWidth < 992 && sidebar && sidebar.classList) sidebar.classList.remove('open');
+        });
+      });
+
+      /* Handle popstate */
+      window.addEventListener('popstate', (ev) => {
+        const state = ev.state;
+        if (state && state.url) {
+          const linkEl = state.page ? document.querySelector(`.nav-link[data-page="${state.page}"]`) : null;
+          loadContent(state.url, linkEl, false);
+        } else {
+          const defaultLink = document.querySelector('.nav-link[data-page="overview"]') || navLinks[0];
+          if (defaultLink) loadContent(defaultLink.dataset.href || defaultLink.getAttribute('href'), defaultLink, false);
+        }
+      });
+
+      /* Profile dropdown & outside click */
+      if (profileToggle && profileDropdown) {
+        profileToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          profileDropdown.classList.toggle('active');
+        });
+        document.addEventListener('click', (e) => {
+          if (!profileToggle.contains(e.target) && profileDropdown.classList.contains('active')) {
+            profileDropdown.classList.remove('active');
+          }
+        });
+      }
+
+      /* Sidebar toggle */
+      if (menuToggle) {
+        menuToggle.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (!layoutRoot) return;
+          if (window.innerWidth >= 992) layoutRoot.classList.toggle('sidebar-hidden');
+          else if (sidebar && sidebar.classList) sidebar.classList.toggle('open');
+        });
+
+        document.addEventListener('click', (e) => {
+          if (window.innerWidth < 992 && sidebar && !sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+            sidebar.classList.remove('open');
+          }
+        });
+      }
+
+      /* Status modal close */
+      if (cancelStatus && statusModal) {
+        cancelStatus.addEventListener('click', () => { statusModal.style.display = 'none'; });
+      }
+
+      /* Notification bell behavior */
+      /* Replace existing notificationIcon click handler with this */
+if (notificationIcon) {
+  notificationIcon.addEventListener('click', async (ev) => {
+    ev.preventDefault();
+    ev.stopPropagation();
+
+    const bell = notificationIcon.querySelector('i');
+    const badge = notificationIcon.querySelector('.badge');
+
+    function showToast(msg, ok = true) {
+      try {
+        let t = document.getElementById('__edu_toast');
+        if (!t) {
+          t = document.createElement('div');
+          t.id = '__edu_toast';
+          Object.assign(t.style, {
+            position: 'fixed',
+            right: '18px',
+            bottom: '22px',
+            padding: '10px 14px',
+            borderRadius: '8px',
+            boxShadow: '0 6px 18px rgba(0,0,0,0.12)',
+            zIndex: 9999,
+            fontWeight: 600,
+            background: ok ? '#0A66C2' : '#FA5252',
+            color: '#fff',
+            opacity: '0',
+            transition: 'opacity .22s ease, transform .22s ease',
+            transform: 'translateY(6px)'
+          });
+          document.body.appendChild(t);
+        }
+        t.textContent = msg;
+        requestAnimationFrame(() => { t.style.opacity = '1'; t.style.transform = 'translateY(0)'; });
+        setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateY(6px)'; }, 2400);
+      } catch (e) { console.warn('toast error', e); }
+    }
+
+    try {
+      if (bell) bell.style.opacity = '0.35';
+      if (badge) badge.style.display = 'none';
+
+      const url = "{{ url_for('update_news') }}";
+
+      // Try POST first
+      let resp;
+      try {
+        resp = await safeFetch(url, { method: 'POST' });
+      } catch (err) {
+        console.warn('POST failed', err);
+      }
+
+      // If POST returned 405 or network-level failure, try GET fallback
+      if (!resp || resp.status === 405) {
+        try {
+          resp = await safeFetch(url, { method: 'GET' });
+        } catch (err) {
+          console.warn('GET fallback failed', err);
+        }
+      }
+
+      // Optional: interpret response if JSON present
+      if (resp && resp.ok) {
+        showToast('News updated', true);
+      } else {
+        showToast('Could not update news — loading anyway', false);
+      }
+    } finally {
+      if (bell) bell.style.opacity = '';
+      if (badge) badge && badge.remove();
+      // Load overview and focus live updates regardless
+      const overviewLink = document.querySelector('.nav-link[data-page="overview"]');
+      const overviewHref = overviewLink ? (overviewLink.dataset.href || overviewLink.getAttribute('href')) : null;
+      if (overviewHref) {
+        document.addEventListener('fragment:loaded', () => {
+          setTimeout(() => {
+            const live = document.querySelector('.live-updates') || document.getElementById('live-updates');
+            if (live) {
+              live.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              live.classList.add('highlight-temp');
+              setTimeout(() => live.classList.remove('highlight-temp'), 1600);
+            }
+          }, 140);
+        }, { once: true });
+        loadContent(overviewHref, overviewLink, true);
+      } else {
+        try { history.pushState({}, '', '?page=overview'); } catch(e){}
+      }
+    }
+  });
+}
+
+
+      /* Dynamic greeting */
+      (function setGreeting() {
+        try {
+          const now = new Date();
+          const h = now.getHours();
+          let greet = 'Good Morning';
+          if (h >= 12 && h < 17) greet = 'Good Afternoon';
+          else if (h >= 17) greet = 'Good Evening';
+          const greetingSub = document.getElementById('greetingSub');
+          if (greetingSub) greetingSub.textContent = greet;
+        } catch (e) {}
+      })();
+
+      /* Initial load */
+      (function initialLoad() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const pageParam = params.get('page');
+          let initialLink = document.querySelector('.nav-link[data-page="overview"]') || navLinks[0] || null;
+          if (pageParam) {
+            const found = document.querySelector(`.nav-link[data-page="${pageParam}"]`);
+            if (found) initialLink = found;
+          }
+          if (initialLink) {
+            const href = initialLink.dataset.href || initialLink.getAttribute('href');
+            if (href) loadContent(href, initialLink, false);
+          }
+        } catch (err) { console.warn('initialLoad error', err); }
+      })();
+
+      /* Expose API */
+      window.EduMap = window.EduMap || {};
+      window.EduMap.loadContent = loadContent;
+      window.EduMap.normalizeAvatar = normalizeAvatarOnce;
+
+    })();
+    </script>
+</body>
+</html>

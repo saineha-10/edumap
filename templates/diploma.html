@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>After Diploma</title> 
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="/static/diploma.css">  
+    
+</head>
+<body>
+
+    <div class="main-wrapper">
+        <main class="main-content">
+            
+            <section class="hero-section full-width-section" style="background-color: var(--bg-lighter-gray);">
+                <div class="hero-content">
+                    <h1>Choose Your Path <br>After <span>Diploma</span></h1> 
+                    <p>Explore higher education options, skill development courses, and career roadmaps tailored for Diploma holders.</p> 
+                    <div class="hero-actions">
+                        <a href="{{url_for('career_quiz')}}" class="btn btn-primary">Start Assessment</a>
+                        <a href="#streams" class="btn btn-secondary">Explore Options</a> 
+                    </div>
+                </div>
+                <div class="hero-image-wrapper">
+                    <img src="/static/after_diploma.jpg" alt="Students with technical drawings" class="hero-image"> 
+                </div>
+            </section>
+
+            <section class="career-options-diploma container" id="streams"> 
+                <h2>Explore Your <span>Career Options</span></h2> 
+                <p class="section-subtitle">A snapshot of the key opportunities available after completing your Diploma program.</p> 
+                <div class="options-grid"> 
+                    <div class="option-card"> 
+                        <div class="icon"><i class="fas fa-graduation-cap"></i></div> 
+                        <h3>Higher Education (Lateral Entry)</h3> 
+                        <ul>
+                            <li>B.Tech / B.E.</li>
+                            <li>Direct 2nd Year Entry</li>
+                            <li>State Entrance Exams</li>
+                        </ul>
+                        <a href="{{url_for('diploma_options')}}#higher-ed" class="link">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="option-card"> 
+                        <div class="icon"><i class="fas fa-building"></i></div> 
+                        <h3>Government Jobs</h3> 
+                        <ul>
+                            <li>PSUs (BHEL, NTPC)</li>
+                            <li>Railways (JE)</li>
+                            <li>State Govt. Depts.</li>
+                        </ul>
+                        <a href="{{url_for('diploma_options')}}gov-jobs" class="link">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="option-card"> 
+                        <div class="icon"><i class="fas fa-industry"></i></div> 
+                        <h3>Private Sector Jobs</h3> 
+                        <ul>
+                            <li>Junior Engineer</li>
+                            <li>Technician / Supervisor</li>
+                            <li>Domain Specific Roles</li>
+                        </ul>
+                        <a href="{{url_for('diploma_options')}}#private-jobs" class="link">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="option-card"> 
+                        <div class="icon"><i class="fas fa-certificate"></i></div> 
+                        <h3>Skill Development</h3> 
+                        <ul>
+                            <li>Advanced Certifications</li>
+                            <li>Specialized Training</li>
+                            <li>Upskilling Courses</li>
+                        </ul>
+                        <a href="{{url_for('diploma_options')}}#skill-dev" class="link">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="journey-section full-width-section" style="background-color: var(--bg-light-gray);">
+                 <div class="container" style="padding-top: 0; padding-bottom: 0;"> 
+                    <h2>Visualize Your <span>Journey</span></h2>
+                    <p class="section-subtitle">Interactive career roadmaps showing timelines, courses, skills, and earning potential after Diploma.</p> 
+                    
+                    <div class="journey-grid">
+                        
+                        <div class="career-path-card engineering" data-stream="engineering"> 
+                            <div class="career-path-header">
+                                <div class="header-main-info"> 
+                                    <div class="header-title">
+                                        <h3>Diploma Engineering Path</h3>
+                                    </div>
+                                    <div class="header-detail-tags"> 
+                                        <span class="header-tag tag-salary">Salary Range: ₹4-15 LPA+</span> 
+                                        <span class="header-tag tag-duration">Total Duration: 3-5 Years</span> 
+                                    </div>
+                                </div>
+                                <span class="tag-growth-status high">High</span> 
+                            </div>
+                            <div class="career-path-body">
+                                <div class="timeline-step">
+                                     <div class="step-number">1</div>
+                                     <div class="step-content">
+                                         <h4>Diploma Completed</h4> 
+                                         <p>Polytechnic (e.g., Mech/Civil/Elec/CS)</p> 
+                                     </div>
+                                     <div class="step-tags">
+                                         <span class="step-tag">3 Years</span>
+                                         <span class="step-tag medium">Medium</span>
+                                     </div>
+                                 </div>
+                                 <div class="timeline-step">
+                                     <div class="step-number">2</div>
+                                     <div class="step-content">
+                                         <h4>Lateral Entry Exam</h4> 
+                                         <p>State LEET / University Exams</p> 
+                                     </div>
+                                     <div class="step-tags">
+                                         <span class="step-tag">~6 Months Prep</span> 
+                                         <span class="step-tag medium">Medium</span>
+                                     </div>
+                                 </div>
+                                 <div class="timeline-step">
+                                     <div class="step-number">3</div>
+                                     <div class="step-content">
+                                         <h4>Undergraduate</h4> 
+                                         <p>B.Tech / B.E. (Direct 2nd Year)</p> 
+                                     </div>
+                                     <div class="step-tags">
+                                         <span class="step-tag">3 Years</span>
+                                         <span class="step-tag medium">Medium</span>
+                                     </div>
+                                 </div>
+                                 <div class="timeline-step">
+                                     <div class="step-number">4</div>
+                                     <div class="step-content">
+                                         <h4>Career</h4> 
+                                         <p>Engineer, Technical Lead, Manager</p> 
+                                     </div>
+                                      <div class="step-tags">
+                                          <span class="step-tag">Career</span>
+                                     </div>
+                                 </div>
+                                  <a class="view-skills-link">
+                                      <span>View Skills & Alternative Paths</span>
+                                      <i class="fas fa-chevron-right"></i>
+                                 </a>
+                                 <div class="expanded-content">
+                                     <h4>Key Skills Required</h4>
+                                     <ul>
+                                         <li><strong>Bridge Subjects:</strong> Advanced Maths, Physics</li>
+                                         <li><strong>Problem Solving:</strong> Deeper analytical skills</li>
+                                         <li><strong>Specialization:</strong> Choosing your B.Tech major</li>
+                                     </ul>
+                                     <h4>Alternative Career Paths</h4>
+                                     <ul>
+                                         <li><strong>AMIE Certification:</strong> (Equivalent to B.E.)</li>
+                                         <li><strong>B.Tech then MBA:</strong> (Techno-Management)</li>
+                                         <li><strong>B.Tech then M.Tech:</strong> (Research/Academia)</li>
+                                     </ul>
+                                 </div>
+                            </div>
+                        </div>
+
+                        <div class="career-path-card gov-jobs" data-stream="gov-jobs"> 
+                            <div class="career-path-header">
+                                 <div class="header-main-info"> 
+                                     <div class="header-title">
+                                         <h3>Government Job Path</h3>
+                                    </div>
+                                     <div class="header-detail-tags"> 
+                                         <span class="header-tag tag-salary">Salary Range: ₹3-10 LPA+</span> 
+                                         <span class="header-tag tag-duration">Total Duration: 3 Years + Prep</span> 
+                                    </div>
+                                 </div>
+                                <span class="tag-growth-status moderate">Moderate</span> 
+                            </div>
+                            <div class="career-path-body">
+                                 <div class="timeline-step">
+                                     <div class="step-number">1</div>
+                                     <div class="step-content">
+                                         <h4>Diploma Completed</h4> 
+                                         <p>Relevant Engineering/Technical Field</p> 
+                                    </div>
+                                     <div class="step-tags">
+                                         <span class="step-tag">3 Years</span>
+                                         <span class="step-tag medium">Medium</span>
+                                    </div>
+                                </div>
+                                 <div class="timeline-step">
+                                     <div class="step-number">2</div>
+                                     <div class="step-content">
+                                         <h4>Competitive Exams</h4> 
+                                         <p>SSC JE / RRB JE / State JE</p> 
+                                    </div>
+                                     <div class="step-tags">
+                                         <span class="step-tag">1-2 Years Prep</span> 
+                                         <span class="step-tag high">High</span> 
+                                    </div>
+                                </div>
+                                 <div class="timeline-step">
+                                     <div class="step-number">3</div>
+                                     <div class="step-content">
+                                         <h4>Selection Process</h4> 
+                                         <p>Written Test / Interview / DV</p> 
+                                    </div>
+                                     <div class="step-tags">
+                                         <span class="step-tag">Variable</span>
+                                         <span class="step-tag medium">Medium</span>
+                                    </div>
+                                </div>
+                                 <div class="timeline-step">
+                                     <div class="step-number">4</div>
+                                     <div class="step-content">
+                                         <h4>Career</h4> 
+                                         <p>Junior Engineer, Technician (Govt)</p> 
+                                    </div>
+                                      <div class="step-tags">
+                                          <span class="step-tag">Career</span>
+                                     </div>
+                                </div>
+                                  <a class="view-skills-link">
+                                      <span>View Skills & Alternative Paths</span>
+                                      <i class="fas fa-chevron-right"></i>
+                                 </a>
+                                 <div class="expanded-content">
+                                     <h4>Key Skills Required</h4>
+                                     <ul>
+                                         <li><strong>Technical Core:</strong> Strong diploma fundamentals</li>
+                                         <li><strong>Aptitude:</strong> Reasoning & General Awareness</li>
+                                         <li><strong>Patience:</strong> Long exam cycles</li>
+                                     </ul>
+                                     <h4>Alternative Career Paths</h4>
+                                     <ul>
+                                         <li><strong>PSU Trainee:</strong> (BHEL, NTPC, ONGC)</li>
+                                         <li><strong>State Electricity Boards</strong></li>
+                                         <li><strong>Armed Forces:</strong> (Technical Entry)</li>
+                                     </ul>
+                                 </div>
+                            </div>
+                        </div>
+
+                        <div class="career-path-card private-jobs" data-stream="private-jobs"> 
+                            <div class="career-path-header">
+                                <div class="header-main-info"> 
+                                    <div class="header-title">
+                                        <h3>Private Sector Job Path</h3>
+                                    </div>
+                                    <div class="header-detail-tags"> 
+                                        <span class="header-tag tag-salary">Salary Range: ₹2.5-8 LPA+</span> 
+                                        <span class="header-tag tag-duration">Total Duration: 3 Years</span> 
+                                    </div>
+                                </div>
+                                <span class="tag-growth-status growing">Growing</span> 
+                            </div>
+                            <div class="career-path-body">
+                                <div class="timeline-step">
+                                    <div class="step-number">1</div>
+                                    <div class="step-content">
+                                        <h4>Diploma Completed</h4> 
+                                        <p>CS / Mech / Electrical / Civil etc.</p> 
+                                    </div>
+                                    <div class="step-tags">
+                                        <span class="step-tag">3 Years</span>
+                                        <span class="step-tag medium">Medium</span>
+                                    </div>
+                                </div>
+                                <div class="timeline-step">
+                                    <div class="step-number">2</div>
+                                    <div class="step-content">
+                                        <h4>Skill Enhancement</h4> 
+                                        <p>Internships / Certifications</p> 
+                                    </div>
+                                    <div class="step-tags">
+                                        <span class="step-tag">~6 Months</span> 
+                                        <span class="step-tag low">Low</span> 
+                                    </div>
+                                </div>
+                                <div class="timeline-step">
+                                    <div class="step-number">3</div>
+                                    <div class="step-content">
+                                        <h4>Job Search</h4> 
+                                        <p>Campus Placements / Off-Campus</p> 
+                                    </div>
+                                    <div class="step-tags">
+                                        <span class="step-tag">Variable</span>
+                                        <span class="step-tag medium">Medium</span>
+                                    </div>
+                                </div>
+                                <div class="timeline-step">
+                                    <div class="step-number">4</div>
+                                    <div class="step-content">
+                                        <h4>Career</h4> 
+                                        <p>Technician, Supervisor, Jr. Developer</p> 
+                                    </div>
+                                     <div class="step-tags">
+                                         <span class="step-tag">Career</span>
+                                    </div>
+                                </div>
+                                 <a class="view-skills-link">
+                                     <span>View Skills & Alternative Paths</span>
+                                     <i class="fas fa-chevron-right"></i>
+                                 </a>
+                                 <div class="expanded-content">
+                                     <h4>Key Skills Required</h4>
+                                     <ul>
+                                         <li><strong>Hands-on Ability:</strong> Practical skills</li>
+                                         <li><strong>Adaptability:</strong> Learning new tech</li>
+                                         <li><strong>Communication:</strong> Teamwork, reporting</li>
+                                     </ul>
+                                     <h4>Alternative Career Paths</h4>
+                                     <ul>
+                                         <li><strong>Technical Sales:</strong> (Good communication)</li>
+                                         <li><strong>Entrepreneurship:</strong> (Start own service)</li>
+                                         <li><strong>CAD/CAM Designer:</strong> (Specialist role)</li>
+                                     </ul>
+                                 </div>
+                            </div>
+                        </div>
+
+                        <div class="career-path-card higher-studies" data-stream="higher-studies"> 
+                            <div class="career-path-header">
+                                 <div class="header-main-info"> 
+                                     <div class="header-title">
+                                         <h3>Further Specialized Studies</h3>
+                                    </div>
+                                     <div class="header-detail-tags"> 
+                                         <span class="header-tag tag-salary">Varies Widely</span> 
+                                         <span class="header-tag tag-duration">Total Duration: 1-2 Years</span> 
+                                    </div>
+                                 </div>
+                                <span class="tag-growth-status moderate">Moderate</span> 
+                            </div>
+                            <div class="career-path-body">
+                                 <div class="timeline-step">
+                                     <div class="step-number">1</div>
+                                     <div class="step-content">
+                                         <h4>Diploma Completed</h4> 
+                                         <p>Any Specialization</p> 
+                                    </div>
+                                     <div class="step-tags">
+                                         <span class="step-tag">3 Years</span>
+                                         <span class="step-tag medium">Medium</span>
+                                    </div>
+                                </div>
+                                 <div class="timeline-step">
+                                     <div class="step-number">2</div>
+                                     <div class="step-content">
+                                         <h4>Advanced Diploma / Certification</h4> 
+                                         <p>PG Diploma / Niche Skill Course</p> 
+                                    </div>
+                                     <div class="step-tags">
+                                         <span class="step-tag">1-2 Years</span> 
+                                         <span class="step-tag low">Low-Medium</span> 
+                                    </div>
+                                </div>
+                                 <div class="timeline-step">
+                                     <div class="step-number">3</div>
+                                     <div class="step-content">
+                                         <h4>Professional Exam (Optional)</h4> 
+                                         <p>AMIE / Industry Specific Certs</p> 
+                                    </div>
+                                     <div class="step-tags">
+                                         <span class="step-tag">Variable Prep</span>
+                                         <span class="step-tag medium">Medium</span>
+                                    </div>
+                                </div>
+                                 <div class="timeline-step">
+                                     <div class="step-number">4</div>
+                                     <div class="step-content">
+                                         <h4>Career</h4> 
+                                         <p>Specialist Role / Enhanced Job Profile</p> 
+                                    </div>
+                                      <div class="step-tags">
+                                          <span class="step-tag">Career</span>
+                                     </div>
+                                </div>
+                                  <a class="view-skills-link">
+                                      <span>View Skills & Alternative Paths</span>
+                                      <i class="fas fa-chevron-right"></i>
+                                 </a>
+                                 <div class="expanded-content">
+                                     <h4>Key Skills Required</h4>
+                                     <ul>
+                                         <li><strong>Focus:</strong> Deep knowledge in one area</li>
+                                         <li><strong>Specific Tech:</strong> e.g., CNC, PLC, AWS, Revit</li>
+                                         <li><strong>Self-Motivation:</strong> Often self-paced</li>
+                                     </ul>
+                                     <h4>Alternative Career Paths</h4>
+                                     <ul>
+                                         <li><strong>Freelance Consultant</strong></li>
+                                         <li><strong>Corporate Trainer</strong></li>
+                                         <li><strong>Technical Specialist</strong></li>
+                                     </ul>
+                                 </div>
+                            </div>
+                        </div>
+
+                    </div>
+                 </div> 
+            </section>
+
+            
+
+            <section class="resources-section container">
+                <h2>Career Guidance <span>Resources</span></h2>
+                <p class="section-subtitle">Access valuable resources to help you transition smoothly after your Diploma.</p> 
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="icon-wrapper"> 
+                            <i class="fas fa-graduation-cap"></i> 
+                        </div>
+                        <div class="resource-card-content">
+                            <h4>Lateral Entry Guide</h4> 
+                            <p>Understand the process and exams for B.Tech/B.E. lateral entry.</p> 
+                        </div>
+                        <a href="{{url_for('resources_diploma')}}#lateral-entry" class="read-article-link">Read Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="resource-card">
+                        <div class="icon-wrapper"> 
+                            <i class="fas fa-file-signature"></i> 
+                        </div>
+                        <div class="resource-card-content">
+                            <h4>Govt. Job Exam Prep</h4> 
+                            <p>Resources for preparing for JE and other technical government exams.</p> 
+                        </div>
+                        <a href="{{url_for('resources_diploma')}}#gov-prep" class="read-article-link">Read Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="resource-card">
+                        <div class="icon-wrapper"> 
+                             <i class="fas fa-tools"></i> 
+                        </div>
+                        <div class="resource-card-content">
+                            <h4>Industry Skill Trends</h4> 
+                            <p>Learn about the latest skills demanded by the private sector.</p> 
+                        </div>
+                         <a href="{{url_for('resources_diploma')}}#skill-trends" class="read-article-link">Read Article <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="unsure-section full-width-section" style="background-color: var(--bg-light-gray);"> 
+                 <div class="container" style="padding-top: 0; padding-bottom: 0;"> 
+                    <div class="unsure-card">
+                        <div class="icon"><i class="fas fa-question-circle"></i></div>
+                        <h3>Still Not Sure Which Path Fits You?</h3> 
+                        <p>Our comprehensive assessment analyzes your diploma specialization, interests, and skills to recommend the best next step.</p> 
+                        <a href="{{url_for('career_quiz')}}" class="btn btn-primary">Take the Post-Diploma Assessment</a> 
+                    </div>
+                 </div> 
+            </section>
+
+        </main>
+    </div>
+
+    
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+           
+            const allLinks = document.querySelectorAll('.view-skills-link');
+
+            allLinks.forEach(link => {
+                link.addEventListener('click', function() { // 'this' is the - link that was clicked
+                    
+                    // 1. Find the parent card 'body' of the link you clicked
+                    const parentBody = this.closest('.career-path-body');
+                    if (!parentBody) return; // Safety check
+
+                    // 2. Find the content and text span *inside* that specific card
+                    const content = parentBody.querySelector('.expanded-content');
+                    const textSpan = this.querySelector('span'); // 'this' is still the link
+
+                    if (!content) return; // Safety check
+
+                    // 3. Toggle the 'expanded' class on the link itself
+                    this.classList.toggle('expanded');
+
+                    // 4. Toggle the content
+                    if (content.style.maxHeight) {
+                        // If it's open, close it
+                        content.style.maxHeight = null;
+                        content.style.paddingTop = null; 
+                        if (textSpan) textSpan.textContent = 'View Skills & Alternative Paths';
+                    } else {
+                        // If it's closed, open it
+                        content.style.maxHeight = content.scrollHeight + 'px';
+                        content.style.paddingTop = '20px'; 
+                        if (textSpan) textSpan.textContent = 'Hide Details';
+                    }
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>

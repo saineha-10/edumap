@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Options After Diploma - EduMap</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Core Colors */
+            --primary-blue: #0A66C2; 
+            --secondary-blue: #1DA1F2; 
+            --text-dark: #1F1F39;
+            --text-medium: #6D6D80;
+            --text-light: #A0A0B3;
+            --bg-white: #FFFFFF;
+            --bg-light-gray: #F8F9FA; 
+            --bg-lighter-gray: #FAFBFC;
+            --border-color: #EAEAEA;
+
+            /* Shadows */
+            --shadow-light: 0px 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0px 8px 20px rgba(0, 0, 0, 0.08);
+
+            /* Card-Specific Colors */
+            --card-engineering-bg: #E0E7FF; 
+            --card-engineering-text: #3B82F6; 
+            --card-gov-jobs-bg: #D1FAE5; 
+            --card-gov-jobs-text: #10B981; 
+            --card-private-jobs-bg: #FFEDD5; 
+            --card-private-jobs-text: #F97316; 
+            --card-skill-dev-bg: #FEE2E2; 
+            --card-skill-dev-text: #EF4444; 
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light-gray);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            text-align: center;
+        }
+        .btn-secondary {
+            background: var(--bg-white);
+            color: var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+        .btn-secondary:hover {
+            background-color: var(--bg-lighter-gray);
+        }
+
+    </style>
+    
+    <style>
+        .simple-header {
+            background-color: var(--bg-white);
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .page-title h1 {
+            font-size: 36px;
+        }
+        .page-title h1 span {
+            color: var(--primary-blue);
+        }
+        .page-title p {
+            font-size: 16px;
+            color: var(--text-medium);
+            max-width: 600px;
+            margin: 10px auto 0 auto;
+        }
+
+        .option-detail-card {
+            background-color: var(--bg-white);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-light);
+            margin-bottom: 30px;
+            overflow: hidden;
+            position: relative;
+            transition: box-shadow 0.3s ease;
+        }
+        .option-detail-card:hover {
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .option-detail-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 8px;
+        }
+
+        /* Applying theme colors */
+        .option-detail-card.higher-ed::before { background-color: var(--card-engineering-text); }
+        .option-detail-card.gov-jobs::before { background-color: var(--card-gov-jobs-text); }
+        .option-detail-card.private-jobs::before { background-color: var(--card-private-jobs-text); }
+        .option-detail-card.skill-dev::before { background-color: var(--card-skill-dev-text); }
+        
+        .option-card-header {
+            padding: 25px 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .option-card-header .icon {
+            font-size: 30px;
+            flex-shrink: 0;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+        }
+        
+        .option-card-header.higher-ed .icon { background-color: var(--card-engineering-bg); color: var(--card-engineering-text); }
+        .option-card-header.gov-jobs .icon { background-color: var(--card-gov-jobs-bg); color: var(--card-gov-jobs-text); }
+        .option-card-header.private-jobs .icon { background-color: var(--card-private-jobs-bg); color: var(--card-private-jobs-text); }
+        .option-card-header.skill-dev .icon { background-color: var(--card-skill-dev-bg); color: var(--card-skill-dev-text); }
+        
+        .option-card-header h2 {
+            font-size: 24px;
+            margin: 0;
+        }
+        .option-card-header p {
+            font-size: 15px;
+            color: var(--text-medium);
+            margin: 0;
+        }
+        
+        .option-card-body {
+            padding: 0 30px 30px 30px;
+        }
+
+        .option-card-body > p {
+             margin-bottom: 10px;
+        }
+        
+        .option-card-body h4 {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-top: 25px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+        
+        .option-card-body ul {
+            list-style-type: disc;
+            list-style-position: outside;
+            padding-left: 20px;
+            color: var(--text-medium);
+        }
+        .option-card-body li {
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+        .option-card-body h4 + p {
+            font-size: 14px;
+            color: var(--text-medium);
+            line-height: 1.7;
+        }
+
+    </style>
+</head>
+<body>
+
+    
+
+    <div class="container">
+        
+        <div class="page-title">
+            <h1>Explore <span>Options After Diploma</span></h1>
+            <p>Deep dive into the main career paths available after you complete your polytechnic or diploma program.</p>
+        </div>
+
+        <div class="option-detail-card higher-ed" id="higher-ed">
+            <div class="option-card-header higher-ed">
+                <div class="icon"><i class="fas fa-graduation-cap"></i></div>
+                <div>
+                    <h2>Higher Education (Lateral Entry)</h2>
+                    <p>B.Tech / B.E. Degree</p>
+                </div>
+            </div>
+            <div class="option-card-body">
+                <p>This is the most popular path for diploma holders who want to enhance their qualifications. "Lateral Entry" allows you to skip the first year of a B.Tech/B.E. program and join directly in the second year.</p>
+                
+                <h4>Why Choose This?</h4>
+                <ul>
+                    <li><strong>Equivalent Degree:</strong> You earn a B.Tech/B.E. degree, which is often required for higher-level management and research roles.</li>
+                    <li><strong>Time-Saving:</strong> You save one year of study compared to the regular B.Tech route.</li>
+                    <li><strong>Higher Salary Potential:</strong> A B.Tech degree generally commands a higher starting salary and better long-term growth prospects than a diploma alone.</li>
+                </ul>
+                
+                <h4>Top Entrance Exams</h4>
+                <ul>
+                    <li><strong>LEET (Lateral Entry Entrance Test):</strong> A common name for state-level exams (e.g., Haryana LEET, UKSEE LEET).</li>
+                    <li><strong>University-Specific Exams:</strong> Many universities conduct their own tests.</li>
+                    <li>Some states (like Maharashtra) use diploma marks for admission.</li>
+                </ul>
+
+                <h4>Popular Career Paths</h4>
+                <ul>
+                    <li>Senior Engineer / Team Lead</li>
+                    <li>Technical Manager / Project Manager</li>
+                    <li>Research & Development (R&D)</li>
+                    <li>Option to pursue M.Tech or MBA</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="option-detail-card gov-jobs" id="gov-jobs">
+            <div class="option-card-header gov-jobs">
+                <div class="icon"><i class="fas fa-building"></i></div>
+                <div>
+                    <h2>Government Jobs</h2>
+                    <p>PSUs, Railways, State Departments</p>
+                </div>
+            </div>
+            <div class="option-card-body">
+                <p>A diploma is a strong qualification for many technical roles in the government sector. These jobs are highly sought after for their stability, benefits, and work-life balance.</p>
+                
+                <h4>Key Opportunities</h4>
+                <ul>
+                    <li><strong>Junior Engineer (JE):</strong> The most common role, available in almost every government department.</li>
+                    <li><strong>PSUs (Public Sector Undertakings):</strong> Companies like BHEL, NTPC, ONGC, GAIL, and DRDO.</li>
+                    <li><strong>Railways:</strong> Through the RRB JE (Railway Recruitment Board) exam.</li>
+                    <li><strong>State Departments:</strong> Public Works Department (PWD), Irrigation, Electricity Boards.</li>
+                    <li><strong>Armed Forces:</strong> Technical entry schemes in the Army, Navy, and Air Force.</li>
+                </ul>
+                
+                <h4>Top Entrance Exams</h4>
+                <ul>
+                    <li><strong>SSC JE (Staff Selection Commission):</strong> For central government departments (CPWD, MES, etc.).</li>
+                    <li><strong>RRB JE (Railway Recruitment Board):</strong> For Junior Engineer roles in Indian Railways.</li>
+                    <li><strong>State-Specific JE Exams:</strong> Each state conducts its own exams.</li>
+                    <li><strong>PSU Recruitment Tests:</strong> Individual PSUs often have their own exam process.</li>
+                </ul>
+
+                <h4>Why Choose This?</h4>
+                <ul>
+                    <li>Job Security and Stability</li>
+                    <li>Good Salary (with perks and allowances)</li>
+                    <li>Work-Life Balance</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="option-detail-card private-jobs" id="private-jobs">
+            <div class="option-card-header private-jobs">
+                <div class="icon"><i class="fas fa-industry"></i></div>
+                <div>
+                    <h2>Private Sector Jobs</h2>
+                    <p>Junior Engineer, Technician, Supervisor</p>
+                </div>
+            </div>
+            <div class="option-card-body">
+                <p>The private sector offers immediate employment and fast-paced growth for diploma holders, especially in manufacturing, IT, and construction. Your practical skills are highly valued.</p>
+                
+                <h4>Common Roles</h4>
+                <ul>
+                    <li><strong>Junior Engineer / Technician:</strong> In core fields like Mechanical, Electrical, or Civil.</li>
+                    <li><strong>Supervisor / Site Engineer:</strong> Managing on-site operations and a team of workers.</li>
+                    <li><strong>Junior Developer / IT Support:</strong> For Diploma in Computer Science / IT.</li>
+                    <li><strong>Designer / Draftsman:</strong> Using CAD/CAM software (AutoCAD, SolidWorks).</li>
+                    <li><strong>Quality Control / Maintenance:</strong> Ensuring product quality or maintaining machinery.</li>
+                </ul>
+                
+                <h4>Top Industries</h4>
+                <ul>
+                    <li><strong>IT & Software:</strong> (TCS, Infosys, Wipro, HCL)</li>
+                    <li><strong>Manufacturing & Automotive:</strong> (Tata Motors, Maruti Suzuki, L&T)</li>
+                    <li><strong>Construction & Infrastructure:</strong> (L&T, Shapoorji Pallonji)</li>
+                    <li><strong>Electronics & Telecommunication:</strong> (Samsung, LG, telecom providers)</li>
+                </ul>
+
+                <h4>Why Choose This?</h4>
+                <ul>
+                    <li>Fast-paced growth and quicker promotions based on performance.</li>
+                    <li>Opportunity to work with cutting-edge technology.</li>
+                    <li>Higher salary potential in the long run, especially in IT.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="option-detail-card skill-dev" id="skill-dev">
+            <div class="option-card-header skill-dev">
+                <div class="icon"><i class="fas fa-certificate"></i></div>
+                <div>
+                    <h2>Skill Development & Certifications</h2>
+                    <p>Specialized Training, Advanced Diplomas</p>
+                </div>
+            </div>
+            <div class="option-card-body">
+                <p>This path involves "upskilling" in a specific, high-demand area. Instead of a full 3-year degree, you can take 6-month to 1-year courses to become a specialist, making you highly valuable for specific roles.</p>
+                
+                <h4>Popular Options</h4>
+                <ul>
+                    <li><strong>Advanced Diplomas:</strong> e.g., Advanced Diploma in Industrial Safety, or Tool & Die Making.</li>
+                    <li><strong>Post Graduate Diplomas (PG Diploma):</strong> Some institutes offer 1-year PG Diplomas after a 3-year diploma.</li>
+                    <li><strong>Software & IT Certifications:</strong> AWS/Azure (Cloud), CCNA (Networking), Cybersecurity, or specialized programming courses.</li>
+                    <li><strong>CAD/CAM/CAE Software:</strong> Advanced training in software like AutoCAD, CATIA, ANSYS.</li>
+                    <li><strong>Technical Specialties:</strong> CNC Programming, PLC/SCADA for automation, Electric Vehicle (EV) technology.</li>
+                </ul>
+                
+                <h4>Why Choose This?</h4>
+                <ul>
+                    <li>Quickly become a specialist in a high-demand niche.</li>
+                    <li>Lower cost and time commitment than a full degree.</li>
+                    <li>Can be done while working part-time.</li>
+                    <li>Leads to specific, high-paying specialist roles.</li>
+                </ul>
+
+                <h4>Career Paths</h4>
+                <ul>
+                    <li>CAD Designer / CAM Programmer</li>
+                    <li>Cloud Administrator / Network Specialist</li>
+                    <li>Automation Engineer / PLC Programmer</li>
+                    <li>Specialized Maintenance Technician</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,185 @@
+<div class="page-container quick-links-page">
+    <div class="page-header">
+        <h1>Quick Links</h1>
+        <p>Access important educational resources and portals</p>
+    </div>
+
+    <div class="links-grid">
+        <div class="link-category-card">
+            <h4><i class="fas fa-landmark"></i> Official Portals</h4>
+            <ul>
+                <li><a href="https://upsc.gov.in" target="_blank">UPSC Official <i class="fas fa-external-link-alt"></i></a></li>
+                <li><a href="https://jeemain.nta.nic.in/" target="_blank">JEE Main Portal <i class="fas fa-external-link-alt"></i></a></li>
+                <li><a href="https://neet.nta.nic.in/" target="_blank">NEET Admissions <i class="fas fa-external-link-alt"></i></a></li>
+                <li><a href="https://gate2026.iitg.ac.in/" target="_blank">GATE Registration <i class="fas fa-external-link-alt"></i></a></li>
+            </ul>
+        </div>
+
+        <div class="link-category-card">
+            <h4><i class="fas fa-chalkboard-teacher"></i> Learning Platforms</h4>
+             <ul>
+                <li><a href="https://nptel.ac.in/" target="_blank">NPTEL Courses <i class="fas fa-external-link-alt"></i></a></li>
+                <li><a href="https://www.khanacademy.org/" target="_blank">Khan Academy <i class="fas fa-external-link-alt"></i></a></li>
+                <li><a href="https://www.coursera.org" target="_blank">Coursera <i class="fas fa-external-link-alt"></i></a></li>
+                <li><a href="https://www.edx.org" target="_blank">edX <i class="fas fa-external-link-alt"></i></a></li>
+            </ul>
+        </div>
+
+        <div class="link-category-card">
+            <h4><i class="fas fa-book-open"></i> Study Materials</h4>
+             <ul>
+                <li><a href="https://ncertbooks.ncert.gov.in/" target="_blank">NCERT Books <i class="fas fa-external-link-alt"></i></a></li>
+                <li><a href="https://www.cbse.gov.in" target="_blank">Previous Papers <i class="fas fa-external-link-alt"></i></a></li>
+                <li><a href="https://www.cbse.gov.in" target="_blank">Sample Questions <i class="fas fa-external-link-alt"></i></a></li>
+                <li><a href="https://www.upsc.gov.in" target="_blank">Syllabus PDFs <i class="fas fa-external-link-alt"></i></a></li>
+            </ul>
+        </div>
+
+        <div class="link-category-card">
+            <h4><i class="fas fa-video"></i> Video Resources</h4>
+            <ul>
+                <li><a href="https://www.youtube.com" target="_blank">YouTube Edu <i class="fas fa-external-link-alt"></i></a></li>
+                <li><a href="https://unacademy.com" target="_blank">Unacademy <i class="fas fa-external-link-alt"></i></a></li>
+                <li><a href="https://byjus.com" target="_blank">BYJU'S <i class="fas fa-external-link-alt"></i></a></li>
+                <li><a href="https://www.vedantu.com" target="_blank">Vedantu <i class="fas fa-external-link-alt"></i></a></li>
+            </ul>
+        </div>
+
+        <div class="link-category-card">
+            <h4><i class="fas fa-calendar-alt"></i> Exam Calendars</h4>
+             <ul>
+                <li><a href="https://portal-psc.ap.gov.in/" target="_blank">Exam Schedule 2025 <i class="fas fa-external-link-alt"></i></a></li>
+                <li><a href="https://www.bieap.gov.in/" target="_blank">Registration Dates <i class="fas fa-external-link-alt"></i></a></li>
+                <li><a href="https://resultsbie.ap.gov.in/" target="_blank">Result Announcements <i class="fas fa-external-link-alt"></i></a></li>
+                <li><a href="https://bieap-gov.org/admit-card/index.html" target="_blank">Admit Card Downloads <i class="fas fa-external-link-alt"></i></a></li>
+            </ul>
+        </div>
+
+        <div class="link-category-card">
+            <h4><i class="fas fa-award"></i> Scholarship Portals</h4>
+             <ul>
+                <li><a href="https://nsp.gov.in" target="_blank">National Scholarship <i class="fas fa-external-link-alt"></i></a></li>
+                <li><a href="https://jnanabhumi.ap.gov.in" target="_blank">State Scholarships <i class="fas fa-external-link-alt"></i></a></li>
+                <li><a href="https://www.buddy4study.com" target="_blank">Private Scholarships <i class="fas fa-external-link-alt"></i></a></li>
+                <li><a href="https://jnanabhumi.ap.gov.in/" target="_blank">Merit Awards <i class="fas fa-external-link-alt"></i></a></li>
+            </ul>
+             
+        </div>
+    </div>
+
+    <div class="bookmark-banner">
+        <h4><i class="fas fa-bookmark"></i> Bookmark Important Links</h4>
+        <p>Save frequently used resources for quick access. Click the star icon next to any link to add it to your bookmarks for faster access in the future.</p>
+        <button class="btn btn-primary" id="manageBookmarksBtn"><i class="fas fa-cog"></i> Manage Bookmarks</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const manageBtn = document.getElementById('manageBookmarksBtn');
+            if (manageBtn) {
+                manageBtn.addEventListener('click', () => {
+                    // Show loading state
+                    manageBtn.disabled = true;
+                    manageBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+
+                    setTimeout(() => {
+                        manageBtn.disabled = false;
+                        manageBtn.innerHTML = '<i class="fas fa-cog"></i> Manage Bookmarks';
+                        alert('Bookmark management feature coming soon!');
+                    }, 1000);
+                });
+            }
+
+            // Add loading states to external links
+            const externalLinks = document.querySelectorAll('.link-category-card a[target="_blank"]');
+            externalLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Opening...';
+                    this.style.pointerEvents = 'none';
+
+                    // Reset after a short delay (actual navigation will happen)
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.style.pointerEvents = 'auto';
+                    }, 1000);
+                });
+            });
+        });
+    </script>
+</div>
+
+<style>
+    /* Styles specific to quick-links-content.html */
+    .quick-links-page .page-header { margin-bottom: 30px; text-align: left; }
+    .quick-links-page .page-header h1 { font-size: 28px; margin-bottom: 5px; }
+    .quick-links-page .page-header p { font-size: 15px; color: var(--text-medium); }
+
+    .links-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 25px;
+        margin-bottom: 40px;
+    }
+    .link-category-card {
+        background-color: var(--bg-lighter-gray);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 25px;
+        box-shadow: var(--shadow-sm);
+        position: relative; /* For Edit button positioning */
+    }
+    .link-category-card h4 {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text-dark);
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 10px;
+    }
+    .link-category-card h4 i { color: var(--primary-purple); }
+    .link-category-card ul { list-style: none; padding-left: 0; }
+    .link-category-card li { margin-bottom: 12px; }
+    .link-category-card a {
+        color: var(--text-medium);
+        font-weight: 500;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+    }
+    .link-category-card a:hover { color: var(--primary-blue); text-decoration: underline;}
+    .link-category-card a i.fa-external-link-alt { font-size: 11px; color: var(--text-light); }
+    .link-category-card a:hover i.fa-external-link-alt { color: var(--primary-blue); }
+
+    .bookmark-banner {
+        background-color: #F3F0FF; /* Light purple */
+        border-radius: 8px;
+        padding: 25px 30px;
+        text-align: left;
+    }
+    .bookmark-banner h4 {
+        font-size: 18px;
+        color: var(--primary-purple);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .bookmark-banner p { font-size: 14px; color: var(--text-medium); margin-bottom: 15px; }
+    .bookmark-banner .btn { background-color: var(--primary-purple); color: white; display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; }
+    .bookmark-banner .btn:hover { opacity: 0.9; }
+
+    .edit-by-lovable { text-align: right; font-size: 12px; color: var(--text-light); }
+    .edit-by-lovable a { color: var(--text-light); display: inline-flex; align-items: center; text-decoration: none;}
+    .edit-by-lovable a:hover { color: var(--text-medium); text-decoration: none;}
+
+     @media (max-width: 768px) {
+         .links-grid { grid-template-columns: 1fr; }
+     }
+
+</style>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Streams - EduMap</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Core Colors */
+            --primary-blue: #0A66C2; 
+            --secondary-blue: #1DA1F2; 
+            --text-dark: #1F1F39;
+            --text-medium: #6D6D80;
+            --text-light: #A0A0B3;
+            --bg-white: #FFFFFF;
+            --bg-light-gray: #F8F9FA; 
+            --bg-lighter-gray: #FAFBFC;
+            --border-color: #EAEAEA;
+
+            /* Shadows */
+            --shadow-light: 0px 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-medium: 0px 8px 20px rgba(0, 0, 0, 0.08);
+
+            /* Card-Specific Colors */
+            --card-science-bg: #E0E7FF; 
+            --card-science-text: #3B82F6; 
+            --card-pcb-bg: #D1FAE5;
+            --card-pcb-text: #10B981;
+            --card-commerce-bg: #D1FAE5; 
+            --card-commerce-text: #10B981; 
+            --card-arts-bg: #FFEDD5; 
+            --card-arts-text: #F97316; 
+            --card-vocational-bg: #FEE2E2; 
+            --card-vocational-text: #EF4444; 
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light-gray);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        .btn {
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 15px;
+            text-align: center;
+        }
+        .btn-secondary {
+            background: var(--bg-white);
+            color: var(--primary-blue);
+            border: 1px solid var(--border-color);
+        }
+        .btn-secondary:hover {
+            background-color: var(--bg-lighter-gray);
+        }
+
+    </style>
+    
+    <style>
+        .simple-header {
+            background-color: var(--bg-white);
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .page-title h1 {
+            font-size: 36px;
+        }
+        .page-title h1 span {
+            color: var(--primary-blue);
+        }
+        .page-title p {
+            font-size: 16px;
+            color: var(--text-medium);
+            max-width: 600px;
+            margin: 10px auto 0 auto;
+        }
+
+        .stream-detail-card {
+            background-color: var(--bg-white);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-light);
+            margin-bottom: 30px;
+            overflow: hidden;
+            position: relative;
+            transition: box-shadow 0.3s ease;
+        }
+        .stream-detail-card:hover {
+            box-shadow: var(--shadow-medium);
+        }
+        
+        .stream-detail-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 8px;
+        }
+
+        .stream-detail-card.science-pcm::before { background-color: var(--card-science-text); }
+        .stream-detail-card.science-pcb::before { background-color: var(--card-pcb-text); }
+        .stream-detail-card.commerce::before { background-color: var(--card-commerce-text); }
+        .stream-detail-card.arts::before { background-color: var(--card-arts-text); }
+        .stream-detail-card.vocational::before { background-color: var(--card-vocational-text); }
+        
+        .stream-card-header {
+            padding: 25px 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .stream-card-header .icon {
+            font-size: 30px;
+            flex-shrink: 0;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+        }
+        
+        .stream-card-header.science-pcm .icon { background-color: var(--card-science-bg); color: var(--card-science-text); }
+        .stream-card-header.science-pcb .icon { background-color: var(--card-pcb-bg); color: var(--card-pcb-text); }
+        .stream-card-header.commerce .icon { background-color: var(--card-commerce-bg); color: var(--card-commerce-text); }
+        .stream-card-header.arts .icon { background-color: var(--card-arts-bg); color: var(--card-arts-text); }
+        .stream-card-header.vocational .icon { background-color: var(--card-vocational-bg); color: var(--card-vocational-text); }
+        
+        .stream-card-header h2 {
+            font-size: 24px;
+            margin: 0;
+        }
+        .stream-card-header p {
+            font-size: 15px;
+            color: var(--text-medium);
+            margin: 0;
+        }
+        
+        .stream-card-body {
+            padding: 0 30px 30px 30px;
+        }
+
+        /* Styling for the content now that it's in the main flow */
+        .stream-card-body > p {
+             margin-bottom: 10px; /* Space after intro paragraph */
+        }
+        
+        .stream-card-body h4 {
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-top: 25px; /* Added space between sections */
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+        
+        .stream-card-body ul {
+            list-style-type: disc;
+            list-style-position: inside;
+            padding-left: 5px;
+            color: var(--text-medium);
+        }
+        .stream-card-body li {
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+        /* Style paragraphs that come after a heading */
+        .stream-card-body h4 + p {
+            font-size: 14px;
+            color: var(--text-medium);
+            line-height: 1.7;
+        }
+
+    </style>
+</head>
+<body>
+
+    
+
+    <div class="container">
+        
+        <div class="page-title">
+            <h1>Explore <span>Stream Options</span></h1>
+            <p>Deep dive into different academic streams available after 10th grade and their potential career paths.</p>
+        </div>
+
+        <div class="stream-detail-card science-pcm" id="pcm">
+            <div class="stream-card-header science-pcm">
+                <div class="icon"><i class="fas fa-flask"></i></div>
+                <div>
+                    <h2>Science (PCM)</h2>
+                    <p>Physics, Chemistry, Mathematics</p>
+                </div>
+            </div>
+            <div class="stream-card-body">
+                <p>The PCM stream is the gateway to careers in engineering, technology, architecture, and pure sciences. It focuses on developing strong analytical and problem-solving skills.</p>
+                
+                <h4>Core Subjects</h4>
+                <ul>
+                    <li>Physics</li>
+                    <li>Chemistry</li>
+                    <li>Mathematics</li>
+                    <li>English & Optional Subject (e.g., Computer Science, Economics)</li>
+                </ul>
+                
+                <h4>Who is it for?</h4>
+                <p>This stream is ideal for students who have a strong interest in mathematics, enjoy logical reasoning, and are curious about how things work. If you dream of building technology, designing structures, or exploring the laws of the universe, this is for you.</p>
+
+                <h4>Popular Career Paths</h4>
+                <ul>
+                    <li>Software Engineer / Developer</li>
+                    <li>Civil / Mechanical / Electrical Engineer</li>
+                    <li>Data Scientist</li>
+                    <li>Architect</li>
+                    <li>Commercial Pilot</li>
+                    <li>Statistician</li>
+                </ul>
+
+                <h4>Further Studies</h4>
+                <ul>
+                    <li>B.Tech / B.E. (Bachelor of Technology / Engineering)</li>
+                    <li>B.Arch (Bachelor of Architecture)</li>
+                    <li>B.Sc. (Bachelor of Science) in Physics, Maths, or Chemistry</li>
+                    <li>BCA (Bachelor of Computer Applications)</li>
+                    <li>NDA (National Defence Academy)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="stream-detail-card science-pcb" id="pcb">
+            <div class="stream-card-header science-pcb">
+                <div class="icon"><i class="fas fa-heartbeat"></i></div>
+                <div>
+                    <h2>Science (PCB)</h2>
+                    <p>Physics, Chemistry, Biology</p>
+                </div>
+            </div>
+            <div class="stream-card-body">
+                <p>The PCB stream is the foundation for all medical and biological sciences. It focuses on understanding living organisms, the human body, and chemical processes in life.</p>
+                
+                <h4>Core Subjects</h4>
+                <ul>
+                    <li>Physics</li>
+                    <li>Chemistry</li>
+                    <li>Biology (Botany & Zoology)</li>
+                    <li>English & Optional Subject (e.g., Psychology, Biotechnology)</li>
+                </ul>
+                
+                <h4>Who is it for?</h4>
+                <p>Ideal for students with a fascination for life sciences, a strong memory for complex terms, and a desire to work in healthcare or research. Patience, empathy, and a steady hand are valuable traits for this field.</p>
+
+                <h4>Popular Career Paths</h4>
+                <ul>
+                    <li>Doctor (MBBS)</li>
+                    <li>Dentist (BDS)</li>
+                    <li>Pharmacist</li>
+                    <li>Biotechnologist</li>
+                    <li>Clinical Researcher</li>
+                    <li>Veterinarian</li>
+                    <li>Physiotherapist</li>
+                </ul>
+
+                <h4>Further Studies</h4>
+                <ul>
+                    <li>MBBS (Bachelor of Medicine, Bachelor of Surgery)</li>
+                    <li>BDS (Bachelor of Dental Surgery)</li>
+                    <li>B.Pharm / D.Pharm (Pharmacy)</li>
+                    <li>B.Sc. in Biotechnology, Microbiology, or Zoology</li>
+                    <li>BAMS (Ayurvedic), BHMS (Homeopathic)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="stream-detail-card commerce" id="commerce">
+            <div class="stream-card-header commerce">
+                <div class="icon"><i class="fas fa-chart-line"></i></div>
+                <div>
+                    <h2>Commerce</h2>
+                    <p>Accountancy, Business Studies, Economics</p>
+                </div>
+            </div>
+            <div class="stream-card-body">
+                <p>The Commerce stream deals with the world of business, finance, and economics. It prepares students for careers in managing money, running companies, and understanding market trends.</p>
+                
+                <h4>Core Subjects</h4>
+                <ul>
+                    <li>Accountancy</li>
+                    <li>Business Studies</li>
+                    <li>Economics</li>
+                    <li>English & Optional Subject (e.g., Mathematics,
+                    Informatics Practices)</li>
+                </ul>
+                
+                <h4>Who is it for?</h4>
+                <p>Perfect for students who are good with numbers, have strong organizational skills, and are interested in the economy, finance, or starting their own business. If you are a natural leader or planner, this stream is a great fit.</p>
+
+                <h4>Popular Career Paths</h4>
+                <ul>
+                    <li>Chartered Accountant (CA)</li>
+                    <li>Company Secretary (CS)</li>
+                    <li>Investment Banker</li>
+                    <li>Financial Analyst</li>
+                    <li>Marketing Manager</li>
+                    <li>Human Resources (HR) Manager</li>
+                </ul>
+
+                <h4>Further Studies</h4>
+                <ul>
+                    <li>B.Com (Bachelor of Commerce)</li>
+                    <li>BBA (Bachelor of Business Administration)</li>
+                    <li>B.A. Economics (Hons)</li>
+                    <li>CA (Chartered Accountancy)</li>
+                    <li>CFA (Chartered Financial Analyst)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="stream-detail-card arts" id="arts">
+            <div class="stream-card-header arts">
+                <div class="icon"><i class="fas fa-palette"></i></div>
+                <div>
+                    <h2>Arts & Humanities</h2>
+                    <p>History, Psychology, Literature</p>
+                </div>
+            </div>
+            <div class="stream-card-body">
+                <p>The Arts & Humanities stream is a vast field that explores human culture, society, and creativity. It develops critical thinking, communication, and analytical skills.</p>
+                
+                <h4>Core Subjects</h4>
+                <ul>
+                    <li>History</li>
+                    <li>Political Science</li>
+                    <li>Psychology</li>
+                    <li>Sociology</li>
+                    <li>English / Hindi Literature</li>
+                    <li>Optional Subject (e.g., Fine Arts, Economics)</li>
+                </ul>
+                
+                <h4>Who is it for?</h4>
+                <p>This stream is for the curious, the creative, and the communicative. If you love reading, writing, understanding human behavior, or expressing ideas, you will thrive here. It's for students who want to understand the 'why' behind human actions and society.</p>
+
+                <h4>Popular Career Paths</h4>
+                <ul>
+                    <li>Lawyer</li>
+                    <li>Journalist / Editor</li>
+                    <li>Psychologist / Therapist</li>
+                    <li>Civil Servant (IAS, IPS)</li>
+                    <li>Graphic Designer</li>
+                    <li>Social Worker</li>
+                    <li>Event Manager</li>
+                </ul>
+
+                <h4>Further Studies</h4>
+                <ul>
+                    <li>B.A. (Bachelor of Arts) in any specialization</li>
+                    <li>B.A. LLB (Integrated Law Degree)</li>
+                    <li>B.Des (Bachelor of Design)</li>
+                    <li>BJMC (Bachelor of Journalism & Mass Communication)</li>
+                    <li>BFA (Bachelor of Fine Arts)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="stream-detail-card vocational" id="vocational">
+            <div class="stream-card-header vocational">
+                <div class="icon"><i class="fas fa-tools"></i></div>
+                <div>
+                    <h2>Vocational & Skills</h2>
+                    <p>Job-Oriented Technical Courses</p>
+                </div>
+            </div>
+            <div class="stream-card-body">
+                <p>Vocational streams, like Polytechnic or ITI, offer practical, hands-on training for specific trades and technical jobs. They are designed to make you job-ready in a shorter amount of time.</p>
+                
+                <h4>Core Subjects</h4>
+                <p>Subjects are highly specialized based on the chosen trade. Examples include:</p>
+                <ul>
+                    <li>**Polytechnic:** Diploma in Civil, Mechanical, or Computer Engineering.</li>
+                    <li>**ITI:** Courses for Electrician, Fitter, Welder, or Computer Operator.</li>
+                    <li>**Other:** Travel & Tourism, Fashion Design, Interior Design.</li>
+                </ul>
+                
+                <h4>Who is it for?</h4>
+                <p>This path is excellent for students who prefer "learning by doing" over purely academic theory. If you want to gain a specific, practical skill and start your career quickly, a vocational course is a fantastic option.</p>
+
+                <h4>Popular Career Paths</h4>
+                <ul>
+                    <li>Junior Engineer</li>
+                    <li>Technician (Various fields)</li>
+                    <li>Web Designer</li>
+                    <li>Fashion Designer</li>
+                    <li>Network Administrator</li>
+                    <li>Electrician / Plumber</li>
+                </ul>
+
+                <h4>Further Studies</h4>
+                <ul>
+                    <li>**Lateral Entry** into B.Tech (after Polytechnic Diploma)</li>
+                    <li>Advanced Diploma courses</li>
+                    <li>Professional Certifications</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
